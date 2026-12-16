@@ -26,6 +26,8 @@
   --layout-content: 1312px;
   /* Spacing system: increments of 2px. */
   --space-unit: 2px;
+  --artist-card-gap: calc(var(--space-unit) * 10);
+  --artist-card-practice-gap: calc(var(--space-unit) * 2);
   --cta-padding-x: calc(var(--space-unit) * 10);
   --cta-padding-y: calc(var(--space-unit) * 5);
   --cta-gap: calc(var(--space-unit) * 16);
