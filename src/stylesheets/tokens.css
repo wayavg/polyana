@@ -25,6 +25,18 @@
   --layout-gutter: 64px;
   --layout-content: 1312px;
   --space-unit: 4px;
+  --artwork-image-gap: 24px;
+  --artwork-info-gap: 8px;
+  --artwork-details-gap: 2px;
+  --artwork-price-gap: 16px;
+  --artwork-price-padding-y: 10px;
+  --artwork-price-padding-x: 20px;
+  --color-artwork-details: rgb(86 86 86 / 90%);
+  --type-artwork-author-size: 24px;
+  --type-artwork-author-line: 22px;
+  --type-artwork-author-tracking: -1.2px;
+  --type-artwork-author-outline: 0.4px;
+  --weight-artwork-title: 600;
   --grid-columns: 4;
   --grid-rows: 4;
   --menu-padding: calc(var(--space-unit) * 5);
