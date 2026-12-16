@@ -1,0 +1,78 @@
+/* Figma 686:3838 / 686:3839 / 686:3895 — fluid width, hug height. */
+.artist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+  gap: var(--artist-card-gap);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-ink);
+}
+.artist-card__name {
+  width: 100%;
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+.artist-card__description {
+  width: 100%;
+  text-align: justify;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.artist-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--artist-card-practice-gap);
+  width: 100%;
+}
+.artist-card__practices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--artist-card-practice-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--color-artwork-details);
+  text-transform: lowercase;
+}
+.artist-card__link {
+  margin-left: auto;
+  color: var(--color-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.artist-card__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Component showcase uses the same horizontal grid tracks as the homepage. */
+.components-preview {
+  min-height: 100dvh;
+  grid-template-rows: auto;
+  grid-auto-rows: min-content;
+  align-content: start;
+  background: #f1f1f1;
+}
+.components-preview__header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+.components-preview__header a { color: inherit; }
+.components-preview__header h1 {
+  width: 100%;
+  font: 500 20px/24px var(--font-body);
+}
+@media (max-width: 1000px) {
+  .components-preview { --grid-columns-total: 2; }
+}
+@media (max-width: 700px) {
+  .components-preview { --grid-columns-total: 1; }
+}
