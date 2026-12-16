@@ -36,10 +36,18 @@
   width: var(--menu-icon-size);
   height: var(--menu-icon-size);
   padding: 0;
-  border: 1px solid currentColor;
+  border: 0;
   background: transparent;
   color: inherit;
-  font: 400 28px/1 var(--font-body);
+}
+.compact-menu__pictogram {
+  display: block;
+  width: 42px;
+  height: 42px;
+  max-width: none;
+  margin: -1px;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 .compact-menu__panel {
   display: flex;
