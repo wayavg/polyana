@@ -26,4 +26,54 @@
   --layout-content: 1312px;
   --space-unit: 4px;
   --stroke: 1px;
+
+  /* New horizontal layout typography — Figma 687:4449.
+     Legacy type tokens above remain until existing layouts are migrated. */
+  --font-heading-next: 'TEST SchoolBook New', Georgia, serif;
+  --weight-heading: 400;
+  --weight-body-medium: 500;
+  --weight-body-regular: 400;
+
+  --type-h1-size: 80px;
+  --type-h1-line: 0.8;
+  --type-h1-tracking: -7px;
+  --type-h2-size: 62px;
+  --type-h2-line: 0.8;
+  --type-h2-tracking: -7px;
+  --type-h3-size: 48px;
+  --type-h3-line: 0.8;
+  --type-h3-tracking: -3px;
+  --type-accent-caption-size: 16px;
+  --type-accent-caption-line: 22px;
+  --type-accent-caption-tracking: 0;
+  --type-button-size: 16px;
+  --type-button-line: 24px;
+  --type-button-tracking: 0;
+  --type-body-next-size: 20px;
+  --type-body-next-line: 23px;
+  --type-body-next-tracking: -0.07em;
+  --type-body-small-size: 16px;
+  --type-body-small-line: 1;
+  --type-body-small-tracking: -0.07em;
+
+  /* Figma outside stroke widths; CSS centered stroke needs 2x
+     width with paint-order: stroke fill for an outside approximation. */
+  --text-outline-none: 0px;
+  --text-outline-soft: 0.5px;
+  --text-outline-medium: 0.7px;
+  --text-outline-strong: 1px;
+  --text-outline-dark: #000;
+  --text-outline-light: #fff;
+
+  /* Additional roles observed in the current horizontal layout. */
+  --type-wordmark-size: 30px;
+  --type-wordmark-line: 1.2;
+  --type-wordmark-tracking: -0.08em;
+  --type-footer-brand-size: 130px;
+  --type-footer-brand-line: 0.8;
+  --type-footer-brand-tracking: -7px;
+  --type-footer-link-size: 28px;
+  --type-footer-link-line: 26px;
+  --type-footer-link-tracking: 0;
+  --color-text-muted-next: #565656;
 }
