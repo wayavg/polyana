@@ -1,0 +1,43 @@
+/* Figma 686:3692: address in the second row, two-column grid area. */
+.home-address-screen {
+  background: #f1f1f1;
+  color: var(--color-body);
+}
+.home-address__intro {
+  grid-column: 1 / span 2;
+  grid-row: 2 / span 3;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 77%;
+  min-width: 0;
+  gap: calc(var(--space-unit) * 12);
+}
+.home-address__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline-start: calc(var(--space-unit) * 32);
+  gap: calc(var(--space-unit) * 4);
+  max-width: 100%;
+}
+.home-address__location { font-style: normal; }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home-address__intro { width: 100%; }
+  .home-address__details { padding-inline-start: 16px; }
+}
+@media (max-width: 700px) {
+  .home-address-screen.horizontal-screen {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto;
+    padding-bottom: 48px;
+  }
+  .home-address__intro {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+  .home-address__details { padding-inline-start: 0; }
+}
