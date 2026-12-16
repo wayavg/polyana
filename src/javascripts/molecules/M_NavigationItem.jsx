@@ -7,7 +7,7 @@ export default function M_NavigationItem({ number, title, description, offset, t
     <Link
       to={to}
       onClick={onClick}
-      style={{ color: 'inherit', textDecoration: 'none', '--nav-offset': offset + 'px' }}
+      style={{ display: 'block', color: 'inherit', textDecoration: 'none', '--nav-offset': offset + 'px' }}
       className="navigation-item"
     >
       <A_Typography
