@@ -24,10 +24,10 @@ export default function O_Footer() {
       </div>
       <A_Divider className="site-footer__rule site-footer__rule--top" />
       <div className="site-footer__links">
-        <A_TextLink>Работы</A_TextLink>
-        <A_TextLink>Художники</A_TextLink>
-        <A_TextLink>События</A_TextLink>
-        <A_TextLink>О Поляне</A_TextLink>
+        <A_TextLink to="/works">Работы</A_TextLink>
+        <A_TextLink to="/artists">Художники</A_TextLink>
+        <A_TextLink to="/events">События</A_TextLink>
+        <A_TextLink to="/about">О Поляне</A_TextLink>
       </div>
       <A_Divider className="site-footer__rule site-footer__rule--bottom" />
       <A_Typography
