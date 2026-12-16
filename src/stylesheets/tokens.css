@@ -24,13 +24,14 @@
   --layout-width: 1440px;
   --layout-gutter: 64px;
   --layout-content: 1312px;
-  --space-unit: 4px;
-  --artwork-image-gap: 24px;
-  --artwork-info-gap: 8px;
-  --artwork-details-gap: 2px;
-  --artwork-price-gap: 16px;
-  --artwork-price-padding-y: 10px;
-  --artwork-price-padding-x: 20px;
+  /* Spacing system: increments of 2px. */
+  --space-unit: 2px;
+  --artwork-image-gap: calc(var(--space-unit) * 12);
+  --artwork-info-gap: calc(var(--space-unit) * 4);
+  --artwork-details-gap: calc(var(--space-unit) * 1);
+  --artwork-price-gap: calc(var(--space-unit) * 8);
+  --artwork-price-padding-y: calc(var(--space-unit) * 5);
+  --artwork-price-padding-x: calc(var(--space-unit) * 10);
   --color-artwork-details: rgb(86 86 86 / 90%);
   --type-artwork-author-size: 24px;
   --type-artwork-author-line: 22px;
@@ -39,11 +40,11 @@
   --weight-artwork-title: 600;
   --grid-columns: 4;
   --grid-rows: 4;
-  --menu-padding: calc(var(--space-unit) * 5);
-  --menu-group-gap: calc(var(--space-unit) * 6);
-  --menu-link-gap: calc(var(--space-unit) * 2);
-  --menu-icon-size: calc(var(--space-unit) * 10);
-  --menu-cta-padding-y: calc(var(--space-unit) * 3);
+  --menu-padding: calc(var(--space-unit) * 10);
+  --menu-group-gap: calc(var(--space-unit) * 12);
+  --menu-link-gap: calc(var(--space-unit) * 4);
+  --menu-icon-size: calc(var(--space-unit) * 20);
+  --menu-cta-padding-y: calc(var(--space-unit) * 6);
   --type-menu-link-size: 18px;
   --type-menu-link-line: 26px;
   --type-menu-link-tracking: -1.26px;
