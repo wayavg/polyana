@@ -103,3 +103,13 @@
 /* Dark text has the black outline from Figma; inverse text uses white. */
 .type-v2--ink { --type-outline-color: var(--text-outline-dark); }
 .type-v2--inverse { color: var(--color-white); --type-outline-color: var(--text-outline-light); }
+
+/* Navigation text from O_Menu; Figma has no visible text stroke. */
+.type-v2--menu-link {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body-medium);
+  font-size: var(--type-menu-link-size);
+  line-height: var(--type-menu-link-line);
+  letter-spacing: var(--type-menu-link-tracking);
+  --type-outline: var(--text-outline-none);
+}

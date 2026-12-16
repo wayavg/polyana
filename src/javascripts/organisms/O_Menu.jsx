@@ -1,0 +1,61 @@
+import React, { useEffect, useId, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import A_Typography from '../atoms/A_Typography.jsx'
+import { paths, SECTION_LINKS } from '../router/paths.js'
+
+export default function O_Menu() {
+  const [isOpen, setIsOpen] = useState(false)
+  const rootRef = useRef(null)
+  const toggleRef = useRef(null)
+  const panelId = useId()
+
+  useEffect(() => {
+    if (!isOpen) return
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    function onPointerDown(event) {
+      if (!rootRef.current?.contains(event.target)) setIsOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [isOpen])
+
+  const close = () => setIsOpen(false)
+
+  return (
+    <header className="compact-menu" ref={rootRef}>
+      <div className="compact-menu__header">
+        <Link className="compact-menu__brand" to={paths.home} onClick={close}>
+          <A_Typography system="v2" variant="wordmark" tone="ink">поляна</A_Typography>
+        </Link>
+        <button type="button" className="compact-menu__toggle" ref={toggleRef}
+          aria-expanded={isOpen} aria-controls={panelId}
+          aria-label={isOpen ? 'Свернуть меню' : 'Развернуть меню'}
+          onClick={() => setIsOpen(current => !current)}>
+          {/* Temporary control until the original Figma pictogram is available. */}
+          <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
+        </button>
+      </div>
+      <div className="compact-menu__panel" id={panelId} hidden={!isOpen}>
+        <nav className="compact-menu__links" aria-label="Основные разделы">
+          {SECTION_LINKS.map(({ to, title }) => (
+            <Link key={to} to={to} onClick={close}>
+              <A_Typography system="v2" variant="menu-link" as="span">{title}</A_Typography>
+            </Link>
+          ))}
+        </nav>
+        <Link className="compact-menu__purchase" to={paths.works} onClick={close}>
+          <A_Typography system="v2" variant="button" tone="inverse">приобрести работу</A_Typography>
+        </Link>
+      </div>
+    </header>
+  )
+}

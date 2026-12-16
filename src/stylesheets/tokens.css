@@ -27,6 +27,14 @@
   --space-unit: 4px;
   --grid-columns: 4;
   --grid-rows: 4;
+  --menu-padding: calc(var(--space-unit) * 5);
+  --menu-group-gap: calc(var(--space-unit) * 6);
+  --menu-link-gap: calc(var(--space-unit) * 2);
+  --menu-icon-size: calc(var(--space-unit) * 10);
+  --menu-cta-padding-y: calc(var(--space-unit) * 3);
+  --type-menu-link-size: 18px;
+  --type-menu-link-line: 26px;
+  --type-menu-link-tracking: -1.26px;
   --grid-margin-x: 16px;
   --grid-margin-y: 20px;
   --grid-column-gap: 32px;
