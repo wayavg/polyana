@@ -35,7 +35,7 @@ export default function O_Menu() {
   const close = () => setIsOpen(false)
 
   return (
-    <header className="compact-menu" ref={rootRef}
+    <header className="compact-menu" ref={rootRef} data-open={isOpen}
       onPointerEnter={(event) => {
         if (event.pointerType !== 'mouse') return
         pointerInside.current = true
@@ -61,7 +61,9 @@ export default function O_Menu() {
           <img className="compact-menu__pictogram" src={menuStairs} alt="" width={42} height={42} />
         </button>
       </div>
-      <div className="compact-menu__panel" ref={panelRef} id={panelId} hidden={!isOpen}>
+      <div className="compact-menu__panel" ref={panelRef} id={panelId} inert={!isOpen} aria-hidden={!isOpen}>
+        <div className="compact-menu__panel-clip">
+          <div className="compact-menu__panel-content">
         <nav className="compact-menu__links" aria-label="Основные разделы">
           {SECTION_LINKS.map(({ to, title }) => (
             <Link key={to} to={to} onClick={close}>
@@ -72,6 +74,8 @@ export default function O_Menu() {
         <A_CTAButton variant="accent" className="compact-menu__purchase" to={paths.works} onClick={close}>
           приобрести работу
         </A_CTAButton>
+          </div>
+        </div>
       </div>
     </header>
   )
