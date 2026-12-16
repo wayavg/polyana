@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
+import menuStairs from '../../assets/images/menu-stairs.svg'
 import { paths, SECTION_LINKS } from '../router/paths.js'
 
 export default function O_Menu() {
@@ -40,8 +41,7 @@ export default function O_Menu() {
           aria-expanded={isOpen} aria-controls={panelId}
           aria-label={isOpen ? 'Свернуть меню' : 'Развернуть меню'}
           onClick={() => setIsOpen(current => !current)}>
-          {/* Temporary control until the original Figma pictogram is available. */}
-          <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
+          <img className="compact-menu__pictogram" src={menuStairs} alt="" width={42} height={42} />
         </button>
       </div>
       <div className="compact-menu__panel" id={panelId} hidden={!isOpen}>
