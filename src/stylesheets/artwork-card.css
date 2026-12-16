@@ -1,0 +1,67 @@
+/* Figma caption 686:3416. Preserve the authored 2px and 10px exceptions. */
+.artwork-card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--artwork-image-gap);
+  margin: 0;
+}
+.artwork-card__image {
+  width: 100%;
+  aspect-ratio: 328 / 458;
+  height: auto;
+  min-height: 0;
+  flex: 0 1 auto;
+  object-fit: contain;
+}
+.artwork-card__image-link { display: block; min-height: 0; color: inherit; }
+.artwork-card__image-link .artwork-card__image { max-height: 100%; }
+.artwork-card__placeholder {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #e7e7e7;
+  color: #565656;
+  border: 1px dashed #b0b0b0;
+  font: 400 14px/1.3 var(--font-body);
+}
+.artwork-card__caption {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--artwork-price-gap);
+}
+.artwork-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--artwork-info-gap);
+  min-width: 0;
+  max-width: 100%;
+}
+.artwork-card__author { color: var(--color-body); text-decoration: none; }
+.artwork-card__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--artwork-details-gap);
+  color: var(--color-artwork-details);
+  text-transform: lowercase;
+}
+.artwork-card__title-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--artwork-info-gap); }
+.artwork-card__title-row a { color: inherit; text-decoration: none; }
+.artwork-card a:hover { text-decoration: underline; }
+.artwork-card__price { flex: 0 0 auto; }
+/* Reserve the hover button's space so artwork never jumps or shrinks on hover.
+   The price is always reachable on touch; keyboard focus reveals it too. */
+@media (hover: hover) and (pointer: fine) {
+  .artwork-card__price { opacity: 0; pointer-events: none; transition: opacity 140ms ease; }
+  .artwork-card:hover .artwork-card__price,
+  .artwork-card:focus-within .artwork-card__price { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork-card__price { transition: none; }
+}

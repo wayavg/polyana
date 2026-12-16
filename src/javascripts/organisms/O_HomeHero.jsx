@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
+import O_PurchaseDialog from './O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 
 // Content taken from the first frame of the approved horizontal layout.
@@ -12,10 +13,12 @@ const HERO_ARTWORK = {
   artistId: 'ilya-shalashov',
   year: 2023,
   medium: 'Сталь',
-  priceLabel: '100 000 ₽'
+  price: 100000
 }
 
 export default function O_HomeHero() {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const closeDialog = useCallback(() => setDialogOpen(false), [])
   return (
     <>
       <section className="home-hero__intro" aria-labelledby="home-hero-title">
@@ -36,7 +39,8 @@ export default function O_HomeHero() {
           <span className="home-hero__icon-slot" aria-hidden="true">→</span>
         </Link>
       </section>
-      <M_HomeArtwork artwork={HERO_ARTWORK} />
+      <M_HomeArtwork artwork={HERO_ARTWORK} onPurchase={() => setDialogOpen(true)} />
+      <O_PurchaseDialog artwork={HERO_ARTWORK} isOpen={dialogOpen} onClose={closeDialog} />
     </>
   )
 }
