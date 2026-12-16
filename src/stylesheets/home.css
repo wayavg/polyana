@@ -43,21 +43,6 @@
   align-self: stretch;
   margin-top: calc(-1 * var(--grid-margin-y));
 }
-.home-preview-links {
-  grid-column: 2 / span 2;
-  grid-row: 1;
-  align-self: start;
-  justify-self: start;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  font: 400 12px/1.4 var(--font-body);
-}
-.home-preview-links a { color: inherit; }
-@media (min-width: 701px) and (max-width: 1200px) {
-  .home-preview-links { grid-column: 3; }
-}
 @media (max-width: 1150px), (max-height: 650px) {
   .home-hero__intro .type-v2--h1 { font-size: clamp(42px, 5.55vw, 80px); letter-spacing: -3px; }
   .home-hero__copy { padding-left: 16px; }
@@ -65,38 +50,10 @@
 }
 @media (max-width: 700px) {
   .horizontal-screen { height: auto; grid-template-rows: auto auto auto; }
-  .home-preview-links { grid-column: 1 / -1; grid-row: 1; }
   .home-hero__intro { grid-column: 1 / -1; grid-row: 2; }
   .home-artwork { grid-column: 1 / -1; grid-row: 3; margin-top: 0; }
   .home-artwork .artwork-card__image { height: auto; min-height: 240px; max-width: 328px; }
   .home-hero__copy br { display: none; }
-}
-
-/* Optional technical overlay, using the same actual grid tracks. */
-.home-grid-overlay {
-  grid-column: 1 / -1;
-  grid-row: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-template-rows: subgrid;
-  pointer-events: none;
-  z-index: 2;
-}
-.home-grid-overlay > span {
-  border: 1px solid rgba(195, 106, 138, .45);
-  background: rgba(215, 132, 160, .13);
-}
-.home-preview-links button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-}
-@media (max-width: 700px) {
-  .home-grid-overlay,
-  .home-preview-links button { display: none; }
 }
 
 /* First live horizontal composition. Adjacent artist artwork slots await original assets. */
@@ -107,7 +64,10 @@
   height: 100dvh;
   overflow-x: auto;
   overflow-y: auto;
-  overscroll-behavior-x: contain;
+  overscroll-behavior-x: none;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
   scrollbar-width: none;
   background: #f1f1f1;
 }
