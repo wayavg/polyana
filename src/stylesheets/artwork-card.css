@@ -53,7 +53,8 @@
 }
 .artwork-card__title-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--artwork-info-gap); }
 .artwork-card__title-row a { color: inherit; text-decoration: none; }
-.artwork-card a:hover { text-decoration: underline; }
+.artwork-card__title-row a:hover { text-decoration: underline; }
+.artwork-card__author:hover { text-decoration: none; }
 .artwork-card__price { flex: 0 0 auto; }
 /* Reserve the hover button's space so artwork never jumps or shrinks on hover.
    The price is always reachable on touch; keyboard focus reveals it too. */
