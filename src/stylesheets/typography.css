@@ -1,0 +1,105 @@
+/* Approved typography system for the new Polyana layouts.
+   SchoolBook New requires a licensed webfont before deployment.
+   Until then the heading stack uses its serif fallback. */
+.type-v2 {
+  margin: 0;
+  font-synthesis: none;
+  color: inherit;
+  -webkit-text-stroke: calc(var(--type-outline, 0px) * 2) var(--type-outline-color, currentColor);
+  paint-order: stroke fill;
+}
+.type-v2--h1,
+.type-v2--h2,
+.type-v2--h3,
+.type-v2--accent-caption,
+.type-v2--button,
+.type-v2--wordmark,
+.type-v2--footer-brand,
+.type-v2--footer-link {
+  font-family: var(--font-heading-next);
+  font-weight: var(--weight-heading);
+}
+.type-v2--body,
+.type-v2--body-small {
+  font-family: var(--font-body);
+}
+.type-v2--body {
+  font-weight: var(--weight-body-medium);
+}
+.type-v2--body-small {
+  font-weight: var(--weight-body-regular);
+}
+
+.type-v2--h1 {
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line);
+  letter-spacing: var(--type-h1-tracking);
+  --type-outline: var(--type-h1-outline);
+}
+
+.type-v2--h2 {
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line);
+  letter-spacing: var(--type-h2-tracking);
+  --type-outline: var(--type-h2-outline);
+}
+
+.type-v2--h3 {
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line);
+  letter-spacing: var(--type-h3-tracking);
+  --type-outline: var(--type-h3-outline);
+}
+
+.type-v2--accent-caption {
+  font-size: var(--type-accent-caption-size);
+  line-height: var(--type-accent-caption-line);
+  letter-spacing: var(--type-accent-caption-tracking);
+  --type-outline: var(--type-accent-caption-outline);
+}
+
+.type-v2--button {
+  font-size: var(--type-button-size);
+  line-height: var(--type-button-line);
+  letter-spacing: var(--type-button-tracking);
+  --type-outline: var(--type-button-outline);
+}
+
+.type-v2--body {
+  font-size: var(--type-body-next-size);
+  line-height: var(--type-body-next-line);
+  letter-spacing: var(--type-body-next-tracking);
+  --type-outline: var(--type-body-next-outline);
+}
+
+.type-v2--body-small {
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line);
+  letter-spacing: var(--type-body-small-tracking);
+  --type-outline: var(--type-body-small-outline);
+}
+
+.type-v2--wordmark {
+  font-size: var(--type-wordmark-size);
+  line-height: var(--type-wordmark-line);
+  letter-spacing: var(--type-wordmark-tracking);
+  --type-outline: var(--type-wordmark-outline);
+}
+
+.type-v2--footer-brand {
+  font-size: var(--type-footer-brand-size);
+  line-height: var(--type-footer-brand-line);
+  letter-spacing: var(--type-footer-brand-tracking);
+  --type-outline: var(--type-footer-brand-outline);
+}
+
+.type-v2--footer-link {
+  font-size: var(--type-footer-link-size);
+  line-height: var(--type-footer-link-line);
+  letter-spacing: var(--type-footer-link-tracking);
+  --type-outline: var(--type-footer-link-outline);
+}
+
+/* Dark text has the black outline from Figma; inverse text uses white. */
+.type-v2--ink { --type-outline-color: var(--text-outline-dark); }
+.type-v2--inverse { color: var(--color-white); --type-outline-color: var(--text-outline-light); }

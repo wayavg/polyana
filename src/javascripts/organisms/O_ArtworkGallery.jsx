@@ -47,7 +47,7 @@ export default function O_ArtworkGallery({ artworks }) {
               <br />
               {artwork.medium} · {artwork.dimensions}
             </A_Typography>
-            <A_TextLink>СМОТРЕТЬ РАБОТУ</A_TextLink>
+            <A_TextLink to={`/works/${artwork.id}`}>СМОТРЕТЬ РАБОТУ</A_TextLink>
           </div>
         </article>
       ))}

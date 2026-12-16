@@ -1,11 +1,14 @@
 import React from 'react'
+import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 
-export default function M_NavigationItem({ number, title, description, offset }) {
+export default function M_NavigationItem({ number, title, description, offset, to, onClick }) {
   return (
-    <div
+    <Link
+      to={to}
+      onClick={onClick}
+      style={{ display: 'block', color: 'inherit', textDecoration: 'none', '--nav-offset': offset + 'px' }}
       className="navigation-item"
-      style={{ '--nav-offset': offset + 'px' }}
     >
       <A_Typography
         as="span"
@@ -16,6 +19,6 @@ export default function M_NavigationItem({ number, title, description, offset })
       <A_Typography variant="caption">
         {number} / {description}
       </A_Typography>
-    </div>
+    </Link>
   )
 }

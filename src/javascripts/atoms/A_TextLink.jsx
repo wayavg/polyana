@@ -1,12 +1,21 @@
 import React from 'react'
+import { Link } from 'react-router'
 
 export default function A_TextLink({
   children,
   href,
+  to,
   arrow = '↗',
   className = '',
   ...rest
 }) {
+  if (to)
+    return (
+      <Link to={to} className={'a-link ' + className} {...rest}>
+        {children}
+        <span aria-hidden="true"> {arrow}</span>
+      </Link>
+    )
   if (!href)
     return (
       <span

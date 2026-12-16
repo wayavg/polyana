@@ -1,6 +1,6 @@
 import React from 'react'
-import P_ArtworkPage from '../pages/P_ArtworkPage.jsx'
+import AppRouter from '../router/AppRouter.jsx'
 
 export default function App() {
-  return <P_ArtworkPage />
+  return <AppRouter />
 }
