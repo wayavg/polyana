@@ -1,9 +1,9 @@
 import React from 'react'
 
-export default function T_HorizontalLayout({ children, className = '' }) {
+export default function T_HorizontalLayout({ children, className = '', as: Tag = 'main' }) {
   return (
-    <main className={['spatial-grid', 'horizontal-screen', className].filter(Boolean).join(' ')}>
+    <Tag className={['spatial-grid', 'horizontal-screen', className].filter(Boolean).join(' ')}>
       {children}
-    </main>
+    </Tag>
   )
 }

@@ -16,13 +16,11 @@
 }
 .artist-card__description {
   width: 100%;
-  text-align: justify;
-  text-align-last: start;
-  text-justify: inter-word;
+  text-align: start;
+  word-spacing: normal;
   overflow-wrap: break-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  hyphenate-limit-chars: 6 2 2;
+  -webkit-hyphens: none;
+  hyphens: none;
   text-wrap: pretty;
 }
 .artist-card__footer {

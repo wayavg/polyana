@@ -98,3 +98,57 @@
   .home-grid-overlay,
   .home-preview-links button { display: none; }
 }
+
+/* First live horizontal composition. Adjacent artist artwork slots await original assets. */
+.home-scroll {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: auto;
+  overflow-y: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: #f1f1f1;
+}
+.home-scroll::-webkit-scrollbar { display: none; }
+.home-scroll > .horizontal-screen {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.home-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.home-artist-screen { background: #f1f1f1; }
+.home-artists__intro {
+  grid-column: 2 / span 2;
+  grid-row: 2 / span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--artist-card-gap);
+  min-width: 0;
+}
+.home-artists__link { text-decoration: none; color: inherit; }
+.home-artists__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.home-artist-screen--1 .home-artists__card { grid-column: 4; grid-row: 1 / -1; }
+.home-artist-screen--2 .home-artists__card { grid-column: 2; grid-row: 3 / -1; }
+.home-artist-screen--3 .home-artists__card { grid-column: 1; grid-row: 1 / -1; }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home-artists__intro { grid-column: 1 / span 2; }
+  .home-artist-screen--1 .home-artists__card { grid-column: 3 / span 2; }
+  .home-artist-screen--2 .home-artists__card { grid-column: 2 / span 2; grid-row: 2 / -1; }
+  .home-artist-screen--3 .home-artists__card { grid-column: 1 / span 2; }
+}
+@media (max-width: 700px) {
+  .home-scroll { display: block; height: auto; overflow: visible; }
+  .home-artist-screen.horizontal-screen {
+    min-height: 0;
+    height: auto;
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    padding-bottom: 48px;
+  }
+  .home-artists__intro { grid-column: 1 / -1; grid-row: 1; }
+  .home-artist-screen .home-artists__card { grid-column: 1 / -1; grid-row: 1; }
+  .home-artist-screen--1 .home-artists__card { grid-row: 2; }
+}

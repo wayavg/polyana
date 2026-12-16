@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import { paths } from '../router/paths.js'
-import hyphenateRussian from '../utils/hyphenateRussian.js'
+import formatRussianText from '../utils/formatRussianText.js'
 
 // Text block from the horizontal layout. The adjacent artwork is a separate grid item.
 export default function M_ArtistCard({ artist, className = '', headingAs = 'h3' }) {
@@ -13,7 +13,7 @@ export default function M_ArtistCard({ artist, className = '', headingAs = 'h3' 
       </A_Typography>
       {artist.description && (
         <A_Typography system="v2" variant="body" className="artist-card__description" lang="ru">
-          {hyphenateRussian(artist.description)}
+          {formatRussianText(artist.description)}
         </A_Typography>
       )}
       <div className="artist-card__footer">
