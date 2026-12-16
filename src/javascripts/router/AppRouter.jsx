@@ -1,24 +1,48 @@
-import React from 'react'
-import { HashRouter, Link, Route, Routes } from 'react-router'
+import React, { useEffect } from 'react'
+import { HashRouter, Routes, Route, useLocation, useParams } from 'react-router'
 import P_HomePage from '../pages/P_HomePage.jsx'
+import P_ArtworksPage from '../pages/P_ArtworksPage.jsx'
 import P_ArtworkPage from '../pages/P_ArtworkPage.jsx'
+import P_ArtistsPage from '../pages/P_ArtistsPage.jsx'
+import P_ArtistPage from '../pages/P_ArtistPage.jsx'
+import P_EventsPage from '../pages/P_EventsPage.jsx'
+import P_EventPage from '../pages/P_EventPage.jsx'
+import P_AboutPage from '../pages/P_AboutPage.jsx'
+import P_NotFoundPage from '../pages/P_NotFoundPage.jsx'
+import { ARTWORKS } from '../data/artworks.js'
 
-function NotFound() {
-  return (
-    <main>
-      <h1>Страница не найдена</h1>
-      <Link to="/">На главную</Link>
-    </main>
+function ArtworkRoute() {
+  const { slug } = useParams()
+  const artwork = ARTWORKS.find((item) => item.id === slug)
+  if (!artwork) return <P_NotFoundPage />
+  const relatedArtworks = ARTWORKS.filter(
+    (item) => item.id !== artwork.id && item.artistId === artwork.artistId
   )
+  return <P_ArtworkPage key={slug} artwork={artwork} relatedArtworks={relatedArtworks} />
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
 }
 
 export default function AppRouter() {
   return (
     <HashRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<P_HomePage />} />
-        <Route path="/works/light" element={<P_ArtworkPage />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="/works" element={<P_ArtworksPage />} />
+        <Route path="/works/:slug" element={<ArtworkRoute />} />
+        <Route path="/artists" element={<P_ArtistsPage />} />
+        <Route path="/artists/:slug" element={<P_ArtistPage />} />
+        <Route path="/events" element={<P_EventsPage />} />
+        <Route path="/events/:slug" element={<P_EventPage />} />
+        <Route path="/about" element={<P_AboutPage />} />
+        <Route path="*" element={<P_NotFoundPage />} />
       </Routes>
     </HashRouter>
   )
