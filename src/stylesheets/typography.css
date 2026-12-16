@@ -30,6 +30,13 @@
   font-weight: var(--weight-body-regular);
 }
 
+/* All headings in the new visual system are lowercase. */
+.type-v2--h1,
+.type-v2--h2,
+.type-v2--h3 {
+  text-transform: lowercase;
+}
+
 .type-v2--h1 {
   font-size: var(--type-h1-size);
   line-height: var(--type-h1-line);
