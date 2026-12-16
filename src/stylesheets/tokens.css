@@ -45,16 +45,16 @@
   --type-h3-tracking: -3px;
   --type-accent-caption-size: 16px;
   --type-accent-caption-line: 22px;
-  --type-accent-caption-tracking: 0;
+  --type-accent-caption-tracking: 0px;
   --type-button-size: 16px;
   --type-button-line: 24px;
-  --type-button-tracking: 0;
+  --type-button-tracking: 0px;
   --type-body-next-size: 20px;
   --type-body-next-line: 23px;
-  --type-body-next-tracking: -0.07em;
+  --type-body-next-tracking: -1.4px;
   --type-body-small-size: 16px;
   --type-body-small-line: 1;
-  --type-body-small-tracking: -0.07em;
+  --type-body-small-tracking: -1.12px;
 
   /* Figma outside stroke widths; CSS centered stroke needs 2x
      width with paint-order: stroke fill for an outside approximation. */
@@ -65,15 +65,28 @@
   --text-outline-dark: #000;
   --text-outline-light: #fff;
 
+  /* Approved role mapping: shared H3 for artists and exhibitions. */
+  --type-h1-outline: var(--text-outline-strong);
+  --type-h2-outline: var(--text-outline-strong);
+  --type-h3-outline: var(--text-outline-medium);
+  --type-accent-caption-outline: var(--text-outline-soft);
+  --type-button-outline: var(--text-outline-soft);
+  --type-body-next-outline: var(--text-outline-none);
+  --type-body-small-outline: var(--text-outline-none);
+
   /* Additional roles observed in the current horizontal layout. */
   --type-wordmark-size: 30px;
   --type-wordmark-line: 1.2;
-  --type-wordmark-tracking: -0.08em;
+  --type-wordmark-tracking: -2.4px;
+  --type-wordmark-outline: var(--text-outline-soft);
   --type-footer-brand-size: 130px;
   --type-footer-brand-line: 0.8;
   --type-footer-brand-tracking: -7px;
+  --type-footer-brand-outline: var(--text-outline-strong);
+  --type-footer-heading-outline: var(--type-h2-outline);
   --type-footer-link-size: 28px;
   --type-footer-link-line: 26px;
-  --type-footer-link-tracking: 0;
+  --type-footer-link-tracking: 0px;
+  --type-footer-link-outline: var(--text-outline-soft);
   --color-text-muted-next: #565656;
 }
