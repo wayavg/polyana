@@ -29,6 +29,13 @@
   --cta-padding-x: calc(var(--space-unit) * 10);
   --cta-padding-y: calc(var(--space-unit) * 5);
   --cta-gap: calc(var(--space-unit) * 16);
+  /* Roll-up motion: shared easing, different durations for interaction scale. */
+  --motion-roll-up: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-menu: 800ms;
+  --motion-cta: 400ms;
+  --motion-reveal: 200ms;
+  --motion-menu-content-delay: 400ms;
+  --motion-cta-content-delay: 120ms;
   --artwork-image-gap: calc(var(--space-unit) * 12);
   --artwork-info-gap: calc(var(--space-unit) * 4);
   --artwork-details-gap: calc(var(--space-unit) * 1);
