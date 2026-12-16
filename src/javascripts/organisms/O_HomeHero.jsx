@@ -6,7 +6,7 @@ import O_PurchaseDialog from './O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 
 // Content taken from the first frame of the approved horizontal layout.
-// Original artwork, texture and exit pictogram are pending asset transfer.
+// Original artwork and texture are pending asset transfer.
 const HERO_ARTWORK = {
   title: 'Переходные состояния',
   artist: 'Илья Шалашов',
@@ -34,7 +34,7 @@ export default function O_HomeHero() {
             <A_Typography system="v2" variant="accent-caption" tone="ink">независимое объединение художников</A_Typography>
           </div>
         </div>
-        <A_CTAButton className="home-hero__purchase" to={paths.works}>
+        <A_CTAButton variant="accent" className="home-hero__purchase" to={paths.works}>
           приобрести работу
         </A_CTAButton>
       </section>
