@@ -113,3 +113,23 @@
   letter-spacing: var(--type-menu-link-tracking);
   --type-outline: var(--text-outline-none);
 }
+
+/* Artwork caption, Figma 686:3416. */
+.type-v2--artwork-author {
+  font-family: var(--font-heading-next);
+  font-weight: var(--weight-heading);
+  font-size: var(--type-artwork-author-size);
+  line-height: var(--type-artwork-author-line);
+  letter-spacing: var(--type-artwork-author-tracking);
+  --type-outline: var(--type-artwork-author-outline);
+  color: var(--color-body);
+  text-transform: capitalize;
+}
+.type-v2--artwork-title {
+  font-family: var(--font-body);
+  font-weight: var(--weight-artwork-title);
+  font-size: var(--type-body-small-size);
+  line-height: var(--type-body-small-line);
+  letter-spacing: var(--type-body-small-tracking);
+  --type-outline: var(--text-outline-none);
+}
