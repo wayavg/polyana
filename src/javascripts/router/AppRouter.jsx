@@ -10,6 +10,7 @@ import P_EventPage from '../pages/P_EventPage.jsx'
 import P_AboutPage from '../pages/P_AboutPage.jsx'
 import P_TypographyPage from '../pages/P_TypographyPage.jsx'
 import P_GridPage from '../pages/P_GridPage.jsx'
+import P_ComponentsPage from '../pages/P_ComponentsPage.jsx'
 import P_NotFoundPage from '../pages/P_NotFoundPage.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 
@@ -46,6 +47,7 @@ export default function AppRouter() {
         <Route path="/about" element={<P_AboutPage />} />
         <Route path="/typography" element={<P_TypographyPage />} />
         <Route path="/grid" element={<P_GridPage />} />
+        <Route path="/components" element={<P_ComponentsPage />} />
         <Route path="*" element={<P_NotFoundPage />} />
       </Routes>
     </HashRouter>
