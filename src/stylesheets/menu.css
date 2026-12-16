@@ -20,8 +20,8 @@
 .compact-menu__header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--menu-group-gap);
+  justify-content: flex-start;
+  gap: calc(var(--space-unit) * 20);
 }
 .compact-menu__brand {
   display: inline-flex;
