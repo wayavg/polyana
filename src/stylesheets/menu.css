@@ -1,0 +1,89 @@
+/* Figma O_Menu: horizontal header, vertical disclosure panel, Hug height.
+   At 1440px the first grid track is 328px, plus 2 × 20px = 368px. */
+.compact-menu {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: start;
+  width: calc(100% + var(--menu-padding) * 2);
+  margin-left: calc(-1 * var(--grid-margin-x));
+  margin-top: calc(-1 * var(--grid-margin-y));
+  padding: var(--menu-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--menu-group-gap);
+  background: var(--color-white);
+  color: var(--color-body);
+  position: relative;
+  z-index: 4;
+}
+.compact-menu__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--menu-group-gap);
+}
+.compact-menu__brand {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+.compact-menu__toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--menu-icon-size);
+  width: var(--menu-icon-size);
+  height: var(--menu-icon-size);
+  padding: 0;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: 400 28px/1 var(--font-body);
+}
+.compact-menu__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--menu-group-gap);
+}
+.compact-menu__panel[hidden] { display: none; }
+.compact-menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--menu-link-gap);
+}
+.compact-menu__links a {
+  color: inherit;
+  text-decoration: none;
+}
+.compact-menu__links a:hover { text-decoration: underline; }
+.compact-menu__purchase {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 48px;
+  padding: var(--menu-cta-padding-y) var(--menu-padding);
+  margin-right: calc(-1 * var(--menu-padding));
+  background: var(--color-ink);
+  color: var(--color-white);
+  text-decoration: none;
+}
+.compact-menu :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.compact-menu__purchase:focus-visible { outline-color: var(--color-ink); }
+@media (min-width: 701px) and (max-width: 960px) {
+  .compact-menu { grid-column: 1 / span 2; width: min(368px, 100%); }
+}
+@media (max-width: 700px) {
+  .compact-menu {
+    grid-column: 1 / -1;
+    width: calc(100% + var(--grid-margin-x) * 2);
+  }
+  .home-hero.horizontal-screen { grid-template-rows: auto auto auto auto; }
+  .home-hero .home-preview-links { grid-row: 2; grid-column: 1 / -1; }
+  .home-hero .home-hero__intro { grid-row: 3; }
+  .home-hero .home-artwork { grid-row: 4; }
+}
