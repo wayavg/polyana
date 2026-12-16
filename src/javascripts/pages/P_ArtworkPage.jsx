@@ -9,11 +9,11 @@ import O_ArtworkGallery from '../organisms/O_ArtworkGallery.jsx'
 import O_PurchasePanel from '../organisms/O_PurchasePanel.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import O_Footer from '../organisms/O_Footer.jsx'
-import { ARTWORK_LIGHT, RELATED_ARTWORKS } from '../data/artworks.js'
+import { ARTWORKS } from '../data/artworks.js'
 
 export default function P_ArtworkPage({
-  artwork = ARTWORK_LIGHT,
-  relatedArtworks = RELATED_ARTWORKS
+  artwork = ARTWORKS[0],
+  relatedArtworks = ARTWORKS.filter((item) => item.id !== artwork.id)
 }) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -36,15 +36,14 @@ export default function P_ArtworkPage({
         <section className="editorial-section editorial-section--about">
           <A_Typography variant="h1">О произведении</A_Typography>
           <A_Typography>
-            Light — живописная работа Анны Гончаровой, созданная в 2025 году. Произведение
-            представлено в каталоге персональной выставки NON-PLACES, проходившей в
-            «Поляне» в 2026 году.
+            {artwork.description || 'Описание произведения пока не добавлено.'}
           </A_Typography>
         </section>
         <A_Divider className="page-rule page-rule--2" />
         <section className="editorial-section editorial-section--artist">
           <A_Typography variant="h1">Об авторе</A_Typography>
-          <A_Typography variant="h2">Анна Гончарова</A_Typography>
+          <A_Typography variant="h2">{artwork.artist}</A_Typography>
+          {artwork.artistId && <A_TextLink to={`/artists/${artwork.artistId}`}>О ХУДОЖНИКЕ</A_TextLink>}
           <A_Typography>
             В выставке NON-PLACES Анна Гончарова обращается к переходным состояниям и
             неопределённости. В проекте соединяются живопись, инсталляции и видеоарт.
@@ -84,15 +83,15 @@ export default function P_ArtworkPage({
               пограничного состояния.
             </A_Typography>
             <A_Typography variant="small">Куратор — Александра Зайцева</A_Typography>
-            <A_TextLink>ПОСМОТРЕТЬ ВЫСТАВКУ</A_TextLink>
+            <A_TextLink to={`/events/${artwork.eventId}`}>ПОСМОТРЕТЬ ВЫСТАВКУ</A_TextLink>
           </div>
         </section>
         <A_Divider className="page-rule page-rule--4" />
         <O_ArtworkGallery artworks={relatedArtworks} />
         <A_Divider className="page-rule page-rule--5" />
         <div className="page-next">
-          <A_TextLink arrow="">← ВСЕ РАБОТЫ</A_TextLink>
-          <A_TextLink arrow="→">ВСЕ ХУДОЖНИКИ</A_TextLink>
+          <A_TextLink to="/works" arrow="">← ВСЕ РАБОТЫ</A_TextLink>
+          <A_TextLink to="/artists" arrow="→">ВСЕ ХУДОЖНИКИ</A_TextLink>
         </div>
         <O_Footer />
       </div>
