@@ -1,0 +1,136 @@
+/* Figma 686:4047: a two-track image with two independent Hug panels. */
+.event-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--event-panel-padding);
+  padding: var(--event-panel-padding);
+  background: #e7e7e7;
+  color: var(--color-ink);
+}
+.event-card__image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.event-card__schedule,
+.event-card__info {
+  background: var(--color-white);
+  border: var(--event-panel-border) solid #000;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+.event-card__schedule {
+  width: calc((100% - var(--grid-column-gap)) / 2);
+  min-width: min(100%, 308px);
+  padding: var(--event-schedule-padding);
+  gap: var(--event-heading-gap);
+}
+.event-card__status {
+  color: var(--color-artwork-details);
+  margin: 0;
+  padding-inline-start: 30px;
+}
+.event-card__info {
+  width: 100%;
+  padding: var(--event-panel-padding);
+}
+.event-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--event-content-gap);
+  width: min(100%, calc(50% + 26px));
+  min-width: min(100%, 328px);
+}
+.event-card__heading,
+.event-card__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.event-card__heading { gap: var(--event-heading-gap); }
+.event-card__heading > p { text-transform: lowercase; }
+.event-card__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: auto;
+  overflow-wrap: anywhere;
+}
+.event-card__details {
+  color: var(--color-artwork-details);
+  gap: var(--event-panel-padding);
+}
+.event-card__credits a {
+  color: inherit;
+  text-decoration: none;
+}
+.event-card a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Place the event organism on the same grid as the other home screens. */
+.home-event-screen { background: #f1f1f1; }
+.home-events__intro {
+  grid-column: 1 / span 2;
+  grid-row: 2 / span 3;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+  width: 77%;
+}
+.home-events__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-left: 64px;
+}
+.home-events__link { color: inherit; text-decoration: none; }
+.home-events__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.home-events__card {
+  grid-column: 3 / span 2;
+  grid-row: 1 / -1;
+  margin-block: calc(-1 * var(--grid-margin-y));
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home-events__intro { width: 100%; }
+  .home-events__copy { padding-left: 16px; }
+}
+@media (max-width: 700px) {
+  .home-event-screen.horizontal-screen {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto;
+    padding-bottom: 48px;
+  }
+  .home-events__intro {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+  .home-events__copy { padding-left: 0; }
+  .home-events__card {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    min-height: 600px;
+  }
+}

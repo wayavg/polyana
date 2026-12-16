@@ -4,6 +4,7 @@ import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import O_HomeHero from '../organisms/O_HomeHero.jsx'
 import O_Menu from '../organisms/O_Menu.jsx'
 import O_HomeArtists from '../organisms/O_HomeArtists.jsx'
+import O_HomeEvents from '../organisms/O_HomeEvents.jsx'
 import useHorizontalWheel from '../hooks/useHorizontalWheel.js'
 
 export default function P_HomePage() {
@@ -26,6 +27,7 @@ export default function P_HomePage() {
         <Link to="/components">Компоненты</Link>
       </nav>
     </T_HorizontalLayout>
+    <O_HomeEvents />
     <O_HomeArtists />
     </main>
   )
