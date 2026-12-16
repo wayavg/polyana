@@ -102,7 +102,7 @@
 .home-preview-links a { color: inherit; }
 @media (max-width: 1150px), (max-height: 650px) {
   .home-hero__intro { padding-bottom: 16px; }
-  .home-hero__intro .type-v2--h1 { font-size: clamp(42px, 5.55vw, 80px); letter-spacing: -0.07em; }
+  .home-hero__intro .type-v2--h1 { font-size: clamp(42px, 5.55vw, 80px); letter-spacing: -3px; }
   .home-hero__copy { padding-left: 16px; }
   .home-hero__purchase { width: 100%; max-width: 328px; }
 }
