@@ -8,6 +8,8 @@ export default function O_Menu() {
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef(null)
   const toggleRef = useRef(null)
+  const panelRef = useRef(null)
+  const pointerInside = useRef(false)
   const panelId = useId()
 
   useEffect(() => {
@@ -32,7 +34,21 @@ export default function O_Menu() {
   const close = () => setIsOpen(false)
 
   return (
-    <header className="compact-menu" ref={rootRef}>
+    <header className="compact-menu" ref={rootRef}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== 'mouse') return
+        pointerInside.current = true
+        setIsOpen(true)
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== 'mouse') return
+        pointerInside.current = false
+        // Do not hide a link while it has keyboard focus.
+        if (!panelRef.current?.contains(document.activeElement)) close()
+      }}
+      onBlur={(event) => {
+        if (!pointerInside.current && !event.currentTarget.contains(event.relatedTarget)) close()
+      }}>
       <div className="compact-menu__header">
         <Link className="compact-menu__brand" to={paths.home} onClick={close}>
           <A_Typography system="v2" variant="wordmark" tone="ink">поляна</A_Typography>
@@ -44,7 +60,7 @@ export default function O_Menu() {
           <img className="compact-menu__pictogram" src={menuStairs} alt="" width={42} height={42} />
         </button>
       </div>
-      <div className="compact-menu__panel" id={panelId} hidden={!isOpen}>
+      <div className="compact-menu__panel" ref={panelRef} id={panelId} hidden={!isOpen}>
         <nav className="compact-menu__links" aria-label="Основные разделы">
           {SECTION_LINKS.map(({ to, title }) => (
             <Link key={to} to={to} onClick={close}>
