@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react'
+import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_Divider from '../atoms/A_Divider.jsx'
 import A_TextLink from '../atoms/A_TextLink.jsx'
@@ -42,8 +43,13 @@ export default function P_ArtworkPage({
         <A_Divider className="page-rule page-rule--2" />
         <section className="editorial-section editorial-section--artist">
           <A_Typography variant="h1">Об авторе</A_Typography>
-          <A_Typography variant="h2">{artwork.artist}</A_Typography>
-          {artwork.artistId && <A_TextLink to={`/artists/${artwork.artistId}`}>О ХУДОЖНИКЕ</A_TextLink>}
+          <A_Typography variant="h2">
+            {artwork.artistId ? (
+              <Link to={`/artists/${artwork.artistId}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                {artwork.artist}
+              </Link>
+            ) : artwork.artist}
+          </A_Typography>
           <A_Typography>
             В выставке NON-PLACES Анна Гончарова обращается к переходным состояниям и
             неопределённости. В проекте соединяются живопись, инсталляции и видеоарт.
