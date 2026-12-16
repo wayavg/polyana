@@ -19,6 +19,7 @@ export default function P_HomePage() {
         <button type="button" aria-pressed={showGrid} onClick={() => setShowGrid(!showGrid)}>{showGrid ? "Скрыть сетку" : "Показать сетку"}</button>
         <Link to="/grid">Тест скролла</Link>
         <Link to="/typography">Типографика</Link>
+        <Link to="/components">Компоненты</Link>
       </nav>
     </T_HorizontalLayout>
   )
