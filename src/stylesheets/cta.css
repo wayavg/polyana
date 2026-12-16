@@ -28,14 +28,13 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  height: 24px;
-  max-width: 30%;
-  font: 400 24px/24px var(--font-body);
+  width: 82px;
+  height: 42px;
   pointer-events: none;
 }
-.a-cta__icon img { max-height: 100%; width: auto; }
+.a-cta__icon img { display: block; width: 82px; height: 42px; max-width: none; }
 @media (hover: hover) {
-  .a-cta:hover .a-cta__icon { display: inline-flex; }
+  .a-cta:not(:disabled):hover .a-cta__icon { display: inline-flex; }
 }
 .a-cta:focus-visible .a-cta__icon,
 .a-cta:active .a-cta__icon { display: inline-flex; }
