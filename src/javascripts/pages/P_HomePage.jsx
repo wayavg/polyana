@@ -1,6 +1,7 @@
 import React from 'react'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import O_HomeHero from '../organisms/O_HomeHero.jsx'
+import O_HomeAddress from '../organisms/O_HomeAddress.jsx'
 import O_Menu from '../organisms/O_Menu.jsx'
 import O_HomeArtists from '../organisms/O_HomeArtists.jsx'
 import O_HomeEvents from '../organisms/O_HomeEvents.jsx'
@@ -17,6 +18,7 @@ export default function P_HomePage() {
         <T_HorizontalLayout as="section" className="home-hero">
           <O_HomeHero />
         </T_HorizontalLayout>
+        <O_HomeAddress />
         <O_HomeEvents />
         <O_HomeArtists />
       </main>
