@@ -69,7 +69,7 @@ export default function O_Menu() {
             </Link>
           ))}
         </nav>
-        <A_CTAButton className="compact-menu__purchase" to={paths.works} onClick={close}>
+        <A_CTAButton variant="accent" className="compact-menu__purchase" to={paths.works} onClick={close}>
           приобрести работу
         </A_CTAButton>
       </div>
