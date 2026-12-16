@@ -1,0 +1,45 @@
+import React from 'react'
+import A_Typography from '../atoms/A_Typography.jsx'
+import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
+import { SPACE } from '../data/space.js'
+import formatRussianText from '../utils/formatRussianText.js'
+
+export default function O_HomeFooter() {
+  return (
+    <T_HorizontalLayout as="footer" className="home-footer-screen">
+      <A_Typography system="v2" variant="h2" as="p" tone="ink" className="home-footer__heading">
+        независимое объединение художников
+      </A_Typography>
+      <div className="home-footer__identity">
+        <A_Typography system="v2" variant="footer-brand" tone="ink" className="home-footer__brand">
+          поляна
+        </A_Typography>
+        <div className="home-footer__contacts">
+          <address className="home-footer__address">
+            <A_Typography system="v2" variant="body">
+              {SPACE.city},<br />
+              {formatRussianText(SPACE.address)}
+            </A_Typography>
+          </address>
+          <A_Typography system="v2" variant="body">{formatRussianText(SPACE.hours)}</A_Typography>
+          {SPACE.phone && (
+            <A_Typography system="v2" variant="body" as="a" href={'tel:' + SPACE.phone.replace(/[^+\d]/g, '')}>
+              {SPACE.phone}
+            </A_Typography>
+          )}
+        </div>
+      </div>
+      <div className="home-footer__social">
+        <A_Typography system="v2" variant="body">анонсы и новости</A_Typography>
+        {SPACE.telegramUrl ? (
+          <A_Typography system="v2" variant="footer-link" tone="ink" as="a"
+            href={SPACE.telegramUrl} target="_blank" rel="noopener noreferrer">
+            Telegram ↗
+          </A_Typography>
+        ) : (
+          <A_Typography system="v2" variant="footer-link" tone="ink">Telegram ↗</A_Typography>
+        )}
+      </div>
+    </T_HorizontalLayout>
+  )
+}
