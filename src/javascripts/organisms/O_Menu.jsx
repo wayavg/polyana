@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
+import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import menuStairs from '../../assets/images/menu-stairs.svg'
 import { paths, SECTION_LINKS } from '../router/paths.js'
 
@@ -68,9 +69,9 @@ export default function O_Menu() {
             </Link>
           ))}
         </nav>
-        <Link className="compact-menu__purchase" to={paths.works} onClick={close}>
-          <A_Typography system="v2" variant="button" tone="inverse">приобрести работу</A_Typography>
-        </Link>
+        <A_CTAButton className="compact-menu__purchase" to={paths.works} onClick={close}>
+          приобрести работу
+        </A_CTAButton>
       </div>
     </header>
   )
