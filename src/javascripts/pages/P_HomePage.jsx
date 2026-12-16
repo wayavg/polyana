@@ -2,11 +2,13 @@ import React, { useState } from 'react'
 import { Link } from 'react-router'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import O_HomeHero from '../organisms/O_HomeHero.jsx'
+import O_Menu from '../organisms/O_Menu.jsx'
 
 export default function P_HomePage() {
   const [showGrid, setShowGrid] = useState(false)
   return (
     <T_HorizontalLayout className="home-hero">
+      <O_Menu />
       <O_HomeHero />
       {showGrid && (
         <div className="home-grid-overlay" aria-hidden="true">
