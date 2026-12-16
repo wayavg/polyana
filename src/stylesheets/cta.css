@@ -1,8 +1,12 @@
-/* CTA: 2px spacing scale, hug height, stable geometry on interaction. */
+/* CTA: 2px spacing scale, hug width and height; icon expands the button on interaction. */
 .a-cta {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  justify-self: start;
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
   gap: var(--cta-gap);
   min-width: 0;
   padding: var(--cta-padding-y) var(--cta-padding-x);
@@ -20,22 +24,21 @@
   min-width: 0;
 }
 .a-cta__icon {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
   height: 24px;
   max-width: 30%;
   font: 400 24px/24px var(--font-body);
-  opacity: 0;
   pointer-events: none;
 }
 .a-cta__icon img { max-height: 100%; width: auto; }
 @media (hover: hover) {
-  .a-cta:hover .a-cta__icon { opacity: 1; }
+  .a-cta:hover .a-cta__icon { display: inline-flex; }
 }
 .a-cta:focus-visible .a-cta__icon,
-.a-cta:active .a-cta__icon { opacity: 1; }
+.a-cta:active .a-cta__icon { display: inline-flex; }
 .a-cta:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 4px;
