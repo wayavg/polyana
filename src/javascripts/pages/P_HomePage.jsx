@@ -9,13 +9,17 @@ import useHomeLoop from '../hooks/useHomeLoop.js'
 export default function P_HomePage() {
   const scrollRef = useHomeLoop()
   return (
-    <main className="home-scroll" ref={scrollRef} tabIndex={0} aria-label="Горизонтальная композиция Поляны">
-      <T_HorizontalLayout as="section" className="home-hero">
+    <>
+      <div className="home-fixed-menu spatial-grid">
         <O_Menu />
-        <O_HomeHero />
-      </T_HorizontalLayout>
-      <O_HomeEvents />
-      <O_HomeArtists />
-    </main>
+      </div>
+      <main className="home-scroll" ref={scrollRef} tabIndex={0} aria-label="Горизонтальная композиция Поляны">
+        <T_HorizontalLayout as="section" className="home-hero">
+          <O_HomeHero />
+        </T_HorizontalLayout>
+        <O_HomeEvents />
+        <O_HomeArtists />
+      </main>
+    </>
   )
 }
