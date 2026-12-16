@@ -14,7 +14,7 @@ export default function P_GridPage() {
         role="region" aria-label="Горизонтальная сетка, используйте стрелки или прокрутку"
         style={{ '--grid-screens': SCREENS, '--grid-columns-total': COLUMNS }}>
         {[-1, 0, 1].map((copy) => (
-          <div className="grid-preview__strip" key={copy} ref={copy === 0 ? stripRef : undefined} aria-hidden="true">
+          <div className="spatial-grid grid-preview__strip" key={copy} ref={copy === 0 ? stripRef : undefined} aria-hidden="true">
             {Array.from({ length: 4 }, (_, row) =>
               Array.from({ length: COLUMNS }, (_, col) => (
                 <div className="grid-preview__cell" key={row * COLUMNS + col}

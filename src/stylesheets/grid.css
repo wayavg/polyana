@@ -1,3 +1,13 @@
+/* Shared spatial grid: all tracks follow the available space. */
+.spatial-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns-total, var(--grid-columns)), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-rows), minmax(0, 1fr));
+  column-gap: var(--grid-column-gap);
+  row-gap: var(--grid-row-gap);
+  padding: var(--grid-margin-y) var(--grid-margin-x);
+}
+
 /* Continuous grid. Each 4-column group equals the viewport width.
    16px + 16px at adjacent strip edges equals the 32px column gap. */
 .grid-preview {
@@ -23,15 +33,9 @@
 .grid-preview__viewport::-webkit-scrollbar { display: none; }
 .grid-preview__viewport:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .grid-preview__strip {
-  display: grid;
   flex: 0 0 calc(var(--grid-screens) * 100%);
   min-width: 0;
   height: 100%;
-  grid-template-columns: repeat(var(--grid-columns-total), minmax(0, 1fr));
-  grid-template-rows: repeat(var(--grid-rows), minmax(0, 1fr));
-  column-gap: var(--grid-column-gap);
-  row-gap: var(--grid-row-gap);
-  padding: var(--grid-margin-y) var(--grid-margin-x);
 }
 .grid-preview__cell {
   min-width: 0;
