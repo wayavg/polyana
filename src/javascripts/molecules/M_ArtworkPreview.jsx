@@ -10,10 +10,12 @@ export default function M_ArtworkPreview({ artwork }) {
           {artwork.artist} · {artwork.year}
         </A_Typography>
       </div>
-      <img
-        src={artwork.image}
-        alt={artwork.title + ' — ' + artwork.artist}
-      />
+      {artwork.image && (
+        <img
+          src={artwork.image}
+          alt={artwork.title + ' — ' + artwork.artist}
+        />
+      )}
     </div>
   )
 }
