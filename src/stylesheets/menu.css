@@ -117,3 +117,26 @@
   .home-hero .home-hero__intro { grid-row: 2; }
   .home-hero .home-artwork { grid-row: 3; }
 }
+
+/* Home navigation stays outside the rotating scroll container.
+   The same four grid tracks preserve the original width and alignment. */
+.home-fixed-menu {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  grid-template-rows: auto;
+  pointer-events: none;
+}
+.home-fixed-menu > .compact-menu {
+  pointer-events: auto;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+@media (max-width: 700px) {
+  .home-hero.horizontal-screen {
+    padding-top: calc(var(--menu-icon-size) + 2 * var(--menu-padding) + var(--grid-margin-y));
+    grid-template-rows: auto auto;
+  }
+  .home-hero .home-hero__intro { grid-row: 1; }
+  .home-hero .home-artwork { grid-row: 2; }
+}
