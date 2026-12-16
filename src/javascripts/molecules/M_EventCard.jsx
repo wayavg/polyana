@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
+import exitPictogram from '../../assets/images/cta-exit.svg'
 import { paths } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
@@ -29,7 +30,10 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
             </A_Typography>
             <A_Typography system="v2" variant="h3" tone="ink">
               <Link to={paths.event(event.id)} className="event-card__link">
-                {event.title} <span aria-hidden="true">→</span>
+                <span className="event-card__title">{event.title}</span>
+                <span className="event-card__exit" aria-hidden="true">
+                  <img src={exitPictogram} alt="" width={82} height={42} />
+                </span>
               </Link>
             </A_Typography>
           </div>
