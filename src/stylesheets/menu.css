@@ -1,5 +1,5 @@
 /* O_Menu: Hug Contents horizontally, with equal 20px side padding.
-   The header determines the width; the disclosure panel follows it. */
+   The widest content (header or CTA) determines the width. */
 .compact-menu {
   grid-column: 1;
   grid-row: 1;
@@ -21,7 +21,7 @@
 .compact-menu__header {
   display: flex;
   align-items: flex-start;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: calc(var(--space-unit) * 20);
 }
 .compact-menu__brand {
@@ -52,7 +52,6 @@
 }
 /* Animate natural content height without measuring or hardcoding the open size. */
 .compact-menu__panel {
-  contain: inline-size;
   min-width: 0;
   display: grid;
   grid-template-rows: 0fr;
@@ -105,7 +104,8 @@
   max-width: 100%;
 }
 .compact-menu__purchase .a-cta__label {
-  white-space: normal;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .compact-menu :is(a, button):focus-visible {
   outline: 2px solid currentColor;
