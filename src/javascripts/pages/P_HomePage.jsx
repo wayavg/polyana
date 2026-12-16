@@ -8,6 +8,7 @@ export default function P_HomePage() {
     <T_DefaultLayout title="Поляна">
       <p>Главная страница — технический прототип.</p>
       <Link to={paths.artwork('light')}>Смотреть Light</Link>
+      <p><Link to="/typography">Дизайн-система: типографика</Link></p>
     </T_DefaultLayout>
   )
 }
