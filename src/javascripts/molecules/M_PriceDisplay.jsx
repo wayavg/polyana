@@ -14,7 +14,7 @@ export default function M_PriceDisplay({ price, note, compact = false }) {
         as="p"
         variant={compact ? 'h2' : 'h1'}
       >
-        {formatRuble(price)}
+        {Number.isFinite(price) ? formatRuble(price) : 'По запросу'}
       </A_Typography>
       {note && <A_Typography variant="caption">{note}</A_Typography>}
     </div>
