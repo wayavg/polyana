@@ -1,0 +1,66 @@
+/* Figma 686:4020. Text begins in column two, row two. */
+.home-about-screen {
+  background: #f1f1f1;
+  color: var(--color-body);
+}
+.home-about__intro {
+  grid-column: 2 / span 2;
+  grid-row: 2 / span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 77%;
+  min-width: 0;
+  gap: calc(var(--space-unit) * 12);
+}
+.home-about__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-inline-start: calc(var(--space-unit) * 32);
+  gap: calc(var(--space-unit) * 6);
+}
+.home-about__link { color: inherit; text-decoration: none; }
+.home-about__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.home-about__photo {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+.home-about__photo--green {
+  grid-column: 2;
+  grid-row: 3 / -1;
+  align-self: end;
+  aspect-ratio: 328 / 271.318;
+  max-height: 100%;
+  margin-bottom: calc(-1 * var(--grid-margin-y));
+  object-position: center 72%;
+}
+.home-about__photo--bright {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  align-self: start;
+  aspect-ratio: 328 / 386.909;
+  max-height: calc(100% + var(--grid-margin-y));
+  margin-top: calc(-1 * var(--grid-margin-y));
+  object-position: center;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home-about__intro { width: 100%; }
+  .home-about__copy { padding-inline-start: 16px; }
+}
+@media (max-width: 700px) {
+  .home-about-screen.horizontal-screen {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    padding-bottom: 48px;
+  }
+  .home-about__intro { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+  .home-about__copy { padding-inline-start: 0; }
+  .home-about__photo { grid-column: 1 / -1; grid-row: auto; margin: 0; max-height: none; }
+}
