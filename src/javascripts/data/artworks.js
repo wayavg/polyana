@@ -50,3 +50,15 @@ export const RELATED_ARTWORKS = [
     image: perspectiveImage
   }
 ]
+
+export const ARTWORKS = [ARTWORK_LIGHT, ...RELATED_ARTWORKS].map((artwork) => ({
+  ...artwork,
+  artistId: 'anna-goncharova',
+  eventId: 'non-places',
+  exhibition: ARTWORK_LIGHT.exhibition,
+  exhibitionYear: ARTWORK_LIGHT.exhibitionYear,
+  exhibitionImage: ARTWORK_LIGHT.exhibitionImage,
+  ...(artwork.id === 'light' ? {
+    description: 'Light — живописная работа Анны Гончаровой, созданная в 2025 году. Произведение представлено в каталоге персональной выставки NON-PLACES, проходившей в «Поляне» в 2026 году.'
+  } : {})
+}))
