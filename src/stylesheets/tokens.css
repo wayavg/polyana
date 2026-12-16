@@ -25,6 +25,11 @@
   --layout-gutter: 64px;
   --layout-content: 1312px;
   --space-unit: 4px;
+  --grid-rows: 4;
+  --grid-margin-x: 16px;
+  --grid-margin-y: 20px;
+  --grid-column-gap: 32px;
+  --grid-row-gap: 20px;
   --stroke: 1px;
 
   /* New horizontal layout typography — Figma 687:4449.
