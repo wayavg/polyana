@@ -28,7 +28,7 @@
   --space-unit: 2px;
   --cta-padding-x: calc(var(--space-unit) * 10);
   --cta-padding-y: calc(var(--space-unit) * 5);
-  --cta-gap: calc(var(--space-unit) * 8);
+  --cta-gap: calc(var(--space-unit) * 16);
   --artwork-image-gap: calc(var(--space-unit) * 12);
   --artwork-info-gap: calc(var(--space-unit) * 4);
   --artwork-details-gap: calc(var(--space-unit) * 1);
