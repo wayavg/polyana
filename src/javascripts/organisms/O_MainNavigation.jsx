@@ -4,10 +4,10 @@ import A_Typography from '../atoms/A_Typography.jsx'
 import M_NavigationItem from '../molecules/M_NavigationItem.jsx'
 
 const ITEMS = [
-  ['01', 'Работы', 'ПРОИЗВЕДЕНИЯ', 0],
-  ['02', 'Художники', 'ЛЮДИ И ИХ ПРАКТИКИ', 192],
-  ['03', 'События', 'ВЫСТАВКИ И АРХИВ', 72],
-  ['04', 'О Поляне', 'ИСТОРИЯ И КОМАНДА', 320]
+  ['01', 'Работы', 'ПРОИЗВЕДЕНИЯ', 0, '/works'],
+  ['02', 'Художники', 'ЛЮДИ И ИХ ПРАКТИКИ', 192, '/artists'],
+  ['03', 'События', 'ВЫСТАВКИ И АРХИВ', 72, '/events'],
+  ['04', 'О Поляне', 'ИСТОРИЯ И КОМАНДА', 320, '/about']
 ]
 
 export default function O_MainNavigation({ isOpen, onClose }) {
@@ -45,13 +45,15 @@ export default function O_MainNavigation({ isOpen, onClose }) {
       <div className="main-navigation__rule" />
       <A_Typography variant="eyebrow">ПЕРЕКЛИЧКА / 04 ГОЛОСА</A_Typography>
       <nav aria-label="Основные разделы">
-        {ITEMS.map(([number, title, description, offset]) => (
+        {ITEMS.map(([number, title, description, offset, to]) => (
           <M_NavigationItem
             key={number}
             number={number}
             title={title}
             description={description}
             offset={offset}
+            to={to}
+            onClick={onClose}
           />
         ))}
       </nav>
