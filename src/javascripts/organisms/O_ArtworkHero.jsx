@@ -11,7 +11,7 @@ export default function O_ArtworkHero({ artwork, onZoom }) {
       aria-labelledby="artwork-title"
     >
       <div className="artwork-hero__back">
-        <A_TextLink arrow="">← ВСЕ РАБОТЫ</A_TextLink>
+        <A_TextLink to="/works" arrow="">← ВСЕ РАБОТЫ</A_TextLink>
       </div>
       <A_Typography
         variant="display"
@@ -38,13 +38,13 @@ export default function O_ArtworkHero({ artwork, onZoom }) {
         <A_Typography variant="eyebrow">
           {artwork.exhibition} · {artwork.exhibitionYear}
         </A_Typography>
-        <A_TextLink>О ВЫСТАВКЕ</A_TextLink>
+        <A_TextLink to={artwork.eventId ? `/events/${artwork.eventId}` : undefined}>О ВЫСТАВКЕ</A_TextLink>
       </div>
       <figure className="artwork-hero__visual">
         <div className="artwork-hero__image">
           <img
             src={artwork.image}
-            alt={'Картина ' + artwork.title + ' Анны Гончаровой'}
+            alt={artwork.title + ' — ' + artwork.artist}
           />
         </div>
         <figcaption>
