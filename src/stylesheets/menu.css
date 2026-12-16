@@ -67,8 +67,7 @@
 }
 .compact-menu__links a:hover { text-decoration: underline; }
 .compact-menu__purchase {
-  align-self: stretch;
-  margin-right: calc(-1 * var(--menu-padding));
+  align-self: flex-start;
 }
 .compact-menu :is(a, button):focus-visible {
   outline: 2px solid currentColor;
