@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { Link } from 'react-router'
+import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
 import O_PurchaseDialog from './O_PurchaseDialog.jsx'
@@ -34,10 +34,9 @@ export default function O_HomeHero() {
             <A_Typography system="v2" variant="accent-caption" tone="ink">независимое объединение художников</A_Typography>
           </div>
         </div>
-        <Link className="home-hero__purchase" to={paths.works}>
-          <A_Typography system="v2" variant="button" tone="inverse">приобрести работу</A_Typography>
-          <span className="home-hero__icon-slot" aria-hidden="true">→</span>
-        </Link>
+        <A_CTAButton className="home-hero__purchase" to={paths.works}>
+          приобрести работу
+        </A_CTAButton>
       </section>
       <M_HomeArtwork artwork={HERO_ARTWORK} onPurchase={() => setDialogOpen(true)} />
       <O_PurchaseDialog artwork={HERO_ARTWORK} isOpen={dialogOpen} onClose={closeDialog} />
