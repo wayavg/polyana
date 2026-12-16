@@ -28,6 +28,8 @@
 .artist-card__footer {
   display: flex;
   align-items: flex-end;
+  /* Align the link's text baseline with the last practice, not the line box. */
+  align-items: last baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--artist-card-practice-gap);
