@@ -7,7 +7,8 @@ import formatRussianText from '../utils/formatRussianText.js'
 
 export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel }) {
   return (
-    <article className={['event-card', className].filter(Boolean).join(' ')}>
+    <Link to={paths.event(event.id)} className={['event-card', className].filter(Boolean).join(' ')}
+      aria-label={'Открыть выставку «' + event.title + '»'}>
       {event.image && (
         <img className="event-card__image" src={event.image}
           alt={event.imageAlt || event.title} />
@@ -29,12 +30,12 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
               {event.type}
             </A_Typography>
             <A_Typography system="v2" variant="h3" tone="ink">
-              <Link to={paths.event(event.id)} className="event-card__link">
+              <span className="event-card__link">
                 <span className="event-card__title">{event.title}</span>
                 <span className="event-card__exit" aria-hidden="true">
                   <img src={exitPictogram} alt="" width={82} height={42} />
                 </span>
-              </Link>
+              </span>
             </A_Typography>
           </div>
           <div className="event-card__details">
@@ -46,7 +47,7 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
             <div className="event-card__credits">
               {artist && (
                 <A_Typography system="v2" variant="body">
-                  — художник <Link to={paths.artist(artist.id)}>{artist.name}</Link>
+                  — художник {artist.name}
                 </A_Typography>
               )}
               {event.curator && (
@@ -56,6 +57,6 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
           </div>
         </div>
       </div>
-    </article>
+    </Link>
   )
 }

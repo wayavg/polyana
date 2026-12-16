@@ -12,6 +12,8 @@
   padding: var(--event-panel-padding);
   background: #e7e7e7;
   color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
 }
 .event-card__image {
   position: absolute;
@@ -96,20 +98,20 @@
   transition: opacity var(--motion-reveal) var(--motion-roll-up);
 }
 @media (hover: hover) {
-  .event-card__link:hover .event-card__exit {
+  .event-card:hover .event-card__exit {
     width: var(--event-exit-width);
     margin-inline-start: var(--cta-gap);
   }
-  .event-card__link:hover .event-card__exit img {
+  .event-card:hover .event-card__exit img {
     opacity: 1;
     transition-delay: var(--motion-cta-content-delay);
   }
 }
-.event-card__link:is(:focus-visible, :active) .event-card__exit {
+.event-card:is(:focus-visible, :active) .event-card__exit {
   width: var(--event-exit-width);
   margin-inline-start: var(--cta-gap);
 }
-.event-card__link:is(:focus-visible, :active) .event-card__exit img { opacity: 1; }
+.event-card:is(:focus-visible, :active) .event-card__exit img { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .event-card__exit, .event-card__exit img { transition: none; }
 }
@@ -118,13 +120,9 @@
   color: var(--color-artwork-details);
   gap: var(--event-panel-padding);
 }
-.event-card__credits a {
-  color: inherit;
-  text-decoration: none;
-}
-.event-card a:focus-visible {
+.event-card:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline-offset: -4px;
 }
 
 /* Place the event organism on the same grid as the other home screens. */
