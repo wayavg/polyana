@@ -96,7 +96,10 @@
   .home-scroll .event-card__schedule, .home-scroll .event-card__info,
   .folio .event-leaf .event-card :is(.event-card__schedule,.event-card__info) { min-width: 0; width: 100%; padding: 12px; }
   .home-scroll .event-card__details, .folio .event-card__details { width: 100%; }
-  .home-scroll .home-event-screen--encore .event-card__details { display: none; }
+  .event-card .type-v2--body {
+    font-weight: var(--weight-body-regular);
+    -webkit-text-stroke-width: 0;
+  }
   .folio .event-leaf .event-card :is(.event-card__credits,.event-card__details > .type-v2--body) { display: flex; }
   .home-scroll > .home-exit-screen {
     display: block; padding: 0; margin-bottom: var(--mobile-space);

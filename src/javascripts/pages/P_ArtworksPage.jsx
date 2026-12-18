@@ -122,7 +122,7 @@ export default function P_ArtworksPage() {
     </div>
   </div>
   return <>
-    <T_ExhibitionLayout horizontal title="Работы" className="folio--catalog" resetKey={params.toString()}
+    <T_ExhibitionLayout horizontal wheelAcrossLayout title="Работы" className="folio--catalog" resetKey={params.toString()}
       style={{ '--catalog-track-count': trackCount }} toolbar={toolbar}>
       <Intro kicker="Каталог произведений" title="работы" lead="Живопись, графика и объекты художников «Поляны». Выберите, с чего начать.">
         {mobile && <div className="folio-filters" role="group" aria-label="Фильтры каталога">{fields.map(([key, label]) => {

@@ -21,8 +21,9 @@ export function Intro({ kicker, title, lead, children }) {
 }
 export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
 
-export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar }) {
-  const ref = useHorizontalWheel(), bar = useRef(null)
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false }) {
+  const { ref, layoutRef } = useHorizontalWheel({ enabled: horizontal, acrossLayout: wheelAcrossLayout })
+  const bar = useRef(null)
   const { pathname } = useLocation()
   const [canScroll, setCanScroll] = useState(false)
   useEffect(() => { document.title = title + ' | Поляна' }, [title])
@@ -49,7 +50,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
     const dest = { ArrowRight: el.scrollLeft + step, PageDown: el.scrollLeft + step, ArrowLeft: el.scrollLeft - step, PageUp: el.scrollLeft - step, Home: 0, End: el.scrollWidth }[e.key]
     if (dest !== undefined) { e.preventDefault(); el.scrollTo({ left: dest, behavior: 'instant' }) }
   }
-  return <div className={['folio', horizontal ? 'folio--rail' : 'folio--vertical', className].filter(Boolean).join(' ')} style={style}>
+  return <div ref={layoutRef} className={['folio', horizontal ? 'folio--rail' : 'folio--vertical', className].filter(Boolean).join(' ')} style={style}>
     <a className="folio-skip" href="#folio-main" onClick={e => { e.preventDefault(); document.getElementById('folio-main')?.focus() }}>К содержанию</a>
     <div className="home-fixed-menu spatial-grid"><O_Menu />{toolbar}</div>
     <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>

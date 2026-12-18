@@ -25,8 +25,9 @@
   .folio--catalog .home-fixed-menu > .catalog-toolbar {
     position: absolute;
     inset-block-start: 0;
-    /* Allow for the expanded purchase button and font metrics in WebKit. */
-    inset-inline: 320px var(--grid-margin-x);
+    /* Start near the closed menu; its expanded panel stacks above the strip. */
+    inset-inline: 282px var(--grid-margin-x);
+    z-index: 1;
     block-size: calc(var(--menu-icon-size) + 2 * var(--menu-padding));
     display: grid;
     align-content: center;
@@ -42,19 +43,19 @@
   .folio--catalog .catalog-filters-desktop {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: start;
     inline-size: max-content;
     min-inline-size: 100%;
-    gap: clamp(18px, 1.45vw, 28px);
+    gap: clamp(22px, 1.8vw, 32px);
     padding: 5px 4px;
   }
-  .folio--catalog .catalog-chip-group { display: flex; align-items: center; gap: 4px; }
+  .folio--catalog .catalog-chip-group { display: flex; align-items: center; gap: 8px; }
   .folio--catalog .catalog-chip {
     appearance: none;
     border: 1px solid #6f6b61;
     border-radius: 999px;
     min-block-size: 34px;
-    padding: 6px clamp(5.5px, .39vw, 9px);
+    padding: 6px clamp(12px, .86vw, 14px);
     background: transparent;
     color: var(--ink);
     font: 500 clamp(13px, .875vw, 14px)/1.15 var(--font-body);
@@ -114,12 +115,12 @@
 
 /* Keep both filters visible on a smaller desktop. The two rows still share
    one horizontal scroller, without making the fixed toolbar any taller. */
-@media (min-width: 701px) and (max-width: 1200px) {
+@media (min-width: 701px) and (max-width: 1849px) {
   .folio--catalog .catalog-filters-desktop {
     display: grid;
     grid-template-columns: max-content max-content;
     grid-template-rows: repeat(2, max-content);
-    gap: 4px 12px;
+    gap: 6px 16px;
     padding-block: 4px;
   }
   .folio--catalog .catalog-chip-group { grid-column: 1; justify-self: start; }

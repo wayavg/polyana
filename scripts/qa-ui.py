@@ -41,7 +41,12 @@ with sync_playwright() as pw:
               ("two-column handwriting at the edge", x, right, width, edge))
     paradise = page.locator(".home-event-screen--encore .event-card")
     expect(paradise.locator(".event-card__title")).to_be_visible()
-    expect(paradise.locator(".event-card__details")).not_to_be_visible()
+    expect(paradise.locator(".event-card__details")).to_be_visible()
+    expect(paradise.locator(".event-card__details")).to_contain_text("Кристина Сергеева")
+    check(all(weight == "400" and stroke == "0px" for weight, stroke in
+              page.locator(".event-card .type-v2--body").evaluate_all(
+                  "els => els.map(el => [getComputedStyle(el).fontWeight, getComputedStyle(el).webkitTextStrokeWidth])")),
+          "regular, unstroked body copy on mobile event cards")
     goto("/events/paradise")
     expect(page.locator("main")).to_contain_text("Кристина Сергеева")
     # Phone layout flows down the document, not through a nested rail.
@@ -91,6 +96,14 @@ with sync_playwright() as pw:
               for i, p in enumerate(photo_boxes[:-1]) if i not in (2, 8)),
           "only two pictures per cluster, with larger gaps elsewhere")
     toolbar_left = toolbar.bounding_box()["x"]
+    # The rail reports clipped vertical overflow, which must not swallow a trackpad gesture.
+    page.mouse.move(900, 380)
+    page.mouse.wheel(0, 250)
+    page.wait_for_function("document.querySelector('.folio-rail').scrollLeft>180")
+    chip = kind_group.get_by_role("button", name="Все", exact=True).bounding_box()
+    page.mouse.move(chip["x"]+chip["width"]/2, chip["y"]+chip["height"]/2)
+    page.mouse.wheel(0, -250)
+    page.wait_for_function("document.querySelector('.folio-rail').scrollLeft<40")
     rail.focus()
     page.keyboard.press("ArrowRight")
     page.wait_for_function("document.querySelector('.folio-rail').scrollLeft>100")
