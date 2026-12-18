@@ -106,11 +106,11 @@
 }
 .home-artists__author-group .home-artists__card { grid-column: 2; grid-row: 1; }
 .home-artist-screen--2 .home-artists__card { grid-column: 2; grid-row: 3 / -1; }
-/* Start Anna's text in the first row; only clear the fixed collapsed menu. */
+/* Start Anna's text at the first grid row, without extra menu clearance. */
 .home-artist-screen--3 .home-artists__card {
   grid-column: 1;
   grid-row: 1 / -1;
-  padding-top: calc(var(--menu-icon-size) + 2 * var(--menu-padding) - var(--grid-margin-y) + 12px);
+  padding-top: 0;
 }
 
 /* The wide photograph occupies two tracks; portrait and square works use one.
