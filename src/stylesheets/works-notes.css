@@ -79,6 +79,24 @@
   .folio--catalog .catalog-ink-column { padding-block: 10px; }
 }
 
+/* When a small or shallow display brings a caption up into the picture
+   rows, put the handwriting nearer the top instead of narrowing its measure. */
+@media (min-width: 701px) and (max-width: 1000px) and (max-height: 520px) {
+  .folio--catalog .catalog-ink-column--behind:not([data-ink-behind='gorbunov-fabrika-road']) {
+    align-items: start;
+    padding-block-start: 9px;
+  }
+  /* This label is tall enough to push its end-aligned image up a row. */
+  .folio--catalog .catalog-ink-column[data-ink-behind='krasnaya'] { grid-row-start: 2; }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .folio--catalog .catalog-ink-column[data-ink-behind='ilya-portfolio'] {
+    align-items: start;
+    padding-block-start: 9px;
+  }
+}
+
 @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
   .folio--catalog .catalog-ink-copy { transform: translate3d(var(--notes-travel-x, 0px), 0, 0); }
 }
