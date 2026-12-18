@@ -51,9 +51,13 @@
   }
   .folio--catalog .catalog-chip-group { display: flex; align-items: center; gap: 8px; }
   .folio--catalog .catalog-chip {
+    --catalog-hanger-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
     appearance: none;
     border: 1px solid #6f6b61;
-    border-radius: 999px;
+    border-radius: 0;
     min-block-size: 34px;
     padding: 6px clamp(12px, .86vw, 14px);
     background: transparent;
@@ -61,15 +65,42 @@
     font: 500 clamp(13px, .875vw, 14px)/1.15 var(--font-body);
     letter-spacing: -.04em;
     white-space: nowrap;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    transition: border-color 140ms ease;
   }
-  .folio--catalog .catalog-chip:hover { background: #e2e0d9; border-color: var(--ink); }
+  .folio--catalog .catalog-chip:hover { border-color: var(--ink); }
   .folio--catalog .catalog-chip[aria-pressed='true'] {
     border-color: var(--ink);
     background: var(--ink);
     color: var(--paper);
   }
+  .folio--catalog .catalog-chip__hanger {
+    display: block;
+    flex: 0 0 auto;
+    width: 0;
+    height: var(--catalog-hanger-size);
+    margin-inline-start: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: width 220ms var(--motion-roll-up), margin-inline-start 220ms var(--motion-roll-up);
+  }
+  .folio--catalog .catalog-chip__hanger svg {
+    display: block;
+    width: var(--catalog-hanger-size);
+    height: var(--catalog-hanger-size);
+  }
+  @media (hover: hover) {
+    .folio--catalog .catalog-chip:hover > .catalog-chip__hanger {
+      width: var(--catalog-hanger-size);
+      margin-inline-start: 8px;
+    }
+  }
   .folio--catalog .catalog-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* Expand before the toolbar measures a keyboard-focused chip for scrolling. */
+  .folio--catalog .catalog-chip:focus-visible > .catalog-chip__hanger {
+    width: var(--catalog-hanger-size);
+    margin-inline-start: 8px;
+    transition: none;
+  }
   .folio--catalog .catalog-chip--reset { border-color: transparent; text-decoration: underline; text-underline-offset: .18em; }
 
   .folio--catalog .folio-intro {

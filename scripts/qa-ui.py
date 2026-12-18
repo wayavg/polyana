@@ -87,6 +87,17 @@ with sync_playwright() as pw:
     expect(kind_group.get_by_role("button", name="Все", exact=True)).to_have_attribute("aria-pressed", "true")
     expect(author_group.get_by_role("button", name="Все художники", exact=True)).to_have_attribute("aria-pressed", "true")
     check(catalog.get_by_role("combobox").count()==0, "no desktop selects")
+    sample = kind_group.get_by_role("button", name="Картины", exact=True)
+    idle = sample.evaluate("""e => [e.offsetWidth, getComputedStyle(e).borderRadius,
+      getComputedStyle(e).backgroundColor, getComputedStyle(e).opacity]""")
+    sample.hover()
+    page.wait_for_function("""() => [...document.querySelectorAll('.catalog-chip:hover .catalog-chip__hanger')]
+      .some(e => e.clientWidth >= 19)""")
+    hovered = sample.evaluate("""e => [e.offsetWidth, getComputedStyle(e).borderRadius,
+      getComputedStyle(e).backgroundColor, getComputedStyle(e).opacity]""")
+    check(hovered[0]-idle[0]>=25 and idle[1]=="0px" and hovered[1:]==idle[1:],
+          "square filter chip expands without changing opacity or fill")
+    page.mouse.move(900, 380)
     first_card, second_card = [catalog.locator(".artwork-card").nth(i).bounding_box() for i in range(2)]
     check(catalog.locator(".folio-index:visible").count() == 0, "no desktop catalogue numbering")
     check(abs(first_card["width"] - 2*second_card["width"] - 32)<2, "one- and two-column cards")
