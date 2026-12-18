@@ -8,14 +8,14 @@ import { ARTISTS } from '../data/artists.js'
 import { paths } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
-export default function O_HomeEvents() {
-  const event = EVENTS.find(item => item.id === 'non-places')
+export default function O_HomeEvents({ eventId = 'non-places', showIntro = true }) {
+  const event = EVENTS.find(item => item.id === eventId)
   if (!event) return null
   const artist = ARTISTS.find(item => item.id === event.artistId)
 
   return (
-    <T_HorizontalLayout as="section" className="home-event-screen">
-      <header className="home-events__intro">
+    <T_HorizontalLayout as="section" className={"home-event-screen" + (showIntro ? "" : " home-event-screen--encore")}>
+      {showIntro && <header className="home-events__intro">
         <A_Typography system="v2" variant="h2" tone="ink">выставки и проекты</A_Typography>
         <div className="home-events__copy">
           <A_Typography system="v2" variant="body">
@@ -24,7 +24,7 @@ export default function O_HomeEvents() {
           <A_Typography system="v2" variant="button" as={Link} to={paths.events}
             tone="ink" className="home-events__link">перейти ко всем проектам →</A_Typography>
         </div>
-      </header>
+      </header>}
       <M_EventCard event={event} artist={artist} className="home-events__card"
         statusLabel={event.prototypeStatusLabel} />
     </T_HorizontalLayout>

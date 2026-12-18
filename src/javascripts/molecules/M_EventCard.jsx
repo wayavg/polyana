@@ -45,9 +45,9 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
               </A_Typography>
             )}
             <div className="event-card__credits">
-              {artist && (
+              {(artist || event.artistName) && (
                 <A_Typography system="v2" variant="body">
-                  — художник {artist.name}
+                  — художник {artist?.name || event.artistName}
                 </A_Typography>
               )}
               {event.curator && (
