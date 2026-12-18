@@ -5,6 +5,7 @@ import A_FilterResetButton from '../atoms/A_FilterResetButton.jsx'
 import M_EditorialArt from '../molecules/M_EditorialArt.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import O_MobileCatalogFilters from '../organisms/O_MobileCatalogFilters.jsx'
+import O_CatalogInk, { findCatalogInkColumns } from '../organisms/O_CatalogInk.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { filterCatalogArtworks, getCatalogFilterOptions, getDesktopCatalogKindOptions, getArtworkKind } from '../data/catalogFilters.js'
 
@@ -69,7 +70,8 @@ const cadence = [
 ]
 function buildCatalogTrack(works) {
   let column = 1
-  const notes = []
+  const mobileNotes = []
+  const footprints = []
   const placements = works.map((work, index) => {
     const candidate = diptychs.get(work.id)
     const startsPair = !!candidate && candidate.next === works[index + 1]?.id
@@ -84,16 +86,13 @@ function buildCatalogTrack(works) {
       '--catalog-art-align': align,
       '--catalog-image-align': startsPair ? 'flex-end' : undefined
     }
-    // Notes only use existing negative space. Never write into a diptych
-    // or beyond the last defined track when the filtered rail is short.
-    notes.push(index % 2 === 0 ? {
-      ordinal: index / 2,
-      desktop: !startsPair && (index < works.length - 1 || column + span <= 4)
-    } : null)
+    footprints.push({ column, span, row, rows })
+    mobileNotes.push(index % 2 === 0 ? { ordinal: index / 2 } : null)
     column += span + (startsPair ? 0 : 1)
     return style
   })
-  return { placements, notes, trackCount: Math.max(4, column - 2) }
+  const trackCount = Math.max(4, column - 2)
+  return { placements, mobileNotes, trackCount, inkColumns: findCatalogInkColumns(footprints, trackCount) }
 }
 
 export default function P_ArtworksPage() {
@@ -102,7 +101,7 @@ export default function P_ArtworksPage() {
   const [selected, setSelected] = useState(null)
   const close = useCallback(() => setSelected(null), [])
   const results = filterCatalogArtworks(ARTWORKS, params)
-  const { placements, notes, trackCount } = buildCatalogTrack(results)
+  const { placements, mobileNotes, trackCount, inkColumns } = buildCatalogTrack(results)
   const hasFilters = fields.some(key => params.get(key))
   const set = (key, value) => {
     if ((params.get(key) || '') === value) return
@@ -153,8 +152,9 @@ export default function P_ArtworksPage() {
         <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span></div>
       </Intro>
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}
-        onPurchase={setSelected} style={placements[index]} catalogNote={notes[index]}
+        onPurchase={setSelected} style={placements[index]} catalogNote={mobileNotes[index]}
         captionFollowsImage={!mobile && Boolean(placements[index]['--catalog-image-align'])} />)}
+      <O_CatalogInk columns={inkColumns} />
       {!results.length && <section className="folio-leaf folio-empty"><h2>Работ не найдено</h2>
         <p><span className="catalog-empty__mobile">Попробуйте другой год, вид работы или художника.</span>
           <span className="catalog-empty__desktop">Попробуйте выбрать другой вид работы или художника.</span></p>

@@ -1,4 +1,13 @@
-import React from 'react'
+import React, { useSyncExternalStore } from 'react'
+import { HOME_DESKTOP_NOTES } from '../data/homeDesktopNotes.js'
+
+const desktopNoteQuery = '(min-width: 701px)'
+function watchDesktopNotes(callback) {
+  const media = window.matchMedia(desktopNoteQuery)
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
+}
+const isDesktopNote = () => window.matchMedia(desktopNoteQuery).matches
 
 // Decorative notes are editorial fragments based on the project's Notion
 // brand platform, portfolio, and content prototypes, not quotations.
@@ -53,20 +62,34 @@ const NOTES = {
   ]
 }
 
-function HandwrittenNotes({ notes, className = 'home-notes' }) {
+function HandwrittenNotes({ notes, desktopVariants, className = 'home-notes' }) {
   return <div className={className} aria-hidden="true">
-    {notes.map(([x, y, width, voice, text], i) => <p key={i}
-      data-mobile-edge={x >= 49 || (x === 24 && i % 2 === 0) ? 'right' : 'left'}
-      data-note-voice={voice}
-      style={{ '--note-desktop-left': x + '%', '--note-desktop-width': width + '%', top: y + '%' }}>
-      {text}
-    </p>)}
+    {notes.map(([x, y, width, voice, text], i) => {
+      const variant = desktopVariants?.[i]
+      const style = {
+        '--note-desktop-left': x + '%',
+        '--note-desktop-width': (variant?.width ?? width) + '%',
+        top: y + '%'
+      }
+      if (variant) {
+        style.whiteSpace = 'pre-line'
+        if (variant.compact) style.fontSize = 'clamp(12px, min(1.34vw, 2.4dvh), 26px)'
+      }
+      return <p key={i}
+        data-mobile-edge={x >= 49 || (x === 24 && i % 2 === 0) ? 'right' : 'left'}
+        data-note-voice={voice}
+        style={style}>
+        {variant?.text ?? text}
+      </p>
+    })}
   </div>
 }
 
 export default function M_HomeNotes({ screen }) {
+  const desktop = useSyncExternalStore(watchDesktopNotes, isDesktopNote)
   const key = screen.split(' ').reverse().find(name => NOTES[name])
-  return key ? <HandwrittenNotes notes={NOTES[key]} /> : null
+  return key ? <HandwrittenNotes notes={NOTES[key]}
+    desktopVariants={desktop ? HOME_DESKTOP_NOTES[key] : undefined} /> : null
 }
 
 // Bring the same marginalia into the gallery rather than writing a new text layer.
@@ -83,9 +106,30 @@ const catalogueNotes = [
 ]
 
 export function CatalogHandwriting({ note }) {
-  const { ordinal, desktop } = note
+  const { ordinal } = note
   const [, , , voice, text] = catalogueNotes[ordinal % catalogueNotes.length]
   const top = [29, 47, 21][ordinal % 3]
   return <HandwrittenNotes notes={[[ordinal % 2 ? 49 : 0, top, 80, voice, text]]}
-    className={'home-notes catalog-notes' + (desktop ? '' : ' catalog-notes--mobile-only')} />
+    className="home-notes catalog-notes" />
 }
+
+// Catalogue columns repeat the same editorial fragments as the home page.
+// Each group develops one motif, rather than picking disconnected sentences.
+export const CATALOG_INK_STORIES = [
+  NOTES['home-works-screen--distance'].slice(0, 3),
+  NOTES['home-artist-screen--1'],
+  [...NOTES['home-works-screen--pair'], NOTES['home-artist-screen--2'][0]],
+  [NOTES['home-hero'][0], NOTES['home-about-screen'][0], NOTES['home-hero'][1]],
+  [NOTES['home-artist-screen--3'][0], NOTES['home-event-screen'][0], NOTES['home-artist-screen--3'][1]],
+  [NOTES['home-works-screen--ded'][0], ...NOTES['home-works-screen--distance'].slice(3)],
+  [NOTES['home-address-screen'][0], NOTES['home-about-screen'][1], NOTES['home-address-screen'][1]]
+]
+
+export const CATALOG_INK_MARGINS = [
+  NOTES['home-hero'][1],
+  NOTES['home-works-screen--pair'][1],
+  NOTES['home-artist-screen--3'][1],
+  NOTES['home-works-screen--distance'][4],
+  NOTES['home-address-screen'][1],
+  NOTES['home-exit-screen'][0]
+]

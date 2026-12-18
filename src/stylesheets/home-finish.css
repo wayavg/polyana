@@ -34,7 +34,7 @@
 }
 
 /* Keep the paper and ruling still; move only the handwriting. */
-.home-notes p {transform:translate3d(var(--notes-travel-x, 0px), 0, 0)}
+.home-notes p {transform:translate3d(var(--notes-travel-x, 0px), var(--notes-travel-y, 0px), 0)}
 @media (prefers-reduced-motion: reduce){.home-notes p{transform:none}}
 
 

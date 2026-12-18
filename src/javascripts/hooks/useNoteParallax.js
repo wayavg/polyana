@@ -34,7 +34,7 @@ function startHorizontal(viewport, layers, maxTravel) {
   }
 }
 
-function startVertical(viewport, layers) {
+function startVertical(viewport, layers, catalogue) {
   const entries = layers.map(layer => ({
     layer, notes: Array.from(layer.children, element => ({ element })),
   }))
@@ -55,7 +55,7 @@ function startVertical(viewport, layers) {
       notes.forEach(note => {
         const top = note.element.offsetTop
         const size = note.element.offsetHeight
-        const limit = Math.min(68, height * .16)
+        const limit = Math.min(catalogue ? 80 : 68, height * (catalogue ? .24 : .16))
         const min = 5 - top
         const max = height - top - size - 5
         note.center = top + size / 2
@@ -77,7 +77,7 @@ function startVertical(viewport, layers) {
     for (const { notes, top, bottom } of entries) {
       if (bottom <= before || top >= after || bottom <= top) continue
       notes.forEach(note => {
-        setTravel(note.element, 'y', clamp((mid - top - note.center) * .14, note.min, note.max))
+        setTravel(note.element, 'y', clamp((mid - top - note.center) * (catalogue ? .23 : .14), note.min, note.max))
       })
     }
   }
@@ -113,21 +113,80 @@ function startVertical(viewport, layers) {
   }
 }
 
+function startCatalogueHorizontal(viewport) {
+  const columns = Array.from(viewport.querySelectorAll('.catalog-ink-column'), frame => ({
+    frame, copy: frame.firstElementChild
+  }))
+  let raf = 0
+  let frameWidth = 0
+  let needsMeasure = true
+
+  // The positions are borrowed from the real grid. Cache them on layout
+  // changes, and use only scrollLeft to move the visible background copies.
+  const measure = offset => {
+    needsMeasure = false
+    const left = viewport.getBoundingClientRect().left + viewport.clientLeft
+    frameWidth = viewport.clientWidth
+    const end = Math.max(0, viewport.scrollWidth - frameWidth)
+    for (const entry of columns) {
+      const { frame, copy } = entry
+      const box = frame.getBoundingClientRect()
+      entry.left = box.left - left + offset
+      entry.right = entry.left + box.width
+      const enters = Math.max(0, entry.left - frameWidth)
+      const leaves = Math.min(end, entry.right)
+      entry.anchor = (enters + leaves) / 2
+      entry.easing = Math.max(84, Math.min(265, (leaves - enters) * .22))
+      entry.limit = Math.max(0, Math.min(112, (box.width - copy.offsetWidth) / 2 - 7))
+    }
+  }
+  const paint = () => {
+    raf = 0
+    const offset = viewport.scrollLeft
+    if (needsMeasure) measure(offset)
+    for (const entry of columns) {
+      // Center the motion on the part of the track where this column is
+      // actually visible, including the first and last finite-rail windows.
+      if (entry.right < offset - 160 || entry.left > offset + frameWidth + 160) continue
+      setTravel(entry.copy, 'x', Math.tanh((offset - entry.anchor) / entry.easing) * entry.limit)
+    }
+  }
+  const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
+  const resize = new ResizeObserver(() => {
+    needsMeasure = true
+    queue()
+  })
+  resize.observe(viewport)
+  for (const { frame, copy } of columns) {
+    resize.observe(frame)
+    resize.observe(copy)
+  }
+  viewport.addEventListener('scroll', queue, { passive: true })
+  paint()
+  return () => {
+    viewport.removeEventListener('scroll', queue)
+    resize.disconnect()
+    if (raf) cancelAnimationFrame(raf)
+    columns.forEach(({ copy }) => copy.style.removeProperty('--notes-travel-x'))
+  }
+}
+
 export default function useNoteParallax(viewportRef, {
-  enabled = true, refreshKey = '', maxHorizontalTravel = Infinity
+  enabled = true, refreshKey = '', horizontal = true, catalogue = false, maxHorizontalTravel = Infinity
 } = {}) {
   useLayoutEffect(() => {
     const viewport = viewportRef.current
     if (!enabled || !viewport) return
+    const layers = Array.from(viewport.querySelectorAll('.home-notes'))
+    if (!layers.length && (!catalogue || !viewport.querySelector('.catalog-ink-column'))) return
     const mobile = window.matchMedia('(max-width: 700px)')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const layers = Array.from(viewport.querySelectorAll('.home-notes'))
     let stopMotion
     const configure = () => {
       stopMotion?.()
-      stopMotion = reduced.matches ? null : mobile.matches
-        ? startVertical(viewport, layers)
-        : startHorizontal(viewport, layers, maxHorizontalTravel)
+      stopMotion = reduced.matches ? null : mobile.matches || !horizontal
+        ? startVertical(viewport, layers, catalogue)
+        : catalogue ? startCatalogueHorizontal(viewport) : startHorizontal(viewport, layers, maxHorizontalTravel)
     }
     mobile.addEventListener('change', configure)
     reduced.addEventListener('change', configure)
@@ -137,5 +196,5 @@ export default function useNoteParallax(viewportRef, {
       reduced.removeEventListener('change', configure)
       stopMotion?.()
     }
-  }, [viewportRef, enabled, refreshKey, maxHorizontalTravel])
+  }, [viewportRef, enabled, refreshKey, horizontal, catalogue, maxHorizontalTravel])
 }

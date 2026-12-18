@@ -25,7 +25,7 @@ export function IndexNumber({ index, total }) { return <span className="folio-in
 export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false }) {
   const { ref, layoutRef } = useHorizontalWheel({ enabled: horizontal, acrossLayout: wheelAcrossLayout })
   useNoteParallax(ref, {
-    enabled: catalogHandwriting, refreshKey: resetKey, maxHorizontalTravel: 52
+    horizontal, refreshKey: resetKey, catalogue: catalogHandwriting
   })
   const bar = useRef(null)
   const { pathname } = useLocation()
@@ -59,7 +59,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
     <div className="home-fixed-menu spatial-grid"><O_Menu />{toolbar}</div>
     <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>
     {horizontal ? <main id="folio-main" ref={ref} className="folio-rail" tabIndex={0} aria-label={title} onKeyDown={keyboard}>{children}</main>
-      : <main id="folio-main" className="folio-document" tabIndex={-1}>{children}</main>}
+      : <main id="folio-main" ref={ref} className="folio-document" tabIndex={-1}>{children}</main>}
     {horizontal && <div ref={bar} className="folio-position" hidden={!canScroll} aria-hidden="true"><span>листайте вбок</span><i /></div>}
     <PaperTexture />
   </div>
