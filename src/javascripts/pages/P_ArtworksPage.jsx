@@ -54,7 +54,8 @@ function listenForMobile(callback) {
 const isMobileCatalog = () => window.matchMedia(mobileQuery).matches
 
 // Assign size by the selected photographs, not by the work’s position after filtering.
-const landscapeWorks = new Set(['light', 'the-room', 'movement', 'perspective', 'distance', 'ilya-portfolio'])
+const landscapeWorks = new Set(['light', 'the-room', 'movement', 'perspective', 'distance', 'ilya-portfolio',
+  'gorbunov-fabrika-road', 'gorbunov-fabrika-winter', 'anima'])
 // Collapse only the empty track within each authored pair. The two sides
 // follow opposing diagonals; filtering never pairs unrelated neighbors.
 const diptychs = new Map([

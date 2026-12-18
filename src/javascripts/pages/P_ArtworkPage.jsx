@@ -21,7 +21,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
   const e = PROGRAMME.find(p => p.id === artwork.eventId)
   return <>
     <T_ExhibitionLayout title={artwork.title + ' · ' + artwork.artist} section="Работы">
-      <header className="doc-hero work-hero"><div className="doc-hero__type"><SectionName>Произведение / {artwork.year}</SectionName>
+      <header className="doc-hero work-hero"><div className="doc-hero__type"><SectionName>Произведение{artwork.year && ` / ${artwork.year}`}</SectionName>
         <h1 className="work-name">{artwork.title}</h1>
         <p className="doc-lead">{author ? <Link to={paths.artist(author.id)}>{author.name}</Link> : artwork.artist}</p>
         <dl className="folio-facts">{artwork.medium && <div><dt>Материал</dt><dd>{artwork.medium}</dd></div>}
@@ -31,7 +31,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
         <p className="folio-small">{artwork.availability || 'Наличие и условия приобретения уточняются.'}</p>
       </div>
       <figure className="doc-hero__image"><button type="button" className="zoom-trigger" onClick={()=>setZoom(true)} aria-label={'Увеличить изображение: '+artwork.title}>
-        <img src={artwork.image} alt={artwork.title+' — '+artwork.artist}/></button><figcaption>{artwork.title} · {artwork.year} <button type="button" className="plain-button" onClick={()=>setZoom(true)}>увеличить ↗</button></figcaption></figure></header>
+        <img src={artwork.image} alt={artwork.title+' — '+artwork.artist}/></button><figcaption>{artwork.title}{artwork.year && ` · ${artwork.year}`} <button type="button" className="plain-button" onClick={()=>setZoom(true)}>увеличить ↗</button></figcaption></figure></header>
       {artwork.description && <section className="doc-section"><div className="doc-label"><SectionName>01 / экспликация</SectionName><h2>о произведении</h2></div>
         <div className="doc-prose"><p>{artwork.description}</p>{artwork.isDemo && <small>Предварительное описание для учебного каталога.</small>}</div></section>}
       {author && <section className="doc-section"><div className="doc-label"><SectionName>Художник</SectionName><h2 className="proper-name">{author.name}</h2></div>

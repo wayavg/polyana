@@ -25,7 +25,13 @@ const categoryAliases = new Map([
 //          https://iliashalashov.com/obiekty (Sculpture — «Зерна»)
 const editorialKinds = new Map([
   ['poliana-transition', 'Скульптура'],
-  ['poliana-ilya-portfolio', 'Скульптура']
+  ['poliana-ilya-portfolio', 'Скульптура'],
+  // The artists' portfolios document these forms; materials alone do not.
+  ['poliana-gorbunov-fabrika-road', 'Живопись'],
+  ['poliana-gorbunov-fabrika-winter', 'Живопись'],
+  ['poliana-kak-lidka', 'Графика'],
+  ['poliana-krasnaya', 'Коллаж'],
+  ['poliana-anima', 'Скульптура']
 ])
 
 export function getArtworkKind(artwork) {
