@@ -15,8 +15,8 @@
   filter: blur(1.65px);
 }
 
-/* Desktop apertures use only empty grid cells. They are absolutely positioned
-   so text can’t affect the grid sizing or the filtered rail’s scroll width. */
+/* Ink apertures are absolutely positioned so they never size the grid or
+   the filtered rail. The paper layer remains behind even where ink and art meet. */
 .folio--catalog .catalog-ink-column,
 .folio--catalog .catalog-notes { display: none; }
 
@@ -75,6 +75,13 @@
   .folio--catalog .catalog-ink-column--wide .catalog-ink-copy {
     /* One paragraph measure, not two narrow copy blocks inside a wide slot. */
     inline-size: 72%;
+  }
+  .folio--catalog .catalog-ink-column--behind { padding-block: 0; }
+  .folio--catalog .catalog-ink-column--behind .catalog-ink-copy {
+    gap: clamp(5px, 1.65dvh, 20px);
+  }
+  .folio--catalog .catalog-ink-column--behind .catalog-ink-copy p {
+    font-size: clamp(12px, min(1.65vw, 2.85dvh), 26px);
   }
   .folio--catalog .catalog-ink-column--wide.catalog-ink-column--margin { padding-block: 6px; }
   .folio--catalog .catalog-ink-column--band { padding-block: 5px; }

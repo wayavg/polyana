@@ -86,7 +86,7 @@ function buildCatalogTrack(works) {
       '--catalog-art-align': align,
       '--catalog-image-align': startsPair ? 'flex-end' : undefined
     }
-    footprints.push({ column, span, row, rows })
+    footprints.push({ id: work.id, column, span, row, rows })
     mobileNotes.push(index % 2 === 0 ? { ordinal: index / 2 } : null)
     column += span + (startsPair ? 0 : 1)
     return style
