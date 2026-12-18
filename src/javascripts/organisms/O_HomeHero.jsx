@@ -6,7 +6,7 @@ import O_PurchaseDialog from './O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 import { ARTWORKS } from '../data/artworks.js'
 
-const HERO_ARTWORK = ARTWORKS.find((artwork) => artwork.slug === 'poliana-transition')
+const HERO_ARTWORK = ARTWORKS.find((artwork) => artwork.slug === 'poliana-transition') || ARTWORKS[0]
 
 export default function O_HomeHero() {
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -30,11 +30,13 @@ export default function O_HomeHero() {
           приобрести работу
         </A_CTAButton>
       </section>
-      <M_HomeArtwork
-        artwork={HERO_ARTWORK}
-        artworkHref={paths.artwork(HERO_ARTWORK.id)}
-        onPurchase={() => setDialogOpen(true)}
-      />
+      {HERO_ARTWORK && (
+        <M_HomeArtwork
+          artwork={HERO_ARTWORK}
+          artworkHref={paths.artwork(HERO_ARTWORK.id)}
+          onPurchase={() => setDialogOpen(true)}
+        />
+      )}
       <O_PurchaseDialog artwork={HERO_ARTWORK} isOpen={dialogOpen} onClose={closeDialog} />
     </>
   )

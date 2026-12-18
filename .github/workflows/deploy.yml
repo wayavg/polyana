@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 */4 * * *"
 permissions:
   contents: read
   pages: write
@@ -13,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,20 +25,44 @@ jobs:
         with:
           node-version: '22'
           cache: yarn
+      - name: Test catalogue sync
+        run: node --test scripts/sync-artworks.test.mjs
+      - name: Sync artwork records
+        id: sync
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ] && [ -z "$AIRTABLE_TOKEN" ]; then
+            echo "AIRTABLE_TOKEN is not configured; scheduled deployment skipped."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT_NAME" = "push" ]; then
+            node scripts/sync-artworks.mjs --allow-missing-token
+          else
+            node scripts/sync-artworks.mjs
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
       - name: Install dependencies
+        if: steps.sync.outputs.publish == 'true'
         run: yarn install --frozen-lockfile --non-interactive
       - name: Build
+        if: steps.sync.outputs.publish == 'true'
         run: yarn build
       - name: Configure Pages
+        if: steps.sync.outputs.publish == 'true'
         uses: actions/configure-pages@v4
         with:
           enablement: true
       - name: Upload built website
+        if: steps.sync.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./docs
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
