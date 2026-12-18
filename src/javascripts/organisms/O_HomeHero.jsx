@@ -4,17 +4,9 @@ import A_Typography from '../atoms/A_Typography.jsx'
 import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
 import O_PurchaseDialog from './O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
+import { ARTWORKS } from '../data/artworks.js'
 
-// Content taken from the first frame of the approved horizontal layout.
-// Original artwork and texture are pending asset transfer.
-const HERO_ARTWORK = {
-  title: 'Переходные состояния',
-  artist: 'Илья Шалашов',
-  artistId: 'ilya-shalashov',
-  year: 2023,
-  medium: 'Сталь',
-  price: 100000
-}
+const HERO_ARTWORK = ARTWORKS.find((artwork) => artwork.slug === 'poliana-transition')
 
 export default function O_HomeHero() {
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -38,7 +30,11 @@ export default function O_HomeHero() {
           приобрести работу
         </A_CTAButton>
       </section>
-      <M_HomeArtwork artwork={HERO_ARTWORK} onPurchase={() => setDialogOpen(true)} />
+      <M_HomeArtwork
+        artwork={HERO_ARTWORK}
+        artworkHref={paths.artwork(HERO_ARTWORK.id)}
+        onPurchase={() => setDialogOpen(true)}
+      />
       <O_PurchaseDialog artwork={HERO_ARTWORK} isOpen={dialogOpen} onClose={closeDialog} />
     </>
   )
