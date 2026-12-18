@@ -1,0 +1,131 @@
+/* A vertical exhibition on phones. The artwork grid has no outer gutter:
+   pictures can meet the glass; captions and prose have their own inset. */
+@media (max-width: 700px) {
+  :root {
+    --mobile-inset: 16px;
+    --mobile-grid: repeat(3, minmax(0, 1fr));
+    --mobile-space: clamp(72px, 17vw, 112px);
+  }
+  .home-scroll, .folio--rail, .folio-rail {
+    height: auto; min-height: 100dvh;
+    overflow: visible;
+    touch-action: auto;
+  }
+  .home-scroll { display: block; }
+  .home-scroll > .horizontal-screen {
+    width: 100%; height: auto; min-height: 0;
+    display: grid; grid-template-columns: var(--mobile-grid);
+    grid-template-rows: none; grid-auto-rows: auto;
+    align-content: start; align-items: start;
+    gap: clamp(40px, 11vw, 72px) 0;
+    padding: 0 0 var(--mobile-space);
+  }
+  .home-scroll > .home-hero { padding-top: clamp(96px, 19svh, 152px); }
+  .home-scroll > .horizontal-screen > .home-notes {
+    display: block; opacity: .43; inset-inline: var(--mobile-inset);
+  }
+  .home-scroll .home-notes p { font-size: clamp(13px,3.8vw,22px); transform: none; }
+  .home-scroll .horizontal-screen > :is(header, .home-hero__intro, .home-address__intro,
+     .home-about__intro, .home-works__catalog-link, .home-footer__heading,
+     .home-footer__identity, .home-footer__social),
+  .home-scroll .horizontal-screen .home-artists__card {
+    grid-column: 1 / -1; grid-row: auto;
+    width: 100%; min-width: 0; max-width: none; margin: 0;
+    padding-inline: var(--mobile-inset); align-self: start;
+  }
+  .home-scroll .horizontal-screen :is(.home-hero__intro,.home-address__intro,.home-events__intro,
+      .home-artists__intro,.home-works__intro,.home-about__intro) {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+  }
+  .home-scroll :is(.home-hero__copy, .home-address__details, .home-events__copy, .home-about__copy) { padding-inline: 0; }
+  .home-scroll .home-hero__copy br { display: inline; }
+  .home-scroll :is(.type-v2--h1, .type-v2--h2) { font-size: clamp(42px, 11.6vw, 70px); letter-spacing: -.065em; }
+  .home-scroll .type-v2--h3 { font-size: clamp(31px, 8.3vw, 48px); letter-spacing: -.06em; }
+  .home-scroll .type-v2--body { font-size: 17px; line-height: 1.18; letter-spacing: -.04em; }
+  .home-scroll .home-artists__author-group { display: contents; }
+  .home-scroll .home-artists__card { padding-block-start: 0; }
+  .home-scroll .horizontal-screen .artwork-card {
+    grid-column: 1 / span 2; grid-row: auto;
+    width: 100%; min-width: 0; max-width: none; margin: 0;
+    align-self: start; gap: 12px;
+  }
+  .home-scroll .horizontal-screen :is(.home-artwork, .home-artists__work--panorama,
+      .home-works__slot--right-wide-top, .home-works__slot--center-wide-bottom) { grid-column: 1 / -1; }
+  .home-scroll .horizontal-screen :is(.home-address__artwork, .home-artists__work--portrait,
+      .home-artists__work--neighbour, .home-works__slot--second-middle) { grid-column: 2 / span 2; }
+  .home-scroll .horizontal-screen .artwork-card__image-link,
+  .folio .artwork-card__image-link { display: block; height: auto; min-height: 0; max-height: none; }
+  .home-scroll .horizontal-screen .artwork-card__image,
+  .folio .folio-art .artwork-card__image {
+    display: block; width: 100%; height: auto; max-width: none;
+    min-height: 0; max-height: none; aspect-ratio: auto;
+    object-fit: contain; object-position: left top;
+  }
+  .home-scroll .artwork-card__caption, .folio .artwork-card__caption {
+    width: 100%; padding-inline: var(--mobile-inset); gap: 8px; overflow-wrap: break-word;
+  }
+  .home-scroll .home-events__card, .folio .event-leaf .event-card {
+    grid-column: 1 / -1; grid-row: auto;
+    width: 100%; height: auto; min-height: 0;
+    padding: 12px; margin: 0; gap: clamp(122px, 35vw, 220px);
+  }
+  .home-scroll .event-card__schedule, .home-scroll .event-card__info,
+  .folio .event-leaf .event-card :is(.event-card__schedule,.event-card__info) { min-width: 0; width: 100%; padding: 12px; }
+  .home-scroll .event-card__details, .folio .event-card__details { width: 100%; }
+  .folio .event-leaf .event-card :is(.event-card__credits,.event-card__details > .type-v2--body) { display: flex; }
+  .home-scroll > .home-exit-screen {
+    display: block; padding: 0; margin-bottom: var(--mobile-space);
+  }
+  .home-scroll .home-exit-screen .home-notes { display: none; }
+  .home-scroll .home-exit__graphic { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; }
+  .home-scroll .home-about__photo {
+    grid-row: auto; grid-column: 1 / span 2; width: 100%; height: auto; margin: 0; max-height: none;
+  }
+  .home-scroll .home-about__photo--bright { grid-column: 2 / span 2; }
+  .home-scroll .home-footer__social { justify-self: start; align-items: flex-start; text-align: left; }
+  .home-scroll .home-footer__heading { overflow-wrap: break-word; }
+
+  /* Each finite catalogue now follows the document, not a nested horizontal rail. */
+  .folio-rail, .doc-art-grid {
+    display: grid; grid-template-columns: var(--mobile-grid); grid-auto-rows: max-content;
+    align-content: start; align-items: start; gap: var(--mobile-space) 0;
+  }
+  .folio-rail { padding-block: 96px var(--mobile-space); }
+  .folio-position { display: none; }
+  .folio-rail > *, .doc-art-grid > * { grid-column: 1 / -1; }
+  .folio .folio-rail > :is(.folio-intro,.folio-leaf) {
+    width: auto; height: auto; min-height: 0; margin: 0; padding: 0 var(--mobile-inset);
+    justify-content: flex-start; gap: 16px;
+  }
+  .folio .folio-intro__body { width: 100%; max-width: none; padding: 0; gap: 18px; }
+  .folio .folio-intro::after { display: none; }
+  .folio .folio-rail > .folio-art, .folio .doc-art-grid > .folio-art {
+    grid-column: 1 / span 2; width: 100%; padding: 0; margin: 0; gap: 8px;
+  }
+  .folio :is(.folio-rail,.doc-art-grid) > .folio-art--1 { grid-column: 1 / -1; }
+  .folio :is(.folio-rail,.doc-art-grid) > .folio-art--2 { grid-column: 2 / span 2; }
+  .folio .folio-art .folio-index,
+  .folio .artist-leaf :is(.folio-index,.artist-card),
+  .folio .artist-leaf__picture > span,
+  .folio .event-image figcaption,
+  .folio .event-leaf > .folio-index { padding-inline: var(--mobile-inset); }
+  .folio .folio-rail > :is(.artist-leaf,.event-image,.event-leaf) { display: grid; grid-template-columns: var(--mobile-grid); padding: 0; column-gap: 0; }
+  .folio :is(.artist-leaf,.event-image,.event-leaf) > * { grid-column: 1 / -1; }
+  .folio .artist-leaf .artist-card { width: 100%; max-width: none; gap: 16px; }
+  .folio .artist-leaf .artist-leaf__picture { grid-column: 1 / span 2; width: 100%; height: auto; }
+  .folio .artist-leaf--1 .artist-leaf__picture { grid-column: 2 / span 2; }
+  .folio .artist-leaf__picture img, .folio .event-image img { width: 100%; height: auto; max-height: none; }
+  .folio .type-poster { min-height: 100vw; height: auto; gap: 30px; padding: var(--mobile-inset); }
+  .folio .folio-rail > .dossier-leaf--end { padding-block: 40px; }
+  .folio .doc-hero, .folio .doc-section, .folio .doc-end {
+    grid-template-columns: var(--mobile-grid); column-gap: 0; padding-inline: 0;
+  }
+  .folio .doc-hero { padding-top: 104px; padding-bottom: 56px; row-gap: 40px; }
+  .folio .doc-section { padding-block: 56px; row-gap: 32px; }
+  .folio :is(.doc-hero,.doc-section,.doc-end) > * { grid-column: 1 / -1; min-width: 0; padding-inline: var(--mobile-inset); }
+  .folio .doc-section > .doc-art-grid, .folio .doc-hero > .doc-hero__image { padding: 0; }
+  .folio .doc-hero__image { width: 100%; }
+  .folio .doc-hero__image > :is(a,button), .folio .doc-hero__image img { width: 100%; height: auto; max-height: none; }
+  .folio .doc-hero__image figcaption { padding-inline: var(--mobile-inset); }
+  .folio .doc-end { row-gap: 20px; }
+}

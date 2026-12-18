@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
+import useMobileMenuVisibility, { MOBILE_MENU_MEDIA } from '../hooks/useMobileMenuVisibility.js'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import menuStairs from '../../assets/images/menu-stairs.svg'
@@ -12,6 +13,8 @@ export default function O_Menu() {
   const panelRef = useRef(null)
   const pointerInside = useRef(false)
   const panelId = useId()
+  const { pathname } = useLocation()
+  const scrollHidden = useMobileMenuVisibility(rootRef, isOpen, pathname)
 
   useEffect(() => {
     if (!isOpen) return
@@ -35,14 +38,14 @@ export default function O_Menu() {
   const close = () => setIsOpen(false)
 
   return (
-    <header className="compact-menu" ref={rootRef} data-open={isOpen}
+    <header className="compact-menu" ref={rootRef} data-open={isOpen} data-scroll-hidden={scrollHidden}
       onPointerEnter={(event) => {
-        if (event.pointerType !== 'mouse') return
+        if (event.pointerType !== 'mouse' || window.matchMedia(MOBILE_MENU_MEDIA).matches) return
         pointerInside.current = true
         setIsOpen(true)
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType !== 'mouse') return
+        if (event.pointerType !== 'mouse' || window.matchMedia(MOBILE_MENU_MEDIA).matches) return
         pointerInside.current = false
         // Do not hide a link while it has keyboard focus.
         if (!panelRef.current?.contains(document.activeElement)) close()

@@ -43,7 +43,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
     return () => { rail.removeEventListener('scroll', update); observer.disconnect() }
   }, [horizontal, pathname, resetKey, ref])
   const keyboard = e => {
-    if (e.target !== e.currentTarget || !horizontal) return
+    if (e.target !== e.currentTarget || !horizontal || window.matchMedia('(max-width: 700px)').matches) return
     const el = e.currentTarget
     const step = Math.max(240, el.clientWidth * .76)
     const dest = { ArrowRight: el.scrollLeft + step, PageDown: el.scrollLeft + step, ArrowLeft: el.scrollLeft - step, PageUp: el.scrollLeft - step, Home: 0, End: el.scrollWidth }[e.key]

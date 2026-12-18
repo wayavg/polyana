@@ -78,9 +78,6 @@ export default function useHomeLoop() {
     }
 
     function onWheel(event) {
-      if (!enabled && !media.matches && !hasDialog() && !event.ctrlKey && !event.metaKey && event.cancelable && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-        event.preventDefault(); viewport.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1); return
-      }
       if (!enabled || rebasing || hasDialog() || event.ctrlKey || event.metaKey ||
         event.target.closest?.('[role="dialog"], .purchase-overlay')) return
       const horizontal = Math.abs(event.deltaX) >= Math.abs(event.deltaY)

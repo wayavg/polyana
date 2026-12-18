@@ -22,7 +22,7 @@ export default function P_HomePage() {
       <div className="home-fixed-menu spatial-grid">
         <O_Menu />
       </div>
-      <main className="home-scroll" ref={scrollRef} tabIndex={0} aria-label="Горизонтальная композиция Поляны">
+      <main className="home-scroll" ref={scrollRef} tabIndex={0} aria-label="Главная страница Поляны">
         <T_HorizontalLayout as="section" className="home-hero">
           <O_HomeHero />
         </T_HorizontalLayout>

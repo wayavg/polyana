@@ -7,6 +7,7 @@ export default function useHorizontalWheel() {
     const viewport = ref.current
     if (!viewport) return
     const wheel = event => {
+      if (window.matchMedia('(max-width: 700px)').matches) return
       if (event.ctrlKey || event.metaKey || event.shiftKey) return
       if (event.target.closest?.('[role="dialog"], .purchase-overlay')) return
       if (viewport.scrollWidth <= viewport.clientWidth + 1) return

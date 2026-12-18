@@ -146,3 +146,37 @@
   .home-hero .home-hero__intro { grid-row: 1; }
   .home-hero .home-artwork { grid-row: 2; }
 }
+
+/* Mobile navigation is attached to the top-right edge of the viewport, not
+   the first art column. Safe-area padding keeps both controls reachable. */
+@media (max-width: 700px) {
+  .home-fixed-menu.spatial-grid {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0;
+  }
+  .home-fixed-menu > .compact-menu {
+    margin: 0;
+    max-width: 100%;
+    padding-top: max(var(--menu-padding), env(safe-area-inset-top));
+    padding-right: max(var(--menu-padding), env(safe-area-inset-right));
+    overscroll-behavior: contain;
+    transition: transform 180ms ease-out;
+  }
+  .home-fixed-menu > .compact-menu[data-scroll-hidden='true']:not(:focus-within):not([data-open='true']) {
+    transform: translateY(calc(-100% - 1px));
+    pointer-events: none;
+  }
+  /* Interior breadcrumb occupies the free left corner and scrolls with the page. */
+  .folio.folio--rail .folio-topline, .folio.folio--vertical .folio-topline {
+    position: absolute;
+    top: max(20px, env(safe-area-inset-top));
+    left: 16px;
+    right: auto;
+    max-width: min(38%, calc(100% - 180px));
+    text-align: left;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .home-fixed-menu > .compact-menu { transition: none; }
+}
