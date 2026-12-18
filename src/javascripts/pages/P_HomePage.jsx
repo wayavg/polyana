@@ -9,6 +9,7 @@ import O_HomeArtists from '../organisms/O_HomeArtists.jsx'
 import O_HomeWorks from '../organisms/O_HomeWorks.jsx'
 import O_HomeEvents from '../organisms/O_HomeEvents.jsx'
 import useHomeLoop from '../hooks/useHomeLoop.js'
+import { HOME_MEDIA } from '../data/homeMedia.js'
 
 export default function P_HomePage() {
   const scrollRef = useHomeLoop()
@@ -25,10 +26,13 @@ export default function P_HomePage() {
         <O_HomeEvents />
         <O_HomeArtists />
         <O_HomeWorks group="first" />
-        <O_HomeAbout />
+        <O_HomeAbout greenPhoto={HOME_MEDIA.greenPhoto} brightPhoto={HOME_MEDIA.brightPhoto}
+          handwritten={HOME_MEDIA.handwritten} />
         <O_HomeWorks group="last" />
         <O_HomeFooter />
       </main>
+      {HOME_MEDIA.texture && <div className="home-texture-overlay" aria-hidden="true"
+        style={{ backgroundImage: 'url("' + HOME_MEDIA.texture + '")' }} />}
     </>
   )
 }

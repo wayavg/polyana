@@ -34,3 +34,17 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* One viewport-fixed layer, outside the rotating horizontal composition. */
+.home-texture-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  user-select: none;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  mix-blend-mode: difference;
+  opacity: .19;
+}
