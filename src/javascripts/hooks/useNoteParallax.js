@@ -34,7 +34,7 @@ function startHorizontal(viewport, layers, maxTravel) {
   }
 }
 
-function startVertical(viewport, layers, catalogue) {
+function startVertical(viewport, layers) {
   const entries = layers.map(layer => ({
     layer, notes: Array.from(layer.children, element => ({ element })),
   }))
@@ -55,7 +55,7 @@ function startVertical(viewport, layers, catalogue) {
       notes.forEach(note => {
         const top = note.element.offsetTop
         const size = note.element.offsetHeight
-        const limit = Math.min(catalogue ? 80 : 68, height * (catalogue ? .24 : .16))
+        const limit = Math.min(68, height * .16)
         const min = 5 - top
         const max = height - top - size - 5
         note.center = top + size / 2
@@ -77,7 +77,7 @@ function startVertical(viewport, layers, catalogue) {
     for (const { notes, top, bottom } of entries) {
       if (bottom <= before || top >= after || bottom <= top) continue
       notes.forEach(note => {
-        setTravel(note.element, 'y', clamp((mid - top - note.center) * (catalogue ? .23 : .14), note.min, note.max))
+        setTravel(note.element, 'y', clamp((mid - top - note.center) * .14, note.min, note.max))
       })
     }
   }
@@ -113,43 +113,71 @@ function startVertical(viewport, layers, catalogue) {
   }
 }
 
+const hundredths = value => Math.round(value * 100)
+
+function setCatalogueRate(entries, maximum) {
+  let rate = maximum
+  for (const entry of entries) {
+    if (!entry.active || entry.exit <= entry.enter) continue
+    // A single linear derivative is safe even in the tightest aperture.
+    rate = Math.min(rate, Math.max(0, entry.high - entry.low) / (entry.exit - entry.enter))
+  }
+  for (const entry of entries) {
+    if (!entry.active) continue
+    const span = (entry.exit - entry.enter) * rate
+    const rest = clamp(0, entry.low + span / 2, entry.high - span / 2)
+    entry.offset = hundredths(rest - (entry.enter + entry.exit) / 2 * rate)
+  }
+  return rate
+}
+
+function paintCatalogueNotes(entries, axis, distance, rate) {
+  const phase = hundredths(distance * rate)
+  for (const entry of entries) {
+    if (!entry.active || distance < entry.enter - 160 || distance > entry.exit + 160) continue
+    // The origin can differ so each paragraph stays in its own free cell,
+    // but every visible note adds the identical displacement (rounded once).
+    const visiblePhase = distance >= entry.enter && distance <= entry.exit
+      ? phase
+      : hundredths(clamp(distance, entry.enter, entry.exit) * rate)
+    setTravel(entry.copy, axis, (entry.offset + visiblePhase) / 100)
+  }
+}
+
 function startCatalogueHorizontal(viewport) {
   const columns = Array.from(viewport.querySelectorAll('.catalog-ink-column'), frame => ({
     frame, copy: frame.firstElementChild
   }))
   let raf = 0
-  let frameWidth = 0
   let needsMeasure = true
+  let rate = 0
+  let end = 0
 
-  // The positions are borrowed from the real grid. Cache them on layout
-  // changes, and use only scrollLeft to move the visible background copies.
   const measure = offset => {
     needsMeasure = false
     const left = viewport.getBoundingClientRect().left + viewport.clientLeft
-    frameWidth = viewport.clientWidth
-    const end = Math.max(0, viewport.scrollWidth - frameWidth)
+    const frameWidth = viewport.clientWidth
+    end = Math.max(0, viewport.scrollWidth - frameWidth)
     for (const entry of columns) {
       const { frame, copy } = entry
       const box = frame.getBoundingClientRect()
-      entry.left = box.left - left + offset
-      entry.right = entry.left + box.width
-      const enters = Math.max(0, entry.left - frameWidth)
-      const leaves = Math.min(end, entry.right)
-      entry.anchor = (enters + leaves) / 2
-      entry.easing = Math.max(84, Math.min(265, (leaves - enters) * .22))
-      entry.limit = Math.max(0, Math.min(112, (box.width - copy.offsetWidth) / 2 - 7))
+      entry.active = box.width > 0 && box.height > 0
+      if (!entry.active) continue
+      const start = box.left - left + offset
+      entry.enter = clamp(start - frameWidth, 0, end)
+      entry.exit = clamp(start + box.width, 0, end)
+      // Centered copy, with room for its blur on each edge.
+      const limit = Math.max(0, (box.width - copy.offsetWidth) / 2 - 7)
+      entry.low = -limit
+      entry.high = limit
     }
+    rate = setCatalogueRate(columns, .19)
   }
   const paint = () => {
     raf = 0
     const offset = viewport.scrollLeft
     if (needsMeasure) measure(offset)
-    for (const entry of columns) {
-      // Center the motion on the part of the track where this column is
-      // actually visible, including the first and last finite-rail windows.
-      if (entry.right < offset - 160 || entry.left > offset + frameWidth + 160) continue
-      setTravel(entry.copy, 'x', Math.tanh((offset - entry.anchor) / entry.easing) * entry.limit)
-    }
+    paintCatalogueNotes(columns, 'x', clamp(offset, 0, end), rate)
   }
   const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
   const resize = new ResizeObserver(() => {
@@ -171,6 +199,70 @@ function startCatalogueHorizontal(viewport) {
   }
 }
 
+function startCatalogueVertical(viewport, layers) {
+  const entries = layers.flatMap(frame => Array.from(frame.children, copy => ({ frame, copy })))
+  const page = document.scrollingElement || document.documentElement
+  let raf = 0
+  let needsMeasure = true
+  let viewportWidth = window.innerWidth
+  let viewportHeight = window.innerHeight
+  let rate = 0
+  let end = 0
+
+  const measure = offset => {
+    needsMeasure = false
+    // Reserve room for the expanding/collapsing browser bars without
+    // recomputing the motion as a side effect of a height-only resize.
+    const chrome = 128
+    end = Math.max(0, page.scrollHeight - Math.max(1, viewportHeight - chrome))
+    for (const entry of entries) {
+      const { frame, copy } = entry
+      const box = frame.getBoundingClientRect()
+      entry.active = box.width > 0 && box.height > 0 && copy.offsetHeight > 0
+      if (!entry.active) continue
+      const start = box.top + offset
+      entry.enter = clamp(start - viewportHeight - chrome, 0, end)
+      entry.exit = clamp(start + box.height, 0, end)
+      entry.low = 5 - copy.offsetTop
+      entry.high = box.height - copy.offsetTop - copy.offsetHeight - 5
+    }
+    rate = setCatalogueRate(entries, .23)
+  }
+  const paint = () => {
+    raf = 0
+    const offset = window.scrollY
+    if (needsMeasure) measure(offset)
+    paintCatalogueNotes(entries, 'y', clamp(offset, 0, end), rate)
+  }
+  const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
+  const invalidateLayout = () => {
+    needsMeasure = true
+    queue()
+  }
+  const onViewportResize = () => {
+    if (viewportWidth === window.innerWidth) return
+    viewportWidth = window.innerWidth
+    viewportHeight = window.innerHeight
+    invalidateLayout()
+  }
+  const resize = new ResizeObserver(invalidateLayout)
+  resize.observe(viewport)
+  for (const { frame, copy } of entries) {
+    resize.observe(frame)
+    resize.observe(copy)
+  }
+  window.addEventListener('scroll', queue, { passive: true })
+  window.addEventListener('resize', onViewportResize, { passive: true })
+  paint()
+  return () => {
+    window.removeEventListener('scroll', queue)
+    window.removeEventListener('resize', onViewportResize)
+    resize.disconnect()
+    if (raf) cancelAnimationFrame(raf)
+    entries.forEach(({ copy }) => copy.style.removeProperty('--notes-travel-y'))
+  }
+}
+
 export default function useNoteParallax(viewportRef, {
   enabled = true, refreshKey = '', horizontal = true, catalogue = false, maxHorizontalTravel = Infinity
 } = {}) {
@@ -184,9 +276,12 @@ export default function useNoteParallax(viewportRef, {
     let stopMotion
     const configure = () => {
       stopMotion?.()
-      stopMotion = reduced.matches ? null : mobile.matches || !horizontal
-        ? startVertical(viewport, layers, catalogue)
-        : catalogue ? startCatalogueHorizontal(viewport) : startHorizontal(viewport, layers, maxHorizontalTravel)
+      const vertical = mobile.matches || !horizontal
+      if (reduced.matches) stopMotion = null
+      else if (catalogue) stopMotion = vertical
+        ? startCatalogueVertical(viewport, layers) : startCatalogueHorizontal(viewport)
+      else stopMotion = vertical
+        ? startVertical(viewport, layers) : startHorizontal(viewport, layers, maxHorizontalTravel)
     }
     mobile.addEventListener('change', configure)
     reduced.addEventListener('change', configure)
