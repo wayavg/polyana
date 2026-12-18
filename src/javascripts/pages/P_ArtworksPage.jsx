@@ -11,9 +11,29 @@ const fields = [
   ['kind', 'Вид работы'],
   ['year', 'Год']
 ]
-const desktopFields = [fields[1], fields[0]]
 const options = getCatalogFilterOptions(ARTWORKS)
-const desktopKindOptions = getDesktopCatalogKindOptions(ARTWORKS)
+const desktopKinds = getDesktopCatalogKindOptions(ARTWORKS)
+const primaryKinds = ['Живопись', 'Коллаж', 'Металл']
+const desktopKindOptions = [
+  ...primaryKinds.filter(kind => desktopKinds.includes(kind)),
+  ...desktopKinds.filter(kind => !primaryKinds.includes(kind))
+]
+
+function includeActiveOption(key, choices, value) {
+  // Resizing and old deep links must not silently clear an existing filter.
+  return value && !choices.includes(value) && filterCatalogArtworks(ARTWORKS, { [key]: value }).length
+    ? [value, ...choices]
+    : choices
+}
+
+function CatalogChipGroup({ label, allLabel, items, value, onChange, format = item => item }) {
+  return <div className="catalog-chip-group" role="group" aria-label={label}>
+    <button type="button" className="catalog-chip" aria-pressed={!value}
+      onClick={() => onChange('')}>{allLabel}</button>
+    {items.map(item => <button key={item} type="button" className="catalog-chip"
+      aria-pressed={value === item} onClick={() => onChange(item)}>{format(item)}</button>)}
+  </div>
+}
 const mobileQuery = '(max-width: 700px)'
 function listenForMobile(callback) {
   const query = window.matchMedia(mobileQuery)
@@ -24,8 +44,14 @@ const isMobileCatalog = () => window.matchMedia(mobileQuery).matches
 
 // Assign size by the selected photographs, not by the work’s position after filtering.
 const landscapeWorks = new Set(['light', 'the-room', 'movement', 'perspective', 'distance', 'ilya-portfolio'])
+// An editorial diptych collapses only the intervening empty track. A filter
+// never pairs two unrelated works just because they become neighbors.
+const diptychs = new Map([
+  ['vase-left', { next: 'the-room', row: 2 }],
+  ['distance', { next: 'vase', row: 3 }]
+])
 // One continuous grid: [first row, row span, alignment]. The first row is the
-// filter strip; a whole track stays empty between adjacent works.
+// filter strip; the default is a whole empty track between works or pairs.
 const cadence = [
   [2, 3, 'start'], [3, 3, 'end'], [2, 3, 'start'], [3, 3, 'end'],
   [2, 4, 'center'], [2, 3, 'start'], [3, 3, 'center'], [2, 4, 'end']
@@ -33,15 +59,20 @@ const cadence = [
 function buildCatalogTrack(works) {
   let column = 1
   const placements = works.map((work, index) => {
-    const [row, rows, align] = cadence[index % cadence.length]
+    const candidate = diptychs.get(work.id)
+    const startsPair = !!candidate && candidate.next === works[index + 1]?.id
+    const previous = diptychs.get(works[index - 1]?.id)
+    const pair = startsPair ? candidate : previous?.next === work.id ? previous : null
+    const [row, rows, align] = pair ? [pair.row, 3, 'start'] : cadence[index % cadence.length]
     const span = landscapeWorks.has(work.id) ? 2 : 1
     const style = {
       '--catalog-placement-x': `${column} / span ${span}`,
       '--catalog-placement-y': `${row} / span ${rows}`,
       '--catalog-art-rows': rows,
-      '--catalog-art-align': align
+      '--catalog-art-align': align,
+      '--catalog-image-align': startsPair ? 'flex-end' : undefined
     }
-    column += span + 1
+    column += span + (startsPair ? 0 : 1)
     return style
   })
   return { placements, trackCount: Math.max(4, column - 2) }
@@ -50,36 +81,60 @@ function buildCatalogTrack(works) {
 export default function P_ArtworksPage() {
   const [params, setParams] = useSearchParams()
   const mobile = useSyncExternalStore(listenForMobile, isMobileCatalog)
-  const activeFields = mobile ? fields : desktopFields
   const [selected, setSelected] = useState(null)
   const close = useCallback(() => setSelected(null), [])
   const results = filterCatalogArtworks(ARTWORKS, params)
   const { placements, trackCount } = buildCatalogTrack(results)
   const hasFilters = fields.some(([key]) => params.get(key))
-  const set = (key, value) => { const p = new URLSearchParams(params); if (value) p.set(key, value); else p.delete(key); setParams(p, { replace: true }) }
+  const set = (key, value) => {
+    if ((params.get(key) || '') === value) return
+    const p = new URLSearchParams(params)
+    if (value) p.set(key, value)
+    else p.delete(key)
+    setParams(p, { replace: true })
+  }
   const reset = () => {
     const p = new URLSearchParams(params)
     fields.forEach(([key]) => p.delete(key))
     setParams(p, { replace: true })
   }
+  const kind = params.get('kind') || ''
+  const author = params.get('author') || ''
+  const revealChip = ({ currentTarget, target }) => {
+    if (!target.matches('.catalog-chip') || currentTarget.scrollWidth <= currentTarget.clientWidth) return
+    const chip = target.getBoundingClientRect()
+    const rail = currentTarget.getBoundingClientRect()
+    const edge = 5 // Room for the button's keyboard focus ring.
+    const delta = Math.min(0, chip.left - rail.left - edge) || Math.max(0, chip.right - rail.right + edge)
+    if (delta) currentTarget.scrollLeft += delta
+  }
+  const toolbar = mobile ? null : <div className="catalog-toolbar" onFocus={revealChip}>
+    <div className="catalog-filters-desktop">
+      <CatalogChipGroup label="Вид работы" allLabel="Все"
+        items={includeActiveOption('kind', desktopKindOptions, kind)} value={kind}
+        onChange={value => set('kind', value)}
+        format={value => value === 'Живопись' ? 'Картины' : value} />
+      <CatalogChipGroup label="Художник" allLabel="Все художники"
+        items={includeActiveOption('author', options.author, author)} value={author}
+        onChange={value => set('author', value)} />
+      {hasFilters && <button type="button" className="catalog-chip catalog-chip--reset"
+        onClick={reset}>сбросить</button>}
+    </div>
+  </div>
   return <>
-    <T_ExhibitionLayout horizontal title="Работы" className="folio--catalog" resetKey={params.toString()} style={{ '--catalog-track-count': trackCount }}>
+    <T_ExhibitionLayout horizontal title="Работы" className="folio--catalog" resetKey={params.toString()}
+      style={{ '--catalog-track-count': trackCount }} toolbar={toolbar}>
       <Intro kicker="Каталог произведений" title="работы" lead="Живопись, графика и объекты художников «Поляны». Выберите, с чего начать.">
-        <div className="folio-filters" role="group" aria-label="Фильтры каталога">{activeFields.map(([key, label]) => {
+        {mobile && <div className="folio-filters" role="group" aria-label="Фильтры каталога">{fields.map(([key, label]) => {
           const value = params.get(key) || ''
-          const desktopKind = !mobile && key === 'kind'
-          const choices = desktopKind ? desktopKindOptions : options[key]
-          // Keep the actual active choice visible after a resize or on old shared URLs.
-          const legacyValue = value && !choices.includes(value) && filterCatalogArtworks(ARTWORKS, { [key]: value }).length > 0
-          const labelFor = v => desktopKind && v === 'Живопись' ? 'Картины' : v
+          const choices = includeActiveOption(key, options[key], value)
           return <label key={key} className={'catalog-filter--' + key}>{label}
             <select aria-label={label} value={value} onChange={e => set(key, e.target.value)}><option value="">Все</option>
-              {legacyValue && <option value={value}>{labelFor(value)}</option>}
-              {choices.map(v => <option key={v} value={v}>{labelFor(v)}</option>)}
+              {choices.map(v => <option key={v} value={v}>{v}</option>)}
             </select></label>
-        })}</div>
+        })}</div>}
         <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span>
-          {hasFilters && <button type="button" onClick={reset}>сбросить</button>}</div>
+          {mobile && hasFilters && <button type="button" onClick={reset}>сбросить</button>}</div>
       </Intro>
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}
         onPurchase={setSelected} style={placements[index]} />)}

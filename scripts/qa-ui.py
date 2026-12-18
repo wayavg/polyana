@@ -29,6 +29,21 @@ with sync_playwright() as pw:
             check(dims[0]<=width+1 and dims[4] and dims[5]==0,(route,width,dims))
             if axis=="x" and width>700: check(dims[1]<=height+2 and dims[2]>50,(route,width,dims))
             else: check(dims[1]>height+50 and dims[2]<=2,(route,width,dims))
+    # The mobile handwriting uses the two edge columns without changing the desktop composition.
+    goto("/")
+    notes = page.locator('.home-notes[aria-hidden="true"] p:visible')
+    check(notes.count() > 10, "decorative handwriting visible on mobile")
+    for x, right, width, edge in notes.evaluate_all("""els => els.map(el => {
+        const {x, right, width} = el.getBoundingClientRect()
+        return [x, right, width, el.dataset.mobileEdge]
+    })"""):
+        check(abs(width-260) < 1 and abs(right-390 if edge == "right" else x) < 1,
+              ("two-column handwriting at the edge", x, right, width, edge))
+    paradise = page.locator(".home-event-screen--encore .event-card")
+    expect(paradise.locator(".event-card__title")).to_be_visible()
+    expect(paradise.locator(".event-card__details")).not_to_be_visible()
+    goto("/events/paradise")
+    expect(page.locator("main")).to_contain_text("Кристина Сергеева")
     # Phone layout flows down the document, not through a nested rail.
     page.set_viewport_size({"width":390,"height":844})
     goto("/")
@@ -55,30 +70,55 @@ with sync_playwright() as pw:
     goto("/works")
     catalog = page.locator(".folio--catalog")
     rail = catalog.locator(".folio-rail")
-    toolbar = catalog.locator(".folio-filters")
+    toolbar = catalog.locator(".home-fixed-menu > .catalog-toolbar")
+    kind_group = toolbar.get_by_role("group", name="Вид работы", exact=True)
+    author_group = toolbar.get_by_role("group", name="Художник", exact=True)
+    expect(kind_group.get_by_role("button", name="Все", exact=True)).to_have_attribute("aria-pressed", "true")
+    expect(author_group.get_by_role("button", name="Все художники", exact=True)).to_have_attribute("aria-pressed", "true")
+    check(catalog.get_by_role("combobox").count()==0, "no desktop selects")
     first_card, second_card = [catalog.locator(".artwork-card").nth(i).bounding_box() for i in range(2)]
     check(catalog.locator(".folio-index:visible").count() == 0, "no desktop catalogue numbering")
     check(abs(first_card["width"] - 2*second_card["width"] - 32)<2, "one- and two-column cards")
     check(second_card["x"] - (first_card["x"] + first_card["width"]) >= second_card["width"],
         "a full empty column separates artworks")
     check(abs(first_card["y"] - second_card["y"]) > 50, "staggered rows")
+    photo_boxes = [img.bounding_box() for img in catalog.locator(".folio-art .artwork-card__image").all()]
+    for left_index, right_index in ((2, 3), (8, 9)):
+        left, right = photo_boxes[left_index], photo_boxes[right_index]
+        check(abs(right["x"]-left["x"]-left["width"]-32)<2 and abs(left["y"]-right["y"])<2,
+              "editorial pair on one row with a standard gutter")
+    check(all(photo_boxes[i+1]["x"]-p["x"]-p["width"]>100
+              for i, p in enumerate(photo_boxes[:-1]) if i not in (2, 8)),
+          "only two pictures per cluster, with larger gaps elsewhere")
     toolbar_left = toolbar.bounding_box()["x"]
     rail.focus()
     page.keyboard.press("ArrowRight")
     page.wait_for_function("document.querySelector('.folio-rail').scrollLeft>100")
     check(abs(toolbar.bounding_box()["x"] - toolbar_left)<2, "filters stay visible on horizontal scroll")
-    kind = page.get_by_label("Вид работы",exact=True)
-    kind.select_option(label="Металл")
+    kind_group.get_by_role("button", name="Металл", exact=True).click()
+    expect(kind_group.get_by_role("button", name="Металл", exact=True)).to_have_attribute("aria-pressed", "true")
     expect(catalog.locator(".artwork-card")).to_have_count(2)
     expect(catalog.locator(".artwork-card").first).to_contain_text("Илья Шалашов")
-    page.get_by_role("button", name="сбросить").click()
+    page.set_viewport_size({"width":390,"height":844})
+    check(toolbar.count()==0, "no desktop filters on mobile")
+    expect(catalog.get_by_role("combobox")).to_have_count(3)
+    expect(page.get_by_label("Вид работы", exact=True)).to_have_value("Металл")
+    page.get_by_label("Год", exact=True).select_option("2025")
+    expect(catalog.locator(".artwork-card")).to_have_count(1)
+    page.set_viewport_size({"width":1440,"height":800})
+    expect(kind_group.get_by_role("button", name="Металл", exact=True)).to_have_attribute("aria-pressed", "true")
+    expect(page.get_by_role("status")).to_contain_text("1 из 12")
+    page.get_by_role("button",name="сбросить").click()
     expect(catalog.locator(".artwork-card")).to_have_count(12)
-    page.get_by_label("Художник",exact=True).select_option(label="Анна Гончарова")
+    author_group.get_by_role("button",name="Анна Гончарова",exact=True).click()
     expect(page.get_by_role("status")).to_contain_text("4 из 12")
-    page.get_by_label("Вид работы").select_option(label="Керамика")
+    kind_group.get_by_role("button",name="Керамика",exact=True).click()
     expect(page.get_by_text("Работ не найдено")).to_be_visible()
     page.get_by_role("button",name="сбросить").click()
     expect(page.get_by_role("status")).to_contain_text("12 из 12")
+    kind_group.get_by_role("button", name="Картины", exact=True).click()
+    expect(catalog.locator(".artwork-card")).to_have_count(4)
+    check("kind=%D0%96%D0%B8%D0%B2%D0%BE%D0%BF%D0%B8%D1%81%D1%8C" in page.url, "stable painting URL")
     goto("/events")
     page.get_by_role("button",name="Архив").click()
     expect(page.locator(".event-leaf")).to_have_count(7)

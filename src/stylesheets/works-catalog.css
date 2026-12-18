@@ -1,6 +1,6 @@
 /* Desktop catalogue: four columns per viewport and an uninterrupted, finite
    exhibition track. The mobile catalogue retains its existing introduction. */
-.catalog-empty__desktop { display: none; }
+.catalog-empty__desktop, .catalog-toolbar { display: none; }
 
 @media (min-width: 701px) {
   .folio--catalog .folio-rail {
@@ -19,57 +19,70 @@
   }
   .folio--catalog :is(.folio-topline, .folio-position, .folio-index),
   .folio--catalog .folio-intro::after { display: none; }
-  .folio--catalog > .home-fixed-menu.spatial-grid { display: flex; justify-content: flex-end; padding: 0; }
-  .folio--catalog > .home-fixed-menu > .compact-menu { margin: 0; }
 
-  .folio--catalog .folio-intro {
-    /* Span the whole track so the fixed-width strip stays sticky while it moves. */
-    grid-area: 1 / 1 / 2 / -1;
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 3;
-    width: calc(100vw - 2 * var(--grid-margin-x));
-    padding: 0 clamp(272px, 30vw, 320px) 0 0;
-    justify-content: center;
-    border-bottom: 1px solid #bbb8b1;
+  /* Keep the same grid and menu placement as the home page. The toolbar is
+     out of flow so neither its content nor its overflow moves the menu. */
+  .folio--catalog .home-fixed-menu > .catalog-toolbar {
+    position: absolute;
+    inset-block-start: 0;
+    /* Allow for the expanded purchase button and font metrics in WebKit. */
+    inset-inline: 320px var(--grid-margin-x);
+    block-size: calc(var(--menu-icon-size) + 2 * var(--menu-padding));
+    display: grid;
+    align-content: center;
+    pointer-events: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #9c978a transparent;
     background: var(--paper);
   }
-  .folio--catalog .folio-intro > .folio-kicker,
-  .folio--catalog .folio-intro__body > p { display: none; }
-  .folio--catalog .folio-intro h1,
-  .folio--catalog .folio-count [role='status'] {
+  .folio--catalog .catalog-filters-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    gap: clamp(18px, 1.45vw, 28px);
+    padding: 5px 4px;
+  }
+  .folio--catalog .catalog-chip-group { display: flex; align-items: center; gap: 4px; }
+  .folio--catalog .catalog-chip {
+    appearance: none;
+    border: 1px solid #6f6b61;
+    border-radius: 999px;
+    min-block-size: 34px;
+    padding: 6px clamp(5.5px, .39vw, 9px);
+    background: transparent;
+    color: var(--ink);
+    font: 500 clamp(13px, .875vw, 14px)/1.15 var(--font-body);
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .folio--catalog .catalog-chip:hover { background: #e2e0d9; border-color: var(--ink); }
+  .folio--catalog .catalog-chip[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .folio--catalog .catalog-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .folio--catalog .catalog-chip--reset { border-color: transparent; text-decoration: underline; text-underline-offset: .18em; }
+
+  .folio--catalog .folio-intro {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+    padding: 0;
+    margin: -1px;
     white-space: nowrap;
   }
-  .folio--catalog .folio-intro__body {
-    display: flex;
-    align-items: flex-end;
-    width: 100%;
-    max-width: none;
-    padding: 0;
-    gap: clamp(12px, 2vw, 24px);
-  }
-  .folio--catalog .folio-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 480px;
-    min-width: 0;
-    gap: clamp(16px, 2.2vw, 32px);
-  }
-  .folio--catalog .folio-filters label {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1px;
-    border: 0;
-    border-bottom: 1px solid #aaa79e;
-    padding: 0;
-  }
-  .folio--catalog .folio-filters select { padding: 3px 4px 5px 0; }
-  .folio--catalog .folio-count button { white-space: nowrap; }
-  .folio--catalog .folio-count:not(:has(button)) { display: contents; }
+  .folio--catalog .folio-intro > .folio-kicker,
+  .folio--catalog .folio-intro__body > p { display: none; }
 
   .folio--catalog .folio-rail > .folio-art {
     grid-column: var(--catalog-placement-x);
@@ -82,7 +95,7 @@
     align-self: var(--catalog-art-align, start);
   }
   .folio--catalog .folio-art .artwork-card { gap: clamp(8px, 1.5dvh, 14px); overflow-wrap: anywhere; }
-  .folio--catalog .folio-art .artwork-card__image-link { align-self: flex-start; max-width: 100%; }
+  .folio--catalog .folio-art .artwork-card__image-link { align-self: var(--catalog-image-align, flex-start); max-width: 100%; }
   .folio--catalog .folio-art .artwork-card__image {
     --catalog-slot: calc(var(--catalog-art-rows) * var(--catalog-row) + (var(--catalog-art-rows) - 1) * var(--catalog-gap-y));
     display: block;
@@ -97,4 +110,19 @@
   .folio--catalog .folio-rail > .folio-empty { grid-area: 2 / 1 / -1 / 4; width: auto; height: auto; padding: 0; }
   .catalog-empty__mobile { display: none; }
   .catalog-empty__desktop { display: inline; }
+}
+
+/* Keep both filters visible on a smaller desktop. The two rows still share
+   one horizontal scroller, without making the fixed toolbar any taller. */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .folio--catalog .catalog-filters-desktop {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    grid-template-rows: repeat(2, max-content);
+    gap: 4px 12px;
+    padding-block: 4px;
+  }
+  .folio--catalog .catalog-chip-group { grid-column: 1; justify-self: start; }
+  .folio--catalog .catalog-chip { min-block-size: 30px; padding-block: 4px; }
+  .folio--catalog .catalog-chip--reset { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 }

@@ -21,7 +21,7 @@ export function Intro({ kicker, title, lead, children }) {
 }
 export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
 
-export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style }) {
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar }) {
   const ref = useHorizontalWheel(), bar = useRef(null)
   const { pathname } = useLocation()
   const [canScroll, setCanScroll] = useState(false)
@@ -51,7 +51,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
   }
   return <div className={['folio', horizontal ? 'folio--rail' : 'folio--vertical', className].filter(Boolean).join(' ')} style={style}>
     <a className="folio-skip" href="#folio-main" onClick={e => { e.preventDefault(); document.getElementById('folio-main')?.focus() }}>К содержанию</a>
-    <div className="home-fixed-menu spatial-grid"><O_Menu /></div>
+    <div className="home-fixed-menu spatial-grid"><O_Menu />{toolbar}</div>
     <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>
     {horizontal ? <main id="folio-main" ref={ref} className="folio-rail" tabIndex={0} aria-label={title} onKeyDown={keyboard}>{children}</main>
       : <main id="folio-main" className="folio-document" tabIndex={-1}>{children}</main>}

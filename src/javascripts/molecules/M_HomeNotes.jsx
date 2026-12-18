@@ -30,6 +30,10 @@ export default function M_HomeNotes({ screen }) {
   const key = screen.split(' ').reverse().find(name => SLOTS[name])
   if (!key) return null
   return <div className="home-notes" aria-hidden="true">
-    {SLOTS[key].map(([x, y, width], i) => <p key={i} style={{ left: x + '%', top: y + '%', width: width + '%' }}>{noteFor(y, width)}</p>)}
+    {SLOTS[key].map(([x, y, width], i) => <p key={i}
+      data-mobile-edge={x >= 49 || (x === 24 && i % 2 === 0) ? 'right' : 'left'}
+      style={{ '--note-desktop-left': x + '%', '--note-desktop-width': width + '%', top: y + '%' }}>
+      {noteFor(y, width)}
+    </p>)}
   </div>
 }

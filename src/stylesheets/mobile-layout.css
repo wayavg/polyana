@@ -28,15 +28,22 @@
     row-gap: var(--hero-art-gap);
   }
   .home-scroll > .horizontal-screen > .home-notes {
-    display: block; opacity: .8; inset-inline: var(--mobile-inset);
+    display: block; opacity: .76; inset-inline: 0;
   }
-  /* The outline handwriting thins out on small screens; reinforce the ink without changing its travel. */
+  /* Each note takes two of the three columns, flush with one screen edge. */
   .home-scroll > .horizontal-screen > .home-notes p {
+    width: calc(100% * 2 / 3);
+    left: 0;
     font-size: clamp(17px, 5vw, 25px);
     color: #666;
-    opacity: .69;
+    opacity: .65;
     -webkit-text-stroke: .5px currentColor;
-    filter: blur(.6px);
+    filter: blur(1.25px);
+  }
+  .home-scroll > .horizontal-screen > .home-notes p[data-mobile-edge='right'] {
+    left: auto;
+    right: 0;
+    text-align: right;
   }
   .home-scroll .horizontal-screen > :is(header, .home-hero__intro, .home-address__intro,
      .home-about__intro, .home-works__catalog-link, .home-footer__heading,
@@ -89,6 +96,7 @@
   .home-scroll .event-card__schedule, .home-scroll .event-card__info,
   .folio .event-leaf .event-card :is(.event-card__schedule,.event-card__info) { min-width: 0; width: 100%; padding: 12px; }
   .home-scroll .event-card__details, .folio .event-card__details { width: 100%; }
+  .home-scroll .home-event-screen--encore .event-card__details { display: none; }
   .folio .event-leaf .event-card :is(.event-card__credits,.event-card__details > .type-v2--body) { display: flex; }
   .home-scroll > .home-exit-screen {
     display: block; padding: 0; margin-bottom: var(--mobile-space);

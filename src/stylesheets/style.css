@@ -72,6 +72,8 @@
 }
 .home-notes p {
   position: absolute;
+  left: var(--note-desktop-left);
+  width: var(--note-desktop-width);
   font: 400 clamp(12px, min(2vw, 3.8dvh), 36px)/1.3 'Polyana Podpod', cursive;
   color: #777;
   opacity: .46;
