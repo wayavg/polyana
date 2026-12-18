@@ -26,6 +26,8 @@
   .folio--catalog .catalog-ink-column {
     position: absolute;
     inset: 0;
+    grid-column: var(--ink-columns);
+    grid-row: var(--ink-rows);
     z-index: -1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -69,11 +71,35 @@
   .folio--catalog .catalog-ink-column--margin .catalog-ink-copy p {
     font-size: clamp(13px, 1.45vw, 23px);
   }
+
+  .folio--catalog .catalog-ink-column--wide .catalog-ink-copy {
+    /* One paragraph measure, not two narrow copy blocks inside a wide slot. */
+    inline-size: 72%;
+  }
+  .folio--catalog .catalog-ink-column--wide.catalog-ink-column--margin { padding-block: 6px; }
+  .folio--catalog .catalog-ink-column--band { padding-block: 5px; }
+  .folio--catalog .catalog-ink-column--band .catalog-ink-copy p {
+    font-size: clamp(11px, 1.4vw, 23px);
+  }
 }
 
 @media (min-width: 701px) and (max-width: 1000px), (min-width: 701px) and (max-height: 610px) {
   .folio--catalog .catalog-ink-copy p:nth-child(3) { display: none; }
   .folio--catalog .catalog-ink-column { padding-block: 10px; }
+}
+
+/* A right-aligned card with a long caption may fill its nominal top
+   cell in a narrow, shallow window. The full note returns to the guaranteed
+   empty gap in that view; the art and its caption keep their positions. */
+@media (min-width: 701px) and (max-width: 1000px) and (max-height: 470px) {
+  .folio--catalog .catalog-ink-column--band {
+    grid-column: var(--ink-band-gap);
+    grid-row: 2 / span 4;
+  }
+  .folio--catalog .catalog-ink-column--band-companion { display: none; }
+  .folio--catalog .catalog-ink-column--band .catalog-ink-copy {
+    inline-size: clamp(96px, 55%, calc(100% - 14px));
+  }
 }
 
 @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {

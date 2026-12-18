@@ -19,8 +19,10 @@
 .folio--artists .artists-hero__note {
   position: absolute;
   inset-block-start: 9%;
-  inset-inline-start: 40.5%;
-  width: 39.6%;
+  /* One continuous passage across two tracks of the desktop site grid.
+     Keep the composition’s original right edge inside the wider stage. */
+  inset-inline-end: 19.9%;
+  width: calc((100vw - 2 * var(--grid-margin-x) - var(--grid-column-gap)) / 2);
   font: 400 clamp(18px, 3.26vw, 47px)/.98 'Polyana Podpod', cursive;
   text-align: right;
   text-transform: lowercase;

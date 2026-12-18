@@ -36,6 +36,55 @@
 .home-notes p {transform:translate3d(var(--notes-travel-x, 0px), var(--notes-travel-y, 0px), 0)}
 @media (prefers-reduced-motion: reduce){.home-notes p{transform:none}}
 
+@media (min-width: 701px) {
+  /* Make selected margins use the same tracks as the foreground, without
+     putting the decorative copy in the foreground's hit-testing grid. */
+  .home-scroll > .horizontal-screen:not(.home-exit-screen) > .home-notes {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--grid-column-gap);
+    padding-inline: var(--grid-margin-x);
+  }
+  .home-scroll > .horizontal-screen > .home-notes p[data-note-span] {
+    grid-row: 1;
+    inset-inline: 0;
+    width: auto;
+    box-sizing: border-box;
+    padding-inline: 6px;
+  }
+  .home-scroll > .horizontal-screen > .home-notes p[data-note-span='2'] {
+    /* The gutter keeps the moving ink in its lane at its maximum travel. */
+    padding-inline: max(8px, 2.8vw);
+    font-size: clamp(12px, min(1.38vw, 2.5dvh), 26px);
+    line-height: 1.32;
+    text-wrap: pretty;
+  }
+}
+@media (min-width: 701px) and (max-height: 540px) {
+  /* On low desktop windows the address wraps further down the panel. Keep
+     its passage below the hours, and move the small accent out of that lane. */
+  .home-address-screen > .home-notes p[data-note-span='2'] {
+    --note-slot-bottom: max(8px, calc(18dvh - 60px));
+  }
+  .home-address-screen > .home-notes p[data-note-span='1'] {
+    --note-slot-top: 13%;
+    text-align: end;
+  }
+}
+@media (min-width: 701px) and (max-height: 450px) {
+  :is(.home-address-screen, .home-artist-screen--1) > .home-notes p[data-note-span='2'] {
+    --note-slot-bottom: 8px;
+    font-size: clamp(10px, 2.85dvh, 12px);
+    line-height: 1.16;
+  }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .home-scroll > .horizontal-screen > .home-notes p[data-note-span] {
+    transform: translateX(calc(var(--notes-travel-x, 0px) * .10));
+  }
+}
+
 
 /* Keep mobile handwriting inside its section without changing the horizontal
    artwork composition or the fixed paper texture. */

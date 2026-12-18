@@ -72,10 +72,16 @@ function HandwrittenNotes({ notes, desktopVariants, className = 'home-notes' }) 
         top: y + '%'
       }
       if (variant) {
-        style.whiteSpace = 'pre-line'
+        if (!variant.span) style.whiteSpace = 'pre-line'
         if (variant.compact) style.fontSize = 'clamp(12px, min(1.34vw, 2.4dvh), 26px)'
+        if (variant.column) {
+          style.gridColumn = variant.column + ' / span ' + (variant.span ?? 1)
+          style.top = variant.bottom == null ? `var(--note-slot-top, ${variant.top}%)` : 'auto'
+          if (variant.bottom != null) style.bottom = `var(--note-slot-bottom, ${variant.bottom}%)`
+        }
       }
       return <p key={i}
+        data-note-span={variant?.column ? variant.span ?? 1 : undefined}
         data-mobile-edge={x >= 49 || (x === 24 && i % 2 === 0) ? 'right' : 'left'}
         data-note-voice={voice}
         style={style}>
