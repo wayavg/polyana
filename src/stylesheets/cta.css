@@ -25,7 +25,7 @@
 }
 .a-cta__icon {
   --cta-icon-height: var(--type-button-line);
-  --cta-icon-width: calc(var(--cta-icon-height) * 82 / 42);
+  --cta-icon-width: calc(var(--cta-icon-height) * 56 / 27);
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
