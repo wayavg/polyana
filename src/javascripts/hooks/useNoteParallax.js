@@ -35,19 +35,23 @@ function startHorizontal(viewport, layers) {
 }
 
 function startVertical(viewport, layers) {
-  const byPanel = new Map(layers.map(layer => [layer.parentElement, {
+  const entries = layers.map(layer => ({
     layer, notes: Array.from(layer.children, element => ({ element })),
-  }]))
-  const visible = new Set()
+  }))
   let raf = 0
   let needsMeasure = true
+  let viewportWidth = window.innerWidth
+  let anchor = window.innerHeight * .5
 
   // Keep the entire note, including its soft blur, between its panel's
-  // edges. Measuring sizes on resize also covers late image/font loading.
-  const measure = () => {
+  // edges. Read document coordinates and sizes only when the layout changes.
+  const measure = y => {
     needsMeasure = false
-    byPanel.forEach(({ layer, notes }) => {
+    entries.forEach(entry => {
+      const { layer, notes } = entry
+      entry.top = layer.getBoundingClientRect().top + y
       const height = layer.clientHeight
+      entry.bottom = entry.top + height
       notes.forEach(note => {
         const top = note.element.offsetTop
         const size = note.element.offsetHeight
@@ -62,52 +66,50 @@ function startVertical(viewport, layers) {
   }
   const paint = () => {
     raf = 0
-    if (needsMeasure) measure()
-    const mid = window.innerHeight * .5
-    // Read the active layers first, then write their transforms. Each note
-    // follows its own viewport position even in a section several screens tall.
-    const positions = Array.from(visible, panel => {
-      const entry = byPanel.get(panel)
-      return [entry.notes, entry.layer.getBoundingClientRect().top]
-    })
-    for (const [notes, top] of positions) {
+    const y = window.scrollY
+    if (needsMeasure) measure(y)
+    const scrollTop = Math.max(0, y)
+    const mid = scrollTop + anchor
+    const before = scrollTop - 128
+    const after = scrollTop + window.innerHeight + 128
+    // Culling uses cached document geometry too: no late observer activation
+    // when the first note enters view, and no per-frame layout queries.
+    for (const { notes, top, bottom } of entries) {
+      if (bottom <= before || top >= after || bottom <= top) continue
       notes.forEach(note => {
-        // Mobile's longer track means the ink keeps moving over most
-        // of a visible viewport rather than hitting the cap at mid-screen.
         setTravel(note.element, 'y', clamp((mid - top - note.center) * .14, note.min, note.max))
       })
     }
   }
   const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
-  const resize = new ResizeObserver(() => {
+  const invalidateLayout = () => {
     needsMeasure = true
     queue()
-  })
+  }
+  const onViewportResize = () => {
+    // The address bar or in-app chrome changes only height during a swipe.
+    // Keep that change from injecting a separate translation into the ink.
+    if (window.innerWidth === viewportWidth) return
+    viewportWidth = window.innerWidth
+    anchor = window.innerHeight * .5
+    invalidateLayout()
+  }
+  const resize = new ResizeObserver(invalidateLayout)
   resize.observe(viewport)
-  const intersection = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) visible.add(target)
-      else visible.delete(target)
-    })
-    queue()
-  }, { rootMargin: '64px 0px' }) : null
-  byPanel.forEach(({ layer, notes }, panel) => {
-    if (intersection) intersection.observe(panel)
-    else visible.add(panel)
+  entries.forEach(({ layer, notes }) => {
     resize.observe(layer)
     notes.forEach(({ element }) => resize.observe(element))
   })
   // Mobile content uses the document's native vertical scroll.
   window.addEventListener('scroll', queue, { passive: true })
-  window.addEventListener('resize', queue, { passive: true })
-  queue()
+  window.addEventListener('resize', onViewportResize, { passive: true })
+  paint()
   return () => {
     window.removeEventListener('scroll', queue)
-    window.removeEventListener('resize', queue)
+    window.removeEventListener('resize', onViewportResize)
     resize.disconnect()
-    intersection?.disconnect()
     if (raf) cancelAnimationFrame(raf)
-    byPanel.forEach(({ notes }) => notes.forEach(({ element }) => element.style.removeProperty('--notes-travel-y')))
+    entries.forEach(({ notes }) => notes.forEach(({ element }) => element.style.removeProperty('--notes-travel-y')))
   }
 }
 

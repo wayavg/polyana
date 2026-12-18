@@ -20,7 +20,12 @@
     gap: var(--mobile-space) 0;
     padding: 0 0 var(--mobile-space);
   }
-  .home-scroll > .home-hero { padding-top: clamp(108px, 21svh, 168px); }
+  .home-scroll > .home-hero {
+    /* Transfer space from below the intro to above it; the artwork row stays put. */
+    --hero-intro-drop: clamp(24px, min(calc(16svh - 72px), calc(75vw - 230px)), 68px);
+    padding-top: calc(clamp(108px, 21svh, 168px) + var(--hero-intro-drop));
+    row-gap: calc(var(--mobile-space) - var(--hero-intro-drop));
+  }
   .home-scroll > .horizontal-screen > .home-notes {
     display: block; opacity: .43; inset-inline: var(--mobile-inset);
   }
