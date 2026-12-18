@@ -7,60 +7,38 @@ import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
 
-// Editorial order is independent of the catalogue's display order.
-// The actual photograph determines whether the card spans one or two tracks.
+// Explicit editorial grid slots from the approved composition.
 const GROUPS = {
   first: [
-    { slug: 'poliana-movement', side: 'right', top: true },
-    { slug: 'poliana-for-d-s', side: 'left', top: false },
-    { slug: 'poliana-distance', side: 'right', top: false }
+    { id: 'movement', intro: true, slots: [['poliana-movement', 'right-wide-top']] },
+    { id: 'ded', slots: [['poliana-for-d-s', 'second-middle']], link: true }
   ],
   last: [
-    { slug: 'poliana-light', side: 'right', top: true },
-    { slug: 'poliana-vase-left', side: 'left', top: false },
-    { slug: 'poliana-perspective', side: 'right', top: false }
+    { id: 'pair', slots: [['poliana-vase', 'left-bottom'], ['poliana-perspective', 'right-wide-top']] },
+    { id: 'distance', slots: [['poliana-distance', 'center-wide-bottom']] }
   ]
 }
-
-function WorkPlacement({ artwork, side, top, onPurchase }) {
-  const [wide, setWide] = useState(false)
-  const measure = event => {
-    const img = event.target
-    if (img.tagName === 'IMG' && img.naturalHeight) {
-      setWide(img.naturalWidth / img.naturalHeight >= 1.25)
-    }
-  }
-  return (
-    <div className={['home-works__placement', 'home-works__placement--' + side,
-      wide ? 'home-works__placement--wide' : '', top ? 'home-works__placement--top' : ''].filter(Boolean).join(' ')}
-      onLoadCapture={measure}>
-      <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)}
-        onPurchase={onPurchase} className="home-works__card" />
-    </div>
-  )
-}
-
 export default function O_HomeWorks({ group = 'first' }) {
   const [selectedArtwork, setSelectedArtwork] = useState(null)
   const closeDialog = useCallback(() => setSelectedArtwork(null), [])
-  const screens = (GROUPS[group] || []).map(slot => ({
-    ...slot, artwork: ARTWORKS.find(work => work.slug === slot.slug && work.image)
-  })).filter(slot => slot.artwork)
-  return screens.map(({ artwork, slug, side, top }, index) => (
-    <T_HorizontalLayout key={slug} as="section" className="home-works-screen">
-      {index === 0 && (
+  return (GROUPS[group] || []).map(({ id, intro, slots, link }) => (
+    <T_HorizontalLayout key={id} as="section" className={'home-works-screen home-works-screen--' + id}>
+      {intro && (
         <header className="home-works__intro">
-          <A_Typography system="v2" variant="h2" tone="ink">
-            {group === 'first' ? 'предлагаем посмотреть ещё' : 'ещё немного искусства'}
-          </A_Typography>
+          <A_Typography system="v2" variant="h2" tone="ink">предлагаем посмотреть ещё</A_Typography>
           <A_Typography system="v2" variant="button" as={Link} to={paths.works} tone="ink"
             className="home-works__link">смотреть все работы →</A_Typography>
         </header>
       )}
-      <WorkPlacement artwork={artwork} side={side} top={top} onPurchase={setSelectedArtwork} />
-      {selectedArtwork?.id === artwork.id && (
-        <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closeDialog} />
-      )}
+      {link && <A_Typography system="v2" variant="button" as={Link} to={paths.works}
+        tone="ink" className="home-works__catalog-link home-works__link">смотреть все работы →</A_Typography>}
+      {slots.map(([slug, position]) => {
+        const artwork = ARTWORKS.find(work => work.slug === slug && work.image)
+        return artwork && <M_ArtworkCard key={slug} artwork={artwork} artworkHref={paths.artwork(artwork.id)}
+          onPurchase={setSelectedArtwork} className={'home-works__card home-works__slot home-works__slot--' + position} />
+      })}
+      {selectedArtwork && slots.some(([slug]) => slug === selectedArtwork.slug) &&
+        <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closeDialog} />}
     </T_HorizontalLayout>
   ))
 }

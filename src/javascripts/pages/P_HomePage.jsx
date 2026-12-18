@@ -26,8 +26,11 @@ export default function P_HomePage() {
         <O_HomeEvents />
         <O_HomeArtists />
         <O_HomeWorks group="first" />
-        <O_HomeAbout greenPhoto={HOME_MEDIA.greenPhoto} brightPhoto={HOME_MEDIA.brightPhoto}
-          handwritten={HOME_MEDIA.handwritten} />
+        <T_HorizontalLayout as="section" className="home-exit-screen">
+          {HOME_MEDIA.exitGraphic && <img className="home-exit__graphic" src={HOME_MEDIA.exitGraphic} alt="EXIT" />}
+        </T_HorizontalLayout>
+        <O_HomeEvents eventId="paradise" showIntro={false} />
+        <O_HomeAbout greenPhoto={HOME_MEDIA.greenPhoto} brightPhoto={HOME_MEDIA.brightPhoto} />
         <O_HomeWorks group="last" />
         <O_HomeFooter />
       </main>

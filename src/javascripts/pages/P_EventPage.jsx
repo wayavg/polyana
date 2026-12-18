@@ -19,6 +19,8 @@ export default function P_EventPage() {
       <Link to={paths.events}>Все события</Link>
       <p>{event.dates}</p>
       {artist && <Link to={paths.artist(artist.id)}>{artist.name}</Link>}
+      {!artist && event.artistName && <p>Художник — {event.artistName}</p>}
+      {event.description && <p>{event.description}</p>}
       <p>Куратор — {event.curator}</p>
       <h2>Произведения</h2>
       <ul>{artworks.map((item) => (
