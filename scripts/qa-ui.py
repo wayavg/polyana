@@ -33,6 +33,12 @@ with sync_playwright() as pw:
     goto("/")
     notes = page.locator('.home-notes[aria-hidden="true"] p:visible')
     check(notes.count() > 10, "decorative handwriting visible on mobile")
+    all_notes = page.locator('.home-notes[aria-hidden="true"] p')
+    texts = [t.strip() for t in all_notes.all_text_contents()]
+    check(len(texts)==23 and len(set(texts))==23, "distinct decorative phrases")
+    voices = all_notes.evaluate_all("els => els.map(el => [el.dataset.noteVoice, getComputedStyle(el).fontFamily])")
+    check(sum(v == "secondary" and "Bad Script" in family for v,family in voices)==11,
+          "second handwriting face used on the intended notes")
     for x, right, width, edge in notes.evaluate_all("""els => els.map(el => {
         const {x, right, width} = el.getBoundingClientRect()
         return [x, right, width, el.dataset.mobileEdge]
@@ -88,10 +94,10 @@ with sync_playwright() as pw:
         "a full empty column separates artworks")
     check(abs(first_card["y"] - second_card["y"]) > 50, "staggered rows")
     photo_boxes = [img.bounding_box() for img in catalog.locator(".folio-art .artwork-card__image").all()]
-    for left_index, right_index in ((2, 3), (8, 9)):
+    for left_index, right_index, direction in ((2, 3, 1), (8, 9, -1)):
         left, right = photo_boxes[left_index], photo_boxes[right_index]
-        check(abs(right["x"]-left["x"]-left["width"]-32)<2 and abs(left["y"]-right["y"])<2,
-              "editorial pair on one row with a standard gutter")
+        check(abs(right["x"]-left["x"]-left["width"]-32)<2 and direction*(right["y"]-left["y"])>80,
+              "editorial pair on staggered rows with a standard gutter")
     check(all(photo_boxes[i+1]["x"]-p["x"]-p["width"]>100
               for i, p in enumerate(photo_boxes[:-1]) if i not in (2, 8)),
           "only two pictures per cluster, with larger gaps elsewhere")

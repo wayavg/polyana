@@ -44,11 +44,11 @@ const isMobileCatalog = () => window.matchMedia(mobileQuery).matches
 
 // Assign size by the selected photographs, not by the work’s position after filtering.
 const landscapeWorks = new Set(['light', 'the-room', 'movement', 'perspective', 'distance', 'ilya-portfolio'])
-// An editorial diptych collapses only the intervening empty track. A filter
-// never pairs two unrelated works just because they become neighbors.
+// Collapse only the empty track within each authored pair. The two sides
+// follow opposing diagonals; filtering never pairs unrelated neighbors.
 const diptychs = new Map([
-  ['vase-left', { next: 'the-room', row: 2 }],
-  ['distance', { next: 'vase', row: 3 }]
+  ['vase-left', { next: 'the-room', left: [2, 3, 'start'], right: [3, 3, 'end'] }],
+  ['distance', { next: 'vase', left: [3, 3, 'end'], right: [2, 3, 'start'] }]
 ])
 // One continuous grid: [first row, row span, alignment]. The first row is the
 // filter strip; the default is a whole empty track between works or pairs.
@@ -62,8 +62,8 @@ function buildCatalogTrack(works) {
     const candidate = diptychs.get(work.id)
     const startsPair = !!candidate && candidate.next === works[index + 1]?.id
     const previous = diptychs.get(works[index - 1]?.id)
-    const pair = startsPair ? candidate : previous?.next === work.id ? previous : null
-    const [row, rows, align] = pair ? [pair.row, 3, 'start'] : cadence[index % cadence.length]
+    const pairPlacement = startsPair ? candidate.left : previous?.next === work.id ? previous.right : null
+    const [row, rows, align] = pairPlacement || cadence[index % cadence.length]
     const span = landscapeWorks.has(work.id) ? 2 : 1
     const style = {
       '--catalog-placement-x': `${column} / span ${span}`,

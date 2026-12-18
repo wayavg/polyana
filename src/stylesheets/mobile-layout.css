@@ -40,6 +40,9 @@
     -webkit-text-stroke: .5px currentColor;
     filter: blur(1.25px);
   }
+  .home-scroll > .horizontal-screen > .home-notes p[data-note-voice='secondary'] {
+    -webkit-text-stroke-width: 0;
+  }
   .home-scroll > .horizontal-screen > .home-notes p[data-mobile-edge='right'] {
     left: auto;
     right: 0;
