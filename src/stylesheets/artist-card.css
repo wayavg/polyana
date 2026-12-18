@@ -96,6 +96,18 @@
   .walking-pictogram__leg--back { --walking-swing: -92deg; }
   .walking-pictogram__leg--front { --walking-swing: 83deg; }
 }
+/* Touch layouts have no hover. Only runners in view spend animation time. */
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .walking-pictogram__runner {
+    animation: walking-pictogram-bob .26s ease-in-out infinite;
+  }
+  .walking-pictogram :is(.walking-pictogram__arm, .walking-pictogram__leg) {
+    animation: walking-pictogram-stride .52s ease-in-out infinite;
+  }
+  .walking-pictogram[data-run-visible='false'] :is(.walking-pictogram__runner, .walking-pictogram__arm, .walking-pictogram__leg) {
+    animation-play-state: paused;
+  }
+}
 @keyframes walking-pictogram-bob {
   50% { transform: translateY(-4px); }
 }

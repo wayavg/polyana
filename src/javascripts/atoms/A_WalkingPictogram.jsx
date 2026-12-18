@@ -1,8 +1,22 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
+
+let visibilityObserver
+function observeVisibility(icon) {
+  if (!('IntersectionObserver' in window)) return
+  visibilityObserver ??= new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.dataset.runVisible = String(isIntersecting)
+    })
+  })
+  visibilityObserver.observe(icon)
+  return () => visibilityObserver.unobserve(icon)
+}
 
 export default function A_WalkingPictogram() {
+  const iconRef = useRef(null)
+  useEffect(() => observeVisibility(iconRef.current), [])
   return (
-    <svg className="walking-pictogram" viewBox="0 0 68 88" aria-hidden="true" focusable="false">
+    <svg ref={iconRef} className="walking-pictogram" viewBox="0 0 68 88" aria-hidden="true" focusable="false">
       <g className="walking-pictogram__runner">
         <circle cx="45" cy="8" r="8" fill="currentColor" />
         <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">

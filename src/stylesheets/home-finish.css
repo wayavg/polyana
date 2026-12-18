@@ -36,3 +36,15 @@
 /* Keep the paper and ruling still; move only the handwriting. */
 .home-notes p {transform:translate3d(var(--notes-travel-x, 0px), 0, 0)}
 @media (prefers-reduced-motion: reduce){.home-notes p{transform:none}}
+
+
+/* Keep mobile handwriting inside its section without changing the horizontal
+   artwork composition or the fixed paper texture. */
+@media (max-width: 700px) {
+  .home-scroll > .horizontal-screen > .home-notes { overflow: hidden; overflow: clip; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .home-scroll > .horizontal-screen .home-notes p {
+    transform: translate3d(0, var(--notes-travel-y, 0px), 0);
+  }
+}

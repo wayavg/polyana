@@ -20,7 +20,7 @@
     gap: var(--mobile-space) 0;
     padding: 0 0 var(--mobile-space);
   }
-  .home-scroll > .home-hero { padding-top: clamp(96px, 19svh, 152px); }
+  .home-scroll > .home-hero { padding-top: clamp(108px, 21svh, 168px); }
   .home-scroll > .horizontal-screen > .home-notes {
     display: block; opacity: .43; inset-inline: var(--mobile-inset);
   }
@@ -38,6 +38,8 @@
     display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
   }
   .home-scroll :is(.home-hero__copy, .home-address__details, .home-events__copy, .home-about__copy) { padding-inline: 0; }
+  .home-scroll .horizontal-screen .home-hero__intro { gap: clamp(28px, 7.5vw, 36px); }
+  .home-scroll .home-hero__copy { gap: clamp(24px, 6vw, 28px); }
   .home-scroll .home-hero__copy br { display: inline; }
   .home-scroll :is(.type-v2--h1, .type-v2--h2) { font-size: clamp(42px, 11.6vw, 70px); letter-spacing: -.065em; }
   .home-scroll .type-v2--h3 { font-size: clamp(31px, 8.3vw, 48px); letter-spacing: -.06em; }
@@ -62,7 +64,7 @@
     object-fit: contain; object-position: left top;
   }
   .home-scroll .artwork-card__caption, .folio .artwork-card__caption {
-    width: 100%; padding-inline: var(--mobile-inset); gap: 8px; overflow-wrap: break-word;
+    width: 100%; padding-inline: var(--mobile-inset); gap: 20px; overflow-wrap: break-word;
   }
   .home-scroll .home-events__card, .folio .event-leaf .event-card {
     grid-column: 1 / -1; grid-row: auto;
@@ -78,10 +80,16 @@
   }
   .home-scroll .home-exit-screen .home-notes { display: none; }
   .home-scroll .home-exit__graphic { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; }
+  /* The two photos are one group; keep the larger break from the intro. */
+  .home-scroll > .home-about-screen { row-gap: 0; }
   .home-scroll .home-about__photo {
     grid-row: auto; grid-column: 1 / span 2; width: 100%; height: auto; margin: 0; max-height: none;
   }
+  .home-scroll .home-about__intro + .home-about__photo { margin-block-start: var(--mobile-space); }
+  .home-scroll .home-about__photo + .home-about__photo { margin-block-start: 32px; }
   .home-scroll .home-about__photo--bright { grid-column: 2 / span 2; }
+  .home-scroll > .home-footer-screen { row-gap: 32px; padding-block-end: 32px; }
+  .home-scroll .home-footer__identity { gap: 20px; }
   .home-scroll .home-footer__social { justify-self: start; align-items: flex-start; text-align: left; }
   .home-scroll .home-footer__heading { overflow-wrap: break-word; }
 
@@ -127,6 +135,7 @@
   .folio .doc-hero__image { width: 100%; }
   .folio .doc-hero__image > :is(a,button), .folio .doc-hero__image img { width: 100%; height: auto; max-height: none; }
   .folio .doc-hero__image figcaption { padding-inline: var(--mobile-inset); }
+  .folio .work-hero .folio-facts + .a-cta { margin-block-start: 10px; }
   .folio .doc-end { row-gap: 20px; }
 }
 
