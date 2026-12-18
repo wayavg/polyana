@@ -6,8 +6,6 @@ import { paths } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
 export default function O_HomeAbout({ greenPhoto, brightPhoto }) {
-  return () => { cancelled = true; document.fonts.delete(face) }
-  }, [handwritten])
   return (
     <T_HorizontalLayout as="section" className="home-about-screen">
       <div className="home-about__intro">
