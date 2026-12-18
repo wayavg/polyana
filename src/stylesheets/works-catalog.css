@@ -1,0 +1,100 @@
+/* Desktop catalogue: four columns per viewport and an uninterrupted, finite
+   exhibition track. The mobile catalogue retains its existing introduction. */
+.catalog-empty__desktop { display: none; }
+
+@media (min-width: 701px) {
+  .folio--catalog .folio-rail {
+    --catalog-bar: clamp(74px, 9.5dvh, 92px);
+    --catalog-bottom: clamp(12px, 2.5dvh, 24px);
+    --catalog-gap-y: clamp(10px, 2.1dvh, var(--grid-row-gap));
+    --catalog-row: calc((100dvh - var(--catalog-bar) - var(--catalog-bottom) - 4 * var(--catalog-gap-y)) / 4);
+    --catalog-caption-space: clamp(96px, calc(235px - 14vw), 136px);
+    --catalog-column: calc((100% - 3 * var(--grid-column-gap)) / 4);
+    display: grid;
+    grid-template-columns: repeat(var(--catalog-track-count, 4), var(--catalog-column));
+    grid-template-rows: var(--catalog-bar) repeat(4, minmax(0, 1fr));
+    gap: var(--catalog-gap-y) var(--grid-column-gap);
+    padding: 0 var(--grid-margin-x) var(--catalog-bottom);
+    scroll-padding-inline: var(--grid-margin-x);
+  }
+  .folio--catalog :is(.folio-topline, .folio-position, .folio-index),
+  .folio--catalog .folio-intro::after { display: none; }
+  .folio--catalog > .home-fixed-menu.spatial-grid { display: flex; justify-content: flex-end; padding: 0; }
+  .folio--catalog > .home-fixed-menu > .compact-menu { margin: 0; }
+
+  .folio--catalog .folio-intro {
+    /* Span the whole track so the fixed-width strip stays sticky while it moves. */
+    grid-area: 1 / 1 / 2 / -1;
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 3;
+    width: calc(100vw - 2 * var(--grid-margin-x));
+    padding: 0 clamp(272px, 30vw, 320px) 0 0;
+    justify-content: center;
+    border-bottom: 1px solid #bbb8b1;
+    background: var(--paper);
+  }
+  .folio--catalog .folio-intro > .folio-kicker,
+  .folio--catalog .folio-intro__body > p { display: none; }
+  .folio--catalog .folio-intro h1,
+  .folio--catalog .folio-count [role='status'] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .folio--catalog .folio-intro__body {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    gap: clamp(12px, 2vw, 24px);
+  }
+  .folio--catalog .folio-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 480px;
+    min-width: 0;
+    gap: clamp(16px, 2.2vw, 32px);
+  }
+  .folio--catalog .folio-filters label {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    border: 0;
+    border-bottom: 1px solid #aaa79e;
+    padding: 0;
+  }
+  .folio--catalog .folio-filters select { padding: 3px 4px 5px 0; }
+  .folio--catalog .folio-count button { white-space: nowrap; }
+  .folio--catalog .folio-count:not(:has(button)) { display: contents; }
+
+  .folio--catalog .folio-rail > .folio-art {
+    grid-column: var(--catalog-placement-x);
+    grid-row: var(--catalog-placement-y);
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    justify-content: start;
+    align-self: var(--catalog-art-align, start);
+  }
+  .folio--catalog .folio-art .artwork-card { gap: clamp(8px, 1.5dvh, 14px); overflow-wrap: anywhere; }
+  .folio--catalog .folio-art .artwork-card__image-link { align-self: flex-start; max-width: 100%; }
+  .folio--catalog .folio-art .artwork-card__image {
+    --catalog-slot: calc(var(--catalog-art-rows) * var(--catalog-row) + (var(--catalog-art-rows) - 1) * var(--catalog-gap-y));
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: max(42px, calc(var(--catalog-slot) - var(--catalog-caption-space)));
+    object-fit: contain;
+    object-position: left top;
+  }
+  .folio--catalog .folio-art .artwork-card__placeholder { display: grid; width: 100%; }
+  .folio--catalog .folio-rail > .folio-empty { grid-area: 2 / 1 / -1 / 4; width: auto; height: auto; padding: 0; }
+  .catalog-empty__mobile { display: none; }
+  .catalog-empty__desktop { display: inline; }
+}

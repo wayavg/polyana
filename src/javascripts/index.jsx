@@ -4,6 +4,7 @@ import App from './components/App.jsx'
 import '../stylesheets/style.css'
 import '../stylesheets/home-finish.css'
 import '../stylesheets/mobile-layout.css'
+import '../stylesheets/works-catalog.css'
 
 const root = document.getElementById('root')
 if (root) {
