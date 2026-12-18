@@ -41,6 +41,28 @@ with sync_playwright() as pw:
         rail=page.locator(".folio--artists .folio-rail")
         has_rail=rail.evaluate("e=>e.scrollWidth-e.clientWidth>1")
         check(has_rail==(width<1240),("artist catalogue breakpoint",width,has_rail))
+        centers = assembly.locator(".artists-hero__work").evaluate_all("""cards => cards.map(card => {
+          const frame = card.querySelector('.artists-hero__image-frame');
+          const image = frame.getBoundingClientRect();
+          // The CSS offset compensates for transparent pixels around the actual art.
+          const shift = new DOMMatrix(getComputedStyle(frame).transform).m41;
+          const name = card.querySelector('.artists-hero__name');
+          const range = document.createRange();
+          range.selectNodeContents(name);
+          const text = range.getBoundingClientRect();
+          return [name.textContent, image.left + image.width / 2 - shift, text.left + text.width / 2];
+        })""")
+        check(all(abs(image - name) < 3 for _,image,name in centers),
+              ("art and name on the same axis",width,centers))
+    for width in (960, 1440, 1920):
+        page.set_viewport_size({"width":width,"height":800})
+        goto("/")
+        guides = page.locator(".home-artists__card").evaluate_all("""cards => cards.map(card => {
+          const right = selector => card.querySelector(selector).getBoundingClientRect().right;
+          return [right('.artist-card__description'), right('.artist-card__link')];
+        })""")
+        check(len(guides) == 3 and all(abs(description - link) < 1 for description,link in guides),
+              ("shared right edge of description and link",width,guides))
     page.set_viewport_size({"width":390,"height":844})
     # The mobile handwriting uses the two edge columns without changing the desktop composition.
     goto("/")

@@ -104,6 +104,17 @@
   min-width: 0;
   min-height: 0;
 }
+@media (min-width: 701px) {
+  .home-artists__card { --home-artist-copy-size: var(--type-body-next-size); }
+  /* Measure both edges in the same body-font ch units. The footer’s link
+     still aligns to the last practice and the runner animates in place. */
+  .home-artists__card > :is(.artist-card__description, .artist-card__footer) {
+    max-inline-size: 30ch;
+    font-family: var(--font-body);
+    font-size: var(--home-artist-copy-size);
+    font-weight: var(--weight-body-medium);
+  }
+}
 .home-artists__author-group .home-artists__card { grid-column: 2; grid-row: 1; }
 .home-artist-screen--2 .home-artists__card { grid-column: 2; grid-row: 3 / -1; }
 /* Start Anna's text at the first grid row, without extra menu clearance. */
@@ -156,10 +167,8 @@
     font-size: clamp(28px, 4vw, 44px);
     letter-spacing: -1.5px;
   }
-  .home-artist-screen--3 .home-artists__card .type-v2--body {
-    font-size: clamp(12px, 1.56vw, 18px);
-    line-height: 1.15;
-  }
+  .home-artist-screen--3 .home-artists__card { --home-artist-copy-size: clamp(12px, 1.56vw, 18px); }
+  .home-artist-screen--3 .home-artists__card .artist-card__description { line-height: 1.15; }
 }
 @media (max-width: 700px) {
   .home-scroll { display: block; height: auto; overflow: visible; }

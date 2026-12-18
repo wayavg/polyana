@@ -110,13 +110,25 @@
     height: 100%;
   }
   .folio--artists .artists-hero__heading { grid-area: 2 / 2 / 3 / 4; }
+  .folio--artists .artists-hero__work { container-type: inline-size; }
+  .folio--artists .artists-hero__control {
+    /* The wider of the image and the name fixes their shared centerline. */
+    display: grid;
+    justify-items: center;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+  }
   .folio--artists .artists-hero__name { line-height: 1.1; white-space: nowrap; }
   .folio--artists .artists-hero__image-frame {
-    width: min(100%, calc(var(--artist-image-height) * var(--artist-image-aspect)));
+    width: min(100cqw, calc(var(--artist-image-height) * var(--artist-image-aspect)));
+    /* Transparent export padding is not part of the visible artwork. */
+    transform: translateX(var(--artist-optical-offset, 0%));
   }
   .folio--artists .artists-hero__work--anima {
     grid-area: 3 / 1 / 5 / 2;
     --artist-image-height: min(29dvh, var(--artist-image-limit));
+    --artist-optical-offset: 2.61%;
   }
   .folio--artists .artists-hero__work--circles {
     grid-area: 2 / 3 / 5 / 4;
@@ -135,15 +147,17 @@
     grid-area: 1 / 4 / 3 / 5;
     --artist-top-offset: clamp(18px, 8dvh, 68px);
     --artist-image-height: min(32dvh, calc(var(--artist-image-limit) - var(--artist-top-offset)));
+    --artist-optical-offset: -2.56%;
     margin-block-start: var(--artist-top-offset);
   }
   .folio--artists .artists-hero__work--creature {
     grid-area: 3 / 4 / 5 / 5;
     --artist-image-height: min(35dvh, var(--artist-image-limit));
+    --artist-optical-offset: -.64%;
     align-self: end;
   }
-  .folio--artists .artists-hero__work--creature .artists-hero__image-frame { margin-inline-start: auto; }
-  .folio--artists .artists-hero__work--creature .artists-hero__name { text-align: end; }
+  /* Keep the established right edge of Gorbunov's name, not his PNG. */
+  .folio--artists .artists-hero__work--creature .artists-hero__control { margin-inline-start: auto; }
 }
 
 @media (max-width: 700px) {
