@@ -46,6 +46,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
     {zoom && <dialog ref={zoomRef} className="work-zoom" aria-label={'Изображение: '+artwork.title} onClose={()=>setZoom(false)}
       onClick={ev=>{ if(ev.target===ev.currentTarget) zoomRef.current.close() }}>
       <button type="button" onClick={()=>zoomRef.current.close()}>Закрыть ×</button>
-      <img src={artwork.image} alt={artwork.title+' — '+artwork.artist}/></dialog>}
+      <div className="work-zoom__image"><img src={artwork.image} alt={artwork.title+' — '+artwork.artist}/></div>
+    </dialog>}
   </>
 }

@@ -36,6 +36,13 @@
   text-decoration: underline;
 }
 
+/* Keep pointer interaction on the surrounding card or control. Browsers
+   then see a regular link or surface, not an image-specific hover target. */
+#root img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
 /* One viewport-fixed layer, outside the rotating horizontal composition. */
 .home-texture-overlay {
   position: fixed;

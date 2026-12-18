@@ -105,7 +105,8 @@
 .zoom-trigger {display:block;border:0;background:none;padding:0;cursor:zoom-in!important}
 .work-zoom {inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:52px 20px 20px;border:0;background:#111;color:#fff}
 .work-zoom[open] {display:grid;place-items:center}
-.work-zoom img {max-height:calc(100dvh - 82px);max-width:100%;object-fit:contain}
+.work-zoom__image {max-width:100%;min-width:0}
+.work-zoom img {display:block;max-height:calc(100dvh - 82px);max-width:100%;object-fit:contain}
 .work-zoom button {position:absolute;top:16px;right:20px;padding:8px 12px;color:#fff;background:#151515;border:1px solid #999;font:400 16px var(--font-body)}
 .folio-document {outline:0}
 @media (max-width:760px) {
