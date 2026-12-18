@@ -34,6 +34,9 @@
   align-items: flex-start;
   gap: var(--artwork-price-gap);
 }
+@media (min-width: 701px) {
+  .artwork-card__caption { gap: var(--artwork-info-gap); }
+}
 .artwork-card__info {
   display: flex;
   flex-direction: column;

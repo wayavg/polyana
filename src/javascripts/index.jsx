@@ -5,6 +5,7 @@ import '../stylesheets/style.css'
 import '../stylesheets/home-finish.css'
 import '../stylesheets/mobile-layout.css'
 import '../stylesheets/works-catalog.css'
+import '../stylesheets/works-notes.css'
 
 const root = document.getElementById('root')
 if (root) {

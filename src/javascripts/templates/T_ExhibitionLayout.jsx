@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import O_Menu from '../organisms/O_Menu.jsx'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 import useHorizontalWheel from '../hooks/useHorizontalWheel.js'
+import useNoteParallax from '../hooks/useNoteParallax.js'
 import { paths } from '../router/paths.js'
 
 export function PaperTexture() {
@@ -21,8 +22,11 @@ export function Intro({ kicker, title, lead, children }) {
 }
 export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
 
-export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false }) {
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false }) {
   const { ref, layoutRef } = useHorizontalWheel({ enabled: horizontal, acrossLayout: wheelAcrossLayout })
+  useNoteParallax(ref, {
+    enabled: catalogHandwriting, refreshKey: resetKey, maxHorizontalTravel: 52
+  })
   const bar = useRef(null)
   const { pathname } = useLocation()
   const [canScroll, setCanScroll] = useState(false)

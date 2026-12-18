@@ -1,0 +1,65 @@
+/* Handwritten marginalia live below the rail's content and never create tracks. */
+.folio--catalog .folio-rail { isolation: isolate; }
+
+.folio--catalog .catalog-notes {
+  z-index: -1;
+  overflow: clip;
+  overflow-anchor: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.folio--catalog .catalog-notes p {
+  color: #777;
+  opacity: .31;
+  filter: blur(1.65px);
+}
+
+@media (min-width: 701px) {
+  /* Use the empty column to the right of a work, not the artwork slot. */
+  .folio--catalog .catalog-notes {
+    inset-inline: calc(100% + var(--grid-column-gap)) auto;
+    inline-size: calc((100vw - 2 * var(--grid-margin-x) - 3 * var(--grid-column-gap)) / 4);
+  }
+
+  .folio--catalog .catalog-notes--mobile-only { display: none; }
+
+  .folio--catalog .catalog-notes p {
+    left: 10%;
+    font-size: clamp(14px, 1.65vw, 26px);
+  }
+}
+
+@media (max-width: 700px) {
+  /* Two-column artworks occupy two thirds of the mobile rail. Their layers
+     span all three columns from the relevant glass edge, with no added gap. */
+  .folio--catalog .catalog-notes {
+    display: block;
+    inset-block: auto 100%;
+    inset-inline: 0 auto;
+    inline-size: 150%;
+    block-size: calc(var(--mobile-space) * .82);
+  }
+
+  .folio--catalog .folio-art--1 > .catalog-notes { inline-size: 100%; }
+  .folio--catalog .folio-art--2 > .catalog-notes { inset-inline: auto 0; }
+
+  .folio--catalog .catalog-notes p {
+    left: 0;
+    width: calc(100% * 2 / 3);
+    font-size: clamp(17px, 4.65vw, 23px);
+    color: #707070;
+    opacity: .39;
+    filter: blur(1.45px);
+  }
+
+  .folio--catalog .catalog-notes p[data-mobile-edge='right'] {
+    left: auto;
+    right: 0;
+    text-align: right;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .folio--catalog .catalog-notes p { transform: translate3d(0, var(--notes-travel-y, 0px), 0); }
+}

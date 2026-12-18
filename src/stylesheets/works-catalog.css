@@ -101,7 +101,12 @@
     margin-inline-start: 8px;
     transition: none;
   }
-  .folio--catalog .catalog-chip--reset { border-color: transparent; text-decoration: underline; text-underline-offset: .18em; }
+  .folio--catalog .catalog-chip--reset {
+    inline-size: 34px;
+    block-size: 34px;
+    justify-content: center;
+    padding: 0;
+  }
 
   .folio--catalog .folio-intro {
     position: absolute;

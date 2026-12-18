@@ -89,6 +89,9 @@
 .home-notes p[data-note-voice='secondary'] {
   font-family: 'Bad Script', 'Polyana Podpod', cursive;
 }
+@media (min-width: 701px) {
+  .home-scroll > .horizontal-screen > .home-notes p[data-note-voice='secondary'] { filter: blur(2.8px); }
+}
 .home-scroll > .horizontal-screen > :not(.home-notes):not(.purchase-overlay) { z-index: 1; }
 @media (max-width: 700px) { .home-notes { display: none; } }
 

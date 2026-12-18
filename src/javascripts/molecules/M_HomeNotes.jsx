@@ -53,15 +53,39 @@ const NOTES = {
   ]
 }
 
-export default function M_HomeNotes({ screen }) {
-  const key = screen.split(' ').reverse().find(name => NOTES[name])
-  if (!key) return null
-  return <div className="home-notes" aria-hidden="true">
-    {NOTES[key].map(([x, y, width, voice, text], i) => <p key={i}
+function HandwrittenNotes({ notes, className = 'home-notes' }) {
+  return <div className={className} aria-hidden="true">
+    {notes.map(([x, y, width, voice, text], i) => <p key={i}
       data-mobile-edge={x >= 49 || (x === 24 && i % 2 === 0) ? 'right' : 'left'}
       data-note-voice={voice}
       style={{ '--note-desktop-left': x + '%', '--note-desktop-width': width + '%', top: y + '%' }}>
       {text}
     </p>)}
   </div>
+}
+
+export default function M_HomeNotes({ screen }) {
+  const key = screen.split(' ').reverse().find(name => NOTES[name])
+  return key ? <HandwrittenNotes notes={NOTES[key]} /> : null
+}
+
+// Bring the same marginalia into the gallery rather than writing a new text layer.
+const catalogueNotes = [
+  NOTES['home-works-screen--distance'][3],
+  NOTES['home-works-screen--distance'][0],
+  NOTES['home-works-screen--distance'][1],
+  NOTES['home-works-screen--pair'][0],
+  NOTES['home-artist-screen--1'][2],
+  NOTES['home-works-screen--distance'][2],
+  NOTES['home-works-screen--pair'][1],
+  NOTES['home-works-screen--distance'][4],
+  NOTES['home-works-screen--ded'][0]
+]
+
+export function CatalogHandwriting({ note }) {
+  const { ordinal, desktop } = note
+  const [, , , voice, text] = catalogueNotes[ordinal % catalogueNotes.length]
+  const top = [29, 47, 21][ordinal % 3]
+  return <HandwrittenNotes notes={[[ordinal % 2 ? 49 : 0, top, 80, voice, text]]}
+    className={'home-notes catalog-notes' + (desktop ? '' : ' catalog-notes--mobile-only')} />
 }

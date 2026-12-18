@@ -1,16 +1,14 @@
 import React, { useCallback, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router'
 import T_ExhibitionLayout, { Intro } from '../templates/T_ExhibitionLayout.jsx'
+import A_FilterResetButton from '../atoms/A_FilterResetButton.jsx'
 import M_EditorialArt from '../molecules/M_EditorialArt.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
+import O_MobileCatalogFilters from '../organisms/O_MobileCatalogFilters.jsx'
 import { ARTWORKS } from '../data/artworks.js'
-import { filterCatalogArtworks, getCatalogFilterOptions, getDesktopCatalogKindOptions } from '../data/catalogFilters.js'
+import { filterCatalogArtworks, getCatalogFilterOptions, getDesktopCatalogKindOptions, getArtworkKind } from '../data/catalogFilters.js'
 
-const fields = [
-  ['author', 'Художник'],
-  ['kind', 'Вид работы'],
-  ['year', 'Год']
-]
+const fields = ['author', 'kind', 'year']
 const options = getCatalogFilterOptions(ARTWORKS)
 const desktopKinds = getDesktopCatalogKindOptions(ARTWORKS)
 const primaryKinds = ['Живопись', 'Коллаж', 'Металл']
@@ -18,6 +16,7 @@ const desktopKindOptions = [
   ...primaryKinds.filter(kind => desktopKinds.includes(kind)),
   ...desktopKinds.filter(kind => !primaryKinds.includes(kind))
 ]
+const mobileKindOptions = [...new Set([...desktopKindOptions, ...options.kind])]
 
 function includeActiveOption(key, choices, value) {
   // Resizing and old deep links must not silently clear an existing filter.
@@ -70,6 +69,7 @@ const cadence = [
 ]
 function buildCatalogTrack(works) {
   let column = 1
+  const notes = []
   const placements = works.map((work, index) => {
     const candidate = diptychs.get(work.id)
     const startsPair = !!candidate && candidate.next === works[index + 1]?.id
@@ -84,10 +84,16 @@ function buildCatalogTrack(works) {
       '--catalog-art-align': align,
       '--catalog-image-align': startsPair ? 'flex-end' : undefined
     }
+    // Notes only use existing negative space. Never write into a diptych
+    // or beyond the last defined track when the filtered rail is short.
+    notes.push(index % 2 === 0 ? {
+      ordinal: index / 2,
+      desktop: !startsPair && (index < works.length - 1 || column + span <= 4)
+    } : null)
     column += span + (startsPair ? 0 : 1)
     return style
   })
-  return { placements, trackCount: Math.max(4, column - 2) }
+  return { placements, notes, trackCount: Math.max(4, column - 2) }
 }
 
 export default function P_ArtworksPage() {
@@ -96,8 +102,8 @@ export default function P_ArtworksPage() {
   const [selected, setSelected] = useState(null)
   const close = useCallback(() => setSelected(null), [])
   const results = filterCatalogArtworks(ARTWORKS, params)
-  const { placements, trackCount } = buildCatalogTrack(results)
-  const hasFilters = fields.some(([key]) => params.get(key))
+  const { placements, notes, trackCount } = buildCatalogTrack(results)
+  const hasFilters = fields.some(key => params.get(key))
   const set = (key, value) => {
     if ((params.get(key) || '') === value) return
     const p = new URLSearchParams(params)
@@ -107,7 +113,7 @@ export default function P_ArtworksPage() {
   }
   const reset = () => {
     const p = new URLSearchParams(params)
-    fields.forEach(([key]) => p.delete(key))
+    fields.forEach(key => p.delete(key))
     setParams(p, { replace: true })
   }
   const kind = params.get('kind') || ''
@@ -120,7 +126,15 @@ export default function P_ArtworksPage() {
     const delta = Math.min(0, chip.left - rail.left - edge) || Math.max(0, chip.right - rail.right + edge)
     if (delta) currentTarget.scrollLeft += delta
   }
-  const toolbar = mobile ? null : <div className="catalog-toolbar" onFocus={revealChip}>
+  const mobileKind = kind ? (kind.toLocaleLowerCase('ru').trim() === 'металл' ? 'Металл' : getArtworkKind({ category: kind })) : ''
+  const year = params.get('year') || ''
+  const toolbar = mobile ? <O_MobileCatalogFilters
+    kind={mobileKind} author={author} year={year}
+    kinds={includeActiveOption('kind', mobileKindOptions, mobileKind)}
+    authors={includeActiveOption('author', options.author, author)}
+    years={includeActiveOption('year', options.year, year)}
+    hasFilters={hasFilters} onChange={set} onReset={reset} />
+    : <div className="catalog-toolbar" onFocus={revealChip}>
     <div className="catalog-filters-desktop">
       <CatalogChipGroup label="Вид работы" allLabel="Все"
         items={includeActiveOption('kind', desktopKindOptions, kind)} value={kind}
@@ -129,27 +143,17 @@ export default function P_ArtworksPage() {
       <CatalogChipGroup label="Художник" allLabel="Все художники"
         items={includeActiveOption('author', options.author, author)} value={author}
         onChange={value => set('author', value)} />
-      {hasFilters && <button type="button" className="catalog-chip catalog-chip--reset"
-        onClick={reset}>сбросить</button>}
+      {hasFilters && <A_FilterResetButton className="catalog-chip catalog-chip--reset" onClick={reset} />}
     </div>
   </div>
   return <>
-    <T_ExhibitionLayout horizontal wheelAcrossLayout title="Работы" className="folio--catalog" resetKey={params.toString()}
+    <T_ExhibitionLayout horizontal wheelAcrossLayout catalogHandwriting title="Работы" className="folio--catalog" resetKey={params.toString()}
       style={{ '--catalog-track-count': trackCount }} toolbar={toolbar}>
       <Intro kicker="Каталог произведений" title="работы" lead="Живопись, графика и объекты художников «Поляны». Выберите, с чего начать.">
-        {mobile && <div className="folio-filters" role="group" aria-label="Фильтры каталога">{fields.map(([key, label]) => {
-          const value = params.get(key) || ''
-          const choices = includeActiveOption(key, options[key], value)
-          return <label key={key} className={'catalog-filter--' + key}>{label}
-            <select aria-label={label} value={value} onChange={e => set(key, e.target.value)}><option value="">Все</option>
-              {choices.map(v => <option key={v} value={v}>{v}</option>)}
-            </select></label>
-        })}</div>}
-        <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span>
-          {mobile && hasFilters && <button type="button" onClick={reset}>сбросить</button>}</div>
+        <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span></div>
       </Intro>
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}
-        onPurchase={setSelected} style={placements[index]}
+        onPurchase={setSelected} style={placements[index]} catalogNote={notes[index]}
         captionFollowsImage={!mobile && Boolean(placements[index]['--catalog-image-align'])} />)}
       {!results.length && <section className="folio-leaf folio-empty"><h2>Работ не найдено</h2>
         <p><span className="catalog-empty__mobile">Попробуйте другой год, вид работы или художника.</span>

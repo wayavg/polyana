@@ -7,7 +7,7 @@ const setTravel = (element, axis, distance) => {
   if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value)
 }
 
-function startHorizontal(viewport, layers) {
+function startHorizontal(viewport, layers, maxTravel) {
   let raf = 0
   // Use the rendered coordinates, not scrollLeft: the horizontal loop
   // can reorder the flex children at either end of the carousel.
@@ -16,7 +16,7 @@ function startHorizontal(viewport, layers) {
     const frame = viewport.getBoundingClientRect()
     layers.forEach(layer => {
       const panel = layer.parentElement.getBoundingClientRect()
-      const limit = Math.min(panel.width * .24, frame.width * .24)
+      const limit = Math.min(panel.width * .24, frame.width * .24, maxTravel)
       setTravel(layer, 'x', clamp((frame.left - panel.left) * .24, -limit, limit))
     })
   }
@@ -113,10 +113,12 @@ function startVertical(viewport, layers) {
   }
 }
 
-export default function useNoteParallax(viewportRef) {
+export default function useNoteParallax(viewportRef, {
+  enabled = true, refreshKey = '', maxHorizontalTravel = Infinity
+} = {}) {
   useLayoutEffect(() => {
     const viewport = viewportRef.current
-    if (!viewport) return
+    if (!enabled || !viewport) return
     const mobile = window.matchMedia('(max-width: 700px)')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const layers = Array.from(viewport.querySelectorAll('.home-notes'))
@@ -125,7 +127,7 @@ export default function useNoteParallax(viewportRef) {
       stopMotion?.()
       stopMotion = reduced.matches ? null : mobile.matches
         ? startVertical(viewport, layers)
-        : startHorizontal(viewport, layers)
+        : startHorizontal(viewport, layers, maxHorizontalTravel)
     }
     mobile.addEventListener('change', configure)
     reduced.addEventListener('change', configure)
@@ -135,5 +137,5 @@ export default function useNoteParallax(viewportRef) {
       reduced.removeEventListener('change', configure)
       stopMotion?.()
     }
-  }, [viewportRef])
+  }, [viewportRef, enabled, refreshKey, maxHorizontalTravel])
 }
