@@ -1,4 +1,5 @@
 import React from 'react'
+import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
@@ -17,7 +18,7 @@ export default function O_HomeAbout({ greenPhoto, brightPhoto }) {
             {formatRussianText('Знакомьтесь, мы — Поляна. Здесь художники и кураторы вместе придумывают и делают проекты.')}
           </A_Typography>
           <A_Typography system="v2" variant="button" as={Link} to={paths.about}
-            tone="ink" className="home-about__link">читать историю →</A_Typography>
+            tone="ink" className="home-about__link">читать историю <A_WalkingPictogram /></A_Typography>
         </div>
       </div>
       {greenPhoto && <img className="home-about__photo home-about__photo--green" src={greenPhoto} alt="Команда Поляны на фоне зелёной инсталляции" />}

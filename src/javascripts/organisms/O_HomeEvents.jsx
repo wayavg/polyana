@@ -1,4 +1,5 @@
 import React from 'react'
+import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
@@ -22,7 +23,7 @@ export default function O_HomeEvents({ eventId = 'non-places', showIntro = true 
             {formatRussianText('Мы делаем выставки, показываем кино и встречаемся на разных площадках.')}
           </A_Typography>
           <A_Typography system="v2" variant="button" as={Link} to={paths.events}
-            tone="ink" className="home-events__link">перейти ко всем проектам →</A_Typography>
+            tone="ink" className="home-events__link">перейти ко всем проектам <A_WalkingPictogram /></A_Typography>
         </div>
       </header>}
       <M_EventCard event={event} artist={artist} className="home-events__card"

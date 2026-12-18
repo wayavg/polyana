@@ -15,14 +15,20 @@
   text-transform: none;
   overflow-wrap: anywhere;
 }
-.artist-card__description {
-  width: 100%;
-  text-align: start;
+.artist-description {
+  inline-size: 100%;
+  max-inline-size: 30ch;
+  text-align: justify;
+  text-align-last: start;
   word-spacing: normal;
   overflow-wrap: break-word;
-  -webkit-hyphens: none;
-  hyphens: none;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   text-wrap: pretty;
+}
+.doc-hero__type .artist-description { inline-size: min(100%, 30ch); }
+@media (701px <= width <= 1350px) {
+  .artist-leaf .artist-description { max-inline-size: 38ch; }
 }
 .artist-card__footer {
   display: flex;
@@ -54,6 +60,15 @@
 .artist-card__link:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
+}
+
+/* The same inline walking mark accompanies the home editorial links. */
+.walking-pictogram {
+  display: inline-block;
+  inline-size: auto;
+  block-size: 1.1em;
+  margin-inline-start: .22em;
+  vertical-align: -.2em;
 }
 
 /* Component showcase uses the same horizontal grid tracks as the homepage. */

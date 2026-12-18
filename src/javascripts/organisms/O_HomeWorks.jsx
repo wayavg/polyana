@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react'
+import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
@@ -27,11 +28,11 @@ export default function O_HomeWorks({ group = 'first' }) {
         <header className="home-works__intro">
           <A_Typography system="v2" variant="h2" tone="ink">посмотрите работы поближе</A_Typography>
           <A_Typography system="v2" variant="button" as={Link} to={paths.works} tone="ink"
-            className="home-works__link">перейти ко всем работам →</A_Typography>
+            className="home-works__link">перейти ко всем работам <A_WalkingPictogram /></A_Typography>
         </header>
       )}
       {link && <A_Typography system="v2" variant="button" as={Link} to={paths.works}
-        tone="ink" className="home-works__catalog-link home-works__link">перейти ко всем работам →</A_Typography>}
+        tone="ink" className="home-works__catalog-link home-works__link">перейти ко всем работам <A_WalkingPictogram /></A_Typography>}
       {slots.map(([slug, position]) => {
         const artwork = ARTWORKS.find(work => work.slug === slug && work.image)
         return artwork && <M_ArtworkCard key={slug} artwork={artwork} artworkHref={paths.artwork(artwork.id)}

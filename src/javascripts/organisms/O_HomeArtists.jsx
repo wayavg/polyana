@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react'
+import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_ArtistCard from '../molecules/M_ArtistCard.jsx'
@@ -53,7 +54,7 @@ export default function O_HomeArtists() {
               {formatRussianText('У каждого свой способ работать с образом и материалом')}
             </A_Typography>
             <A_Typography system="v2" variant="button" as={Link} to={paths.artists} tone="ink"
-              className="home-artists__link">перейти ко всем →</A_Typography>
+              className="home-artists__link">перейти ко всем <A_WalkingPictogram /></A_Typography>
           </header>
         )}
         {layout === 'panorama' ? (

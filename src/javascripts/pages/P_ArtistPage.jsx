@@ -6,6 +6,7 @@ import { ARTISTS } from '../data/artists.js'
 import { ARTWORKS } from '../data/artworks.js'
 import { PROGRAMME } from '../data/programme.js'
 import { paths } from '../router/paths.js'
+import { formatArtistDescription } from '../utils/formatRussianText.js'
 import { artistFeature } from './P_ArtistsPage.jsx'
 import P_NotFoundPage from './P_NotFoundPage.jsx'
 export default function P_ArtistPage() {
@@ -18,7 +19,7 @@ export default function P_ArtistPage() {
   return <T_ExhibitionLayout title={artist.name} section="Художники">
     <header className="doc-hero">
       <div className="doc-hero__type"><SectionName>Художники Поляны</SectionName><h1 className="proper-name">{artist.name}</h1>
-        <p className="doc-lead">{artist.description}</p><p className="folio-small">{artist.practices.join(' · ')}</p>
+        <p className="doc-lead artist-description" lang="ru">{formatArtistDescription(artist.description)}</p><p className="folio-small">{artist.practices.join(' · ')}</p>
         <Signpost to={paths.artists}>Все художники</Signpost></div>
       {featured && <figure className="doc-hero__image"><Link to={paths.artwork(featured.id)}><img src={featured.image} alt={featured.title}/></Link>
         <figcaption>{featured.title} · {featured.year}</figcaption></figure>}
