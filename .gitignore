@@ -7,3 +7,4 @@ dev_build/
 !.env.example
 npm-debug.log*
 yarn-error.log*
+src/javascripts/data/artworks.json.tmp

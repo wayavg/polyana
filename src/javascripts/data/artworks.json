@@ -1,0 +1,96 @@
+[
+  {
+    "title": "Light",
+    "artist": "Анна Гончарова",
+    "year": "2025",
+    "medium": "холст, масло",
+    "slug": "poliana-light",
+    "order": 1
+  },
+  {
+    "title": "Переходные состояния",
+    "artist": "Илья Шалашов",
+    "year": "2023",
+    "medium": "сталь",
+    "slug": "poliana-transition",
+    "order": 2
+  },
+  {
+    "title": "Ваза",
+    "artist": "Полина Уварова",
+    "year": "2024",
+    "medium": "кембрийская глина, ангобы, глазурь",
+    "slug": "poliana-vase-left",
+    "order": 3
+  },
+  {
+    "title": "The room",
+    "artist": "Анна Гончарова",
+    "year": "2025",
+    "medium": "холст, масло",
+    "slug": "poliana-the-room",
+    "order": 4
+  },
+  {
+    "title": "Кружочки",
+    "artist": "Антон Шульгин",
+    "year": "2020",
+    "medium": "коллаж",
+    "slug": "poliana-circles",
+    "order": 5
+  },
+  {
+    "title": "Movement",
+    "artist": "Анна Гончарова",
+    "year": "2025",
+    "medium": "баннерная ткань, масло, акрил",
+    "slug": "poliana-movement",
+    "order": 6
+  },
+  {
+    "title": "Дед Сергей",
+    "artist": "Владимир Горбунов",
+    "year": "2010",
+    "medium": "графика",
+    "slug": "poliana-for-d-s",
+    "order": 7
+  },
+  {
+    "title": "Perspective",
+    "artist": "Анна Гончарова",
+    "year": "2025",
+    "medium": "холст, масло",
+    "slug": "poliana-perspective",
+    "order": 8
+  },
+  {
+    "title": "Проявления",
+    "artist": "Илья Шалашов",
+    "year": "2018",
+    "medium": "графика",
+    "slug": "poliana-distance",
+    "order": 9
+  },
+  {
+    "title": "Ваза",
+    "artist": "Полина Уварова",
+    "year": "2024",
+    "medium": "керамика",
+    "slug": "poliana-vase",
+    "order": 10
+  },
+  {
+    "title": "Зерна",
+    "artist": "Илья Шалашов",
+    "year": "2025",
+    "slug": "poliana-ilya-portfolio",
+    "order": 11
+  },
+  {
+    "title": "Когда одна",
+    "artist": "Полина Уварова",
+    "year": "2024",
+    "slug": "poliana-polina-when-alone",
+    "order": 12
+  }
+]

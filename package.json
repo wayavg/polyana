@@ -9,7 +9,9 @@
     "watch": "webpack --watch --config config/webpack.dev.js",
     "build": "webpack --config config/webpack.prod.js",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "sync:artworks": "node scripts/sync-artworks.mjs",
+    "test:sync": "node --test scripts/sync-artworks.test.mjs"
   },
   "dependencies": {
     "react": "^19.1.1",
