@@ -1,5 +1,6 @@
 import React from 'react'
 import A_Typography from '../atoms/A_Typography.jsx'
+import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { SPACE } from '../data/space.js'
 import formatRussianText from '../utils/formatRussianText.js'
@@ -34,10 +35,10 @@ export default function O_HomeFooter() {
         {SPACE.telegramUrl ? (
           <A_Typography system="v2" variant="footer-link" tone="ink" as="a"
             href={SPACE.telegramUrl} target="_blank" rel="noopener noreferrer">
-            Telegram ↗
+            telegram <A_WalkingPictogram />
           </A_Typography>
         ) : (
-          <A_Typography system="v2" variant="footer-link" tone="ink">Telegram ↗</A_Typography>
+          <A_Typography system="v2" variant="footer-link" tone="ink">telegram <A_WalkingPictogram /></A_Typography>
         )}
       </div>
     </T_HorizontalLayout>
