@@ -149,7 +149,8 @@ export default function P_ArtworksPage() {
           {mobile && hasFilters && <button type="button" onClick={reset}>сбросить</button>}</div>
       </Intro>
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}
-        onPurchase={setSelected} style={placements[index]} />)}
+        onPurchase={setSelected} style={placements[index]}
+        captionFollowsImage={!mobile && Boolean(placements[index]['--catalog-image-align'])} />)}
       {!results.length && <section className="folio-leaf folio-empty"><h2>Работ не найдено</h2>
         <p><span className="catalog-empty__mobile">Попробуйте другой год, вид работы или художника.</span>
           <span className="catalog-empty__desktop">Попробуйте выбрать другой вид работы или художника.</span></p>

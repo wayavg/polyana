@@ -112,6 +112,14 @@ with sync_playwright() as pw:
     check(all(photo_boxes[i+1]["x"]-p["x"]-p["width"]>100
               for i, p in enumerate(photo_boxes[:-1]) if i not in (2, 8)),
           "only two pictures per cluster, with larger gaps elsewhere")
+    page.wait_for_function("""() => ['distance', 'vase-left'].every(id => {
+      const photo = document.querySelector('.artwork-card__image-link[href="#/works/' + id + '"] img');
+      const card = photo?.closest('.artwork-card');
+      const info = card?.querySelector('.artwork-card__info').getBoundingClientRect();
+      const price = card?.querySelector('.artwork-card__price').getBoundingClientRect();
+      return info && Math.abs(info.left - photo.getBoundingClientRect().left) < 0.25 &&
+        price.right <= card.getBoundingClientRect().right + 0.25;
+    })""")
     toolbar_left = toolbar.bounding_box()["x"]
     # The rail reports clipped vertical overflow, which must not swallow a trackpad gesture.
     page.mouse.move(900, 380)

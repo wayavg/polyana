@@ -128,6 +128,8 @@
   }
   .folio--catalog .folio-art .artwork-card { gap: clamp(8px, 1.5dvh, 14px); overflow-wrap: anywhere; }
   .folio--catalog .folio-art .artwork-card__image-link { align-self: var(--catalog-image-align, flex-start); max-width: 100%; }
+  .folio--catalog .folio-art .artwork-card__info { position: relative; inset-inline-start: var(--catalog-info-offset, 0px); }
+  .folio--catalog .folio-art .artwork-card__price { position: relative; inset-inline-start: var(--catalog-price-offset, 0px); }
   .folio--catalog .folio-art .artwork-card__image {
     --catalog-slot: calc(var(--catalog-art-rows) * var(--catalog-row) + (var(--catalog-art-rows) - 1) * var(--catalog-gap-y));
     display: block;
