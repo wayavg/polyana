@@ -3,6 +3,7 @@
 @media (max-width: 700px) {
   :root {
     --mobile-inset: 16px;
+    --mobile-caption-gap: 20px;
     --mobile-grid: repeat(3, minmax(0, 1fr));
     --mobile-space: 33.333svh;
   }
@@ -22,9 +23,9 @@
   }
   .home-scroll > .home-hero {
     /* Transfer space from below the intro to above it; the artwork row stays put. */
-    --hero-intro-drop: clamp(24px, min(calc(16svh - 72px), calc(75vw - 230px)), 68px);
-    padding-top: calc(clamp(108px, 21svh, 168px) + var(--hero-intro-drop));
-    row-gap: calc(var(--mobile-space) - var(--hero-intro-drop));
+    --hero-art-gap: min(40px, var(--mobile-space));
+    padding-top: calc(clamp(108px, 21svh, 168px) + var(--mobile-space) - var(--hero-art-gap));
+    row-gap: var(--hero-art-gap);
   }
   .home-scroll > .horizontal-screen > .home-notes {
     display: block; opacity: .43; inset-inline: var(--mobile-inset);
@@ -54,7 +55,7 @@
   .home-scroll .horizontal-screen .artwork-card {
     grid-column: 1 / span 2; grid-row: auto;
     width: 100%; min-width: 0; max-width: none; margin: 0;
-    align-self: start; gap: 12px;
+    align-self: start; gap: var(--mobile-caption-gap);
   }
   .home-scroll .horizontal-screen :is(.home-artwork, .home-artists__work--panorama,
       .home-works__slot--right-wide-top, .home-works__slot--center-wide-bottom) { grid-column: 1 / -1; }
@@ -68,8 +69,10 @@
     min-height: 0; max-height: none; aspect-ratio: auto;
     object-fit: contain; object-position: left top;
   }
+  .folio .folio-art .artwork-card { gap: var(--mobile-caption-gap); }
   .home-scroll .artwork-card__caption, .folio .artwork-card__caption {
-    width: 100%; padding-inline: var(--mobile-inset); gap: 20px; overflow-wrap: break-word;
+    width: 100%; padding-inline: var(--mobile-inset);
+    gap: var(--mobile-caption-gap); overflow-wrap: break-word;
   }
   .home-scroll .home-events__card, .folio .event-leaf .event-card {
     grid-column: 1 / -1; grid-row: auto;
