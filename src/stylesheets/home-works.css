@@ -1,0 +1,67 @@
+/* Additional editorial screens use the shared 4 x 4 viewport grid.
+   Column two is always free between the introduction and its artwork.
+   On subsequent screens a single artwork leaves at least two free tracks. */
+.home-works-screen { background: #f1f1f1; }
+.home-works__intro {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.home-works__link { color: inherit; text-decoration: none; }
+.home-works__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.home-works__placement {
+  grid-row: 2 / -1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.home-works__placement--right { grid-column: 4; }
+.home-works__placement--right.home-works__placement--wide { grid-column: 3 / span 2; }
+.home-works__placement--left { grid-column: 1; }
+.home-works__placement--left.home-works__placement--wide { grid-column: 1 / span 2; }
+.home-works__placement--top {
+  grid-row: 1 / -1;
+  margin-top: calc(-1 * var(--grid-margin-y));
+}
+.home-works__card { flex: 1 1 auto; }
+.home-works__card .artwork-card__image-link {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: flex-start;
+  min-height: 0;
+}
+.home-works__card .artwork-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home-works__intro .type-v2--h2 { font-size: clamp(29px, 4vw, 48px); letter-spacing: -2px; }
+}
+@media (max-width: 700px) {
+  .home-works-screen.horizontal-screen {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    padding-bottom: 48px;
+  }
+  .home-works__intro { grid-column: 1 / -1; grid-row: auto; }
+  .home-works-screen .home-works__placement {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+  .home-works__placement:not(.home-works__placement--wide) { max-width: 328px; }
+}
