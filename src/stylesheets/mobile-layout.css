@@ -28,9 +28,16 @@
     row-gap: var(--hero-art-gap);
   }
   .home-scroll > .horizontal-screen > .home-notes {
-    display: block; opacity: .43; inset-inline: var(--mobile-inset);
+    display: block; opacity: .8; inset-inline: var(--mobile-inset);
   }
-  .home-scroll .home-notes p { font-size: clamp(13px,3.8vw,22px); transform: none; }
+  /* The outline handwriting thins out on small screens; reinforce the ink without changing its travel. */
+  .home-scroll > .horizontal-screen > .home-notes p {
+    font-size: clamp(17px, 5vw, 25px);
+    color: #666;
+    opacity: .69;
+    -webkit-text-stroke: .5px currentColor;
+    filter: blur(.6px);
+  }
   .home-scroll .horizontal-screen > :is(header, .home-hero__intro, .home-address__intro,
      .home-about__intro, .home-works__catalog-link, .home-footer__heading,
      .home-footer__identity, .home-footer__social),
