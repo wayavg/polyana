@@ -16,6 +16,12 @@ export default function P_CatalogArtworkPage({ artwork, relatedArtworks }) {
       <Link to={paths.works}>Все работы</Link>
       <div className="catalog-artwork-detail">
         <M_ArtworkCard artwork={artwork} onPurchase={setSelectedArtwork} />
+        <section className="catalog-artwork-detail__metadata">
+          {artwork.isDemo && <p className="type-v2 type-v2--body-small">Предварительные сведения о работе</p>}
+          {artwork.dimensions && <p className="type-v2 type-v2--body">Размер: {artwork.isDemo ? '≈ ' : ''}{artwork.dimensions}</p>}
+          {artwork.description && <p className="type-v2 type-v2--body">{artwork.description}</p>}
+          {artwork.availability && <p className="type-v2 type-v2--body-small">{artwork.availability}</p>}
+        </section>
       </div>
       {relatedArtworks.length > 0 && (
         <section>

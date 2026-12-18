@@ -2,13 +2,13 @@ import React from 'react'
 import { Link } from 'react-router'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_PriceButton from '../atoms/A_PriceButton.jsx'
-import { formatRuble } from './M_PriceDisplay.jsx'
+import { formatArtworkPrice } from './M_PriceDisplay.jsx'
 import { paths } from '../router/paths.js'
 
 // Figma 686:3416 — shared caption with default and hover states.
 // The parent chooses the card's position in the spatial grid.
 export default function M_ArtworkCard({ artwork, className = '', artworkHref, onPurchase }) {
-  const price = artwork.priceLabel || (Number.isFinite(artwork.price) ? formatRuble(artwork.price) : 'По запросу')
+  const price = artwork.priceLabel || formatArtworkPrice(artwork.price, artwork.isDemo)
   const image = artwork.image ? (
     <img className="artwork-card__image" src={artwork.image} alt={artwork.title} />
   ) : (

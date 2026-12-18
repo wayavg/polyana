@@ -13,7 +13,7 @@ export default function M_ArtworkMetadata({ artwork }) {
         {artwork.category}
       </A_Typography>
       <A_Typography>{artwork.medium}</A_Typography>
-      <A_Typography>{artwork.dimensions}</A_Typography>
+      {artwork.dimensions && <A_Typography>{artwork.isDemo ? '≈ ' : ''}{artwork.dimensions}</A_Typography>}
     </div>
   )
 }

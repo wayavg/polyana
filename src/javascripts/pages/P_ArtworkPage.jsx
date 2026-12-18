@@ -37,6 +37,7 @@ export default function P_ArtworkPage({
         <section className="editorial-section editorial-section--about">
           <A_Typography variant="h1">О произведении</A_Typography>
           <A_Typography>
+            {artwork.isDemo && artwork.description ? 'Черновое описание. ' : ''}
             {artwork.description || 'Описание произведения пока не добавлено.'}
           </A_Typography>
         </section>

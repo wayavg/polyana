@@ -16,7 +16,12 @@ export const FIELDS = {
   year: 'fld2Y2nTN4GtKMpQn',
   medium: 'fldfPzDxGyYccCwRP',
   slug: 'fldJpMZ07mXIMBJh7',
-  order: 'fld3ZeZNEsPywbdzW'
+  order: 'fld3ZeZNEsPywbdzW',
+  description: 'fldhJkG5MkUgntNL3',
+  dimensions: 'fldsUU3uU4LfWNPRW',
+  price: 'fldoco3ScxmWmWRcY',
+  availability: 'fldObrNIEBSlFZo1X',
+  isDemo: 'fldYnfv4yot6AENP1'
 }
 
 export async function fetchRecords(token, fetchPage = fetch) {
@@ -54,7 +59,7 @@ export async function fetchRecords(token, fetchPage = fetch) {
 
 function text(value, field, recordId, required = false) {
   if (typeof value === 'string' && value.trim()) return value.trim()
-  if (!required && (value === undefined || value === null || value === '')) return undefined
+  if (!required && (value === undefined || value === null || (typeof value === 'string' && !value.trim()))) return undefined
   throw new Error(`Record ${recordId}: invalid or missing "${field}"`)
 }
 
@@ -75,6 +80,18 @@ export function normalizeRecords(records, imageFiles) {
     const medium = text(fields[FIELDS.medium], 'Материал', id)
     const yearValue = fields[FIELDS.year]
     const order = fields[FIELDS.order]
+    const description = text(fields[FIELDS.description], 'Описание', id)
+    const dimensions = text(fields[FIELDS.dimensions], 'Размер', id)
+    const availability = text(fields[FIELDS.availability], 'Доступность', id)
+    const priceValue = fields[FIELDS.price]
+    const isDemo = fields[FIELDS.isDemo] === true
+    let price
+    if (priceValue !== undefined && priceValue !== null && priceValue !== '') {
+      if (!Number.isSafeInteger(priceValue) || priceValue < 0) {
+        throw new Error(`Record ${id}: invalid "Цена, ₽"`)
+      }
+      price = priceValue
+    }
 
     if (!/^poliana-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       throw new Error(`Record ${id}: Slug must use poliana-<filename-stem>`)
@@ -93,7 +110,14 @@ export function normalizeRecords(records, imageFiles) {
       year = String(yearValue)
     }
 
-    return { title, artist, ...(year && { year }), ...(medium && { medium }), slug, order }
+    return {
+      title, artist, ...(year && { year }), ...(medium && { medium }), slug, order,
+      ...(description && { description }),
+      ...(dimensions && { dimensions }),
+      ...(price !== undefined && { price }),
+      ...(availability && { availability }),
+      ...(isDemo && { isDemo })
+    }
   }).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
 }
 

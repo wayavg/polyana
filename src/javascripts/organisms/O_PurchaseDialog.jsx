@@ -126,6 +126,7 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
             <div className="purchase-dialog__price">
               <M_PriceDisplay
                 price={artwork.price}
+                isDemo={artwork.isDemo}
                 compact
               />
               <A_Typography variant="small">
