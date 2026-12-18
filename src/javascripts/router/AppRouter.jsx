@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, useLocation, useParams } from 'react-router'
 import P_HomePage from '../pages/P_HomePage.jsx'
 import P_ArtworksPage from '../pages/P_ArtworksPage.jsx'
 import P_ArtworkPage from '../pages/P_ArtworkPage.jsx'
+import P_CatalogArtworkPage from '../pages/P_CatalogArtworkPage.jsx'
 import P_ArtistsPage from '../pages/P_ArtistsPage.jsx'
 import P_ArtistPage from '../pages/P_ArtistPage.jsx'
 import P_EventsPage from '../pages/P_EventsPage.jsx'
@@ -16,12 +17,13 @@ import { ARTWORKS } from '../data/artworks.js'
 
 function ArtworkRoute() {
   const { slug } = useParams()
-  const artwork = ARTWORKS.find((item) => item.id === slug)
+  const artwork = ARTWORKS.find((item) => item.id === slug || item.slug === slug)
   if (!artwork) return <P_NotFoundPage />
   const relatedArtworks = ARTWORKS.filter(
-    (item) => item.id !== artwork.id && item.artistId === artwork.artistId
+    (item) => item.id !== artwork.id && item.artist === artwork.artist
   )
-  return <P_ArtworkPage key={slug} artwork={artwork} relatedArtworks={relatedArtworks} />
+  const Page = artwork.eventId === 'non-places' ? P_ArtworkPage : P_CatalogArtworkPage
+  return <Page key={slug} artwork={artwork} relatedArtworks={relatedArtworks} />
 }
 
 function ScrollToTop() {

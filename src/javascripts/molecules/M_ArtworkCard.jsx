@@ -38,7 +38,7 @@ export default function M_ArtworkCard({ artwork, className = '', artworkHref, on
               </A_Typography>
               <A_Typography system="v2" variant="body-small" as="span">{artwork.year}</A_Typography>
             </div>
-            <A_Typography system="v2" variant="body-small">{artwork.medium}</A_Typography>
+            {artwork.medium && <A_Typography system="v2" variant="body-small">{artwork.medium}</A_Typography>}
           </div>
         </div>
         {onPurchase && (
