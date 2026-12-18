@@ -90,10 +90,28 @@
 }
 .home-artists__link { text-decoration: none; color: inherit; }
 .home-artists__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.home-artist-screen--1 .home-artists__card { grid-column: 4; grid-row: 1 / -1; }
+/* The panoramic work and its author occupy the two rightmost tracks.
+   Track 2 stays unoccupied, separating the artwork from the section intro.
+   Keep the image directly after the artist's actual text height instead of
+   imposing a fixed row that could collide with a longer description. */
+.home-artists__author-group {
+  grid-column: 3 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 24px;
+  min-width: 0;
+  min-height: 0;
+}
+.home-artists__author-group .home-artists__card { grid-column: 2; grid-row: 1; }
 .home-artist-screen--2 .home-artists__card { grid-column: 2; grid-row: 3 / -1; }
-/* Leave room for the fixed menu in the first column. */
-.home-artist-screen--3 .home-artists__card { grid-column: 1; grid-row: 2 / -1; }
+/* Start Anna's text in the first row; only clear the fixed collapsed menu. */
+.home-artist-screen--3 .home-artists__card {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  padding-top: calc(var(--menu-icon-size) + 2 * var(--menu-padding) - var(--grid-margin-y) + 12px);
+}
 
 /* The wide photograph occupies two tracks; portrait and square works use one.
    Each card includes the caption and the reserved hover-price space. */
@@ -102,9 +120,14 @@
   justify-self: start;
   width: 100%;
 }
-.home-artists__work--panorama { grid-column: 2 / span 2; grid-row: 2 / -1; }
+.home-artists__work--panorama { grid-column: 1 / -1; grid-row: 2; }
 .home-artists__work--portrait { grid-column: 3; grid-row: 2 / -1; }
-.home-artists__work--square { grid-column: 2; grid-row: 1 / span 3; }
+/* Top-anchored artwork reaches the viewport edge, not its padded grid line. */
+.home-artists__work--square {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin-top: calc(-1 * var(--grid-margin-y));
+}
 .home-artists__work--neighbour { grid-column: 4; grid-row: 2 / -1; }
 .home-artists__work .artwork-card__image-link {
   display: flex;
@@ -122,13 +145,21 @@
   object-position: left top;
 }
 @media (min-width: 701px) and (max-width: 1100px) {
-  .home-artists__intro { grid-column: 1 / span 2; grid-row: 2; }
-  .home-artist-screen--1 .home-artists__card { grid-column: 3 / span 2; grid-row: 1 / -1; }
-  .home-artists__work--panorama { grid-column: 1 / span 2; grid-row: 3 / -1; }
+  .home-artists__intro { grid-column: 1; grid-row: 2 / span 2; }
+  .home-artists__intro .type-v2--h2 { font-size: clamp(29px, 4.5vw, 48px); }
+  .home-artists__intro .type-v2--body { font-size: 16px; line-height: 1.2; }
+  .home-artists__author-group .home-artists__card { grid-column: 1 / -1; }
   .home-artist-screen--2 .home-artists__card { grid-column: 1 / span 2; grid-row: 2 / -1; }
-  .home-artists__work--portrait { grid-column: 3 / span 2; grid-row: 2 / -1; max-width: 328px; }
-  .home-artist-screen--3 .home-artists__card { grid-column: 1 / span 2; grid-row: 2 / -1; }
-  .home-artists__work--square { grid-column: 3; grid-row: 1 / span 3; }
+  .home-artists__work--portrait { grid-column: 3; grid-row: 2 / -1; }
+  /* Keep a whole track free between Anna's work and the neighbouring work. */
+  .home-artist-screen--3 .home-artists__card .type-v2--h3 {
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -1.5px;
+  }
+  .home-artist-screen--3 .home-artists__card .type-v2--body {
+    font-size: clamp(14px, 1.8vw, 20px);
+    line-height: 1.15;
+  }
 }
 @media (max-width: 700px) {
   .home-scroll { display: block; height: auto; overflow: visible; }
@@ -141,7 +172,15 @@
   }
   .home-artists__intro { grid-column: 1 / -1; grid-row: 1; }
   .home-artist-screen .home-artists__card { grid-column: 1 / -1; grid-row: 1; }
-  .home-artist-screen--1 .home-artists__card { grid-row: 2; }
+  .home-artists__author-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .home-artists__author-group .home-artists__card { grid-column: 1; grid-row: 1; }
+  .home-artist-screen--3 .home-artists__card { padding-top: 0; }
+  .home-artists__work--square { margin-top: 0; }
   .home-artist-screen .home-artists__work { grid-column: 1 / -1; grid-row: auto; }
   .home-artists__work:not(.home-artists__work--panorama) { max-width: 328px; }
 }
