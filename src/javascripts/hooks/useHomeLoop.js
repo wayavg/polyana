@@ -17,7 +17,7 @@ export default function useHomeLoop() {
     let enabled = false
     let rebasing = false
     const anchor = () => Math.floor((screens.length - 1) / 2)
-    const hasDialog = () => Boolean(viewport.querySelector('.purchase-overlay'))
+    const hasDialog = () => Boolean(document.querySelector('.purchase-overlay'))
     const collect = () => Array.from(viewport.children).filter(node => node.classList.contains('horizontal-screen'))
 
     function orderFrom(index) {
@@ -78,6 +78,9 @@ export default function useHomeLoop() {
     }
 
     function onWheel(event) {
+      if (!enabled && !media.matches && !hasDialog() && !event.ctrlKey && !event.metaKey && event.cancelable && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        event.preventDefault(); viewport.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1); return
+      }
       if (!enabled || rebasing || hasDialog() || event.ctrlKey || event.metaKey ||
         event.target.closest?.('[role="dialog"], .purchase-overlay')) return
       const horizontal = Math.abs(event.deltaX) >= Math.abs(event.deltaY)

@@ -25,13 +25,13 @@ export default function O_HomeWorks({ group = 'first' }) {
     <T_HorizontalLayout key={id} as="section" className={'home-works-screen home-works-screen--' + id}>
       {intro && (
         <header className="home-works__intro">
-          <A_Typography system="v2" variant="h2" tone="ink">предлагаем посмотреть ещё</A_Typography>
+          <A_Typography system="v2" variant="h2" tone="ink">посмотрите работы поближе</A_Typography>
           <A_Typography system="v2" variant="button" as={Link} to={paths.works} tone="ink"
-            className="home-works__link">смотреть все работы →</A_Typography>
+            className="home-works__link">перейти ко всем работам →</A_Typography>
         </header>
       )}
       {link && <A_Typography system="v2" variant="button" as={Link} to={paths.works}
-        tone="ink" className="home-works__catalog-link home-works__link">смотреть все работы →</A_Typography>}
+        tone="ink" className="home-works__catalog-link home-works__link">перейти ко всем работам →</A_Typography>}
       {slots.map(([slug, position]) => {
         const artwork = ARTWORKS.find(work => work.slug === slug && work.image)
         return artwork && <M_ArtworkCard key={slug} artwork={artwork} artworkHref={paths.artwork(artwork.id)}

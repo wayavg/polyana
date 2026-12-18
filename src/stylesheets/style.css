@@ -16,6 +16,7 @@
 @import './cta.css';
 @import './artwork.css';
 @import './dialog.css';
+@import './folio.css';
 
 /* Temporary routing previews; replace with approved page styles later. */
 .routing-preview {
@@ -46,7 +47,6 @@
   background-size: cover;
   background-repeat: no-repeat;
   mix-blend-mode: multiply;
-  opacity: .48;
 }
 
 /* Handwritten background, shared by the horizontal screens. */

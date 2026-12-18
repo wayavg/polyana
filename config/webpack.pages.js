@@ -1,6 +1,6 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 
-// Только главная. Реальные страницы добавим по утверждённым макетам.
+// A single static HTML entry serves all eight React templates via hash routes.
 module.exports = [
   new HtmlWebpackPlugin({
     template: './src/index.html',

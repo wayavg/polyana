@@ -1,3 +1,4 @@
+@font-face { font-family: 'Golos Text'; font-weight: 400 900; font-style: normal; font-display: swap; src: url('../assets/fonts/GolosText-Variable.ttf') format('truetype'); }
 /* Approved typography system for the new Polyana layouts.
    SchoolBook New requires a licensed webfont before deployment.
    Until then the heading stack uses its serif fallback. */

@@ -1,0 +1,61 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router'
+import O_Menu from '../organisms/O_Menu.jsx'
+import { HOME_MEDIA } from '../data/homeMedia.js'
+import useHorizontalWheel from '../hooks/useHorizontalWheel.js'
+import { paths } from '../router/paths.js'
+
+export function PaperTexture() {
+  return HOME_MEDIA.texture ? <div className="home-texture-overlay" aria-hidden="true"
+    style={{ backgroundImage: 'url("' + HOME_MEDIA.texture + '")' }} /> : null
+}
+export function Signpost({ to, children, className = '' }) {
+  return <Link className={'folio-link ' + className} to={to}>{children}<span aria-hidden="true"> ↗</span></Link>
+}
+export function SectionName({ children }) { return <span className="folio-kicker">{children}</span> }
+export function Intro({ kicker, title, lead, children }) {
+  return <header className="folio-intro">
+    <SectionName>{kicker}</SectionName><h1>{title}</h1>
+    <div className="folio-intro__body">{lead && <p>{lead}</p>}{children}</div>
+  </header>
+}
+export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
+
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '' }) {
+  const ref = useHorizontalWheel(), bar = useRef(null)
+  const { pathname } = useLocation()
+  const [canScroll, setCanScroll] = useState(false)
+  useEffect(() => { document.title = title + ' | Поляна' }, [title])
+  useEffect(() => {
+    const rail = ref.current
+    if (!horizontal || !rail) return
+    rail.scrollLeft = 0
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth
+      setCanScroll(max > 2)
+      if (bar.current) bar.current.style.setProperty('--position', max > 0 ? Math.max(0, Math.min(1, rail.scrollLeft / max)) : 0)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(rail)
+    Array.from(rail.children).forEach(n => observer.observe(n))
+    rail.addEventListener('scroll', update, { passive: true })
+    update()
+    return () => { rail.removeEventListener('scroll', update); observer.disconnect() }
+  }, [horizontal, pathname, resetKey, ref])
+  const keyboard = e => {
+    if (e.target !== e.currentTarget || !horizontal) return
+    const el = e.currentTarget
+    const step = Math.max(240, el.clientWidth * .76)
+    const dest = { ArrowRight: el.scrollLeft + step, PageDown: el.scrollLeft + step, ArrowLeft: el.scrollLeft - step, PageUp: el.scrollLeft - step, Home: 0, End: el.scrollWidth }[e.key]
+    if (dest !== undefined) { e.preventDefault(); el.scrollTo({ left: dest, behavior: 'instant' }) }
+  }
+  return <div className={'folio ' + (horizontal ? 'folio--rail' : 'folio--vertical')}>
+    <a className="folio-skip" href="#folio-main" onClick={e => { e.preventDefault(); document.getElementById('folio-main')?.focus() }}>К содержанию</a>
+    <div className="home-fixed-menu spatial-grid"><O_Menu /></div>
+    <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>
+    {horizontal ? <main id="folio-main" ref={ref} className="folio-rail" tabIndex={0} aria-label={title} onKeyDown={keyboard}>{children}</main>
+      : <main id="folio-main" className="folio-document" tabIndex={-1}>{children}</main>}
+    {horizontal && <div ref={bar} className="folio-position" hidden={!canScroll} aria-hidden="true"><span>листайте вбок</span><i /></div>}
+    <PaperTexture />
+  </div>
+}

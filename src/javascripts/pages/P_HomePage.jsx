@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import O_HomeHero from '../organisms/O_HomeHero.jsx'
 import O_HomeAddress from '../organisms/O_HomeAddress.jsx'
@@ -9,10 +9,14 @@ import O_HomeArtists from '../organisms/O_HomeArtists.jsx'
 import O_HomeWorks from '../organisms/O_HomeWorks.jsx'
 import O_HomeEvents from '../organisms/O_HomeEvents.jsx'
 import useHomeLoop from '../hooks/useHomeLoop.js'
+import useNoteParallax from '../hooks/useNoteParallax.js'
+import { PaperTexture } from '../templates/T_ExhibitionLayout.jsx'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 
 export default function P_HomePage() {
   const scrollRef = useHomeLoop()
+  useNoteParallax(scrollRef)
+  useEffect(() => { document.title = 'Поляна — независимое объединение художников' }, [])
   return (
     <>
       <div className="home-fixed-menu spatial-grid">
@@ -34,8 +38,7 @@ export default function P_HomePage() {
         <O_HomeWorks group="last" />
         <O_HomeFooter />
       </main>
-      {HOME_MEDIA.texture && <div className="home-texture-overlay" aria-hidden="true"
-        style={{ backgroundImage: 'url("' + HOME_MEDIA.texture + '")' }} />}
+      <PaperTexture />
     </>
   )
 }

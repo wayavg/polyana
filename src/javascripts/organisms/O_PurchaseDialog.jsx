@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import A_Button from '../atoms/A_Button.jsx'
 import A_Divider from '../atoms/A_Divider.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
@@ -26,7 +27,8 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const closeRef = useRef(null)
-  const titleId = 'purchase-dialog-title'
+  const titleId = useId()
+  const dialogRef = useRef(null)
   useEffect(() => {
     if (!isOpen) return
     setForm(INITIAL)
@@ -38,6 +40,12 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     requestAnimationFrame(() => closeRef.current?.focus())
     function onKeyDown(event) {
       if (event.key === 'Escape') onClose()
+      if (event.key === 'Tab' && dialogRef.current) {
+        const controls = [...dialogRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea, select, a[href]')].filter(el => el.getClientRects().length)
+        const first=controls[0], last=controls[controls.length-1]
+        if(event.shiftKey && document.activeElement===first){event.preventDefault();last?.focus()}
+        if(!event.shiftKey && document.activeElement===last){event.preventDefault();first?.focus()}
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
@@ -70,13 +78,13 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     if (event.target === event.currentTarget) onClose()
   }
 
-  return (
+  return createPortal(
     <div
       className="purchase-overlay"
       onMouseDown={handleBackdrop}
     >
       <div
-        className="purchase-dialog"
+        className="purchase-dialog" ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -229,6 +237,7 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
                 onChange={(e) => update('contact', e.target.value)}
               />
             </div>
+            <p className="purchase-dialog__privacy">Учебная форма: введённые данные не отправляются.</p>
             <div className="purchase-dialog__actions">
               <A_Button
                 variant="solid"
@@ -241,6 +250,6 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
           </form>
         )}
       </div>
-    </div>
+    </div>, document.body
   )
 }

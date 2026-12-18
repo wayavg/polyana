@@ -42,8 +42,8 @@ module.exports = {
       },
       {
         test: /\.(ttf|otf|woff|woff2)$/i,
-        type: 'asset/resource',
-        generator: { filename: 'assets/fonts/[name][contenthash][ext][query]' }
+        // Both supplied fonts must also work when the portable build is opened via file://.
+        type: 'asset/inline'
       }
     ]
   },

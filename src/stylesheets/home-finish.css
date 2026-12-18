@@ -1,0 +1,69 @@
+/* The supplied RGBA stores the real paper marks in alpha (5…48/255).
+   A black tint maps that channel to visible ink on the pale ground. */
+.home-texture-overlay {filter:brightness(0);mix-blend-mode:multiply}
+.home-scroll {background:#f2f2f2;overflow-y:hidden}
+.home-scroll > .horizontal-screen:not(.home-exit-screen) {background-color:#f2f2f2}
+.home-exit-screen {background:#000;padding:0;isolation:isolate;overflow:clip}
+.home-exit-screen .home-notes {display:none}
+.home-exit-screen .home-exit__graphic {grid-area:1/1/-1/-1;width:100%;height:100%;object-fit:cover}
+.home-scroll > .horizontal-screen:has(.purchase-overlay){z-index:25}
+@media(min-width:701px) {
+  .home-artist-screen--3 .home-artists__card {padding-top:clamp(72px,10dvh,86px)}
+  .home-scroll .home-hero__intro {align-self:center;transform:translateY(-3.5dvh)}
+  .home-event-screen--encore .home-events__card {grid-column:3/5}
+}
+@media(max-width:700px) {
+  /* Each editorial cluster becomes several short horizontal leaves: never a
+     second vertical catalogue. Art and text remain separate, readable stops. */
+  .home-scroll {display:flex;height:100dvh;width:100%;overflow:auto hidden;scrollbar-width:thin;touch-action:pan-x pinch-zoom}
+  .home-scroll>.horizontal-screen {display:flex;align-items:center;gap:8vw;position:relative;flex:0 0 auto;width:max-content;height:100%;min-height:0;padding:72px 5vw 22px;overflow:visible}
+  .home-scroll>.horizontal-screen>.home-notes {position:absolute;inset:0;pointer-events:none;display:block;opacity:.5;width:100%}
+  .home-scroll>.horizontal-screen>.home-notes p {font-size:21px}
+  .home-scroll>.horizontal-screen :is(.home-hero__intro,.home-address__intro,.home-events__intro,.home-artists__intro,.home-artists__card,.home-works__intro,.home-about__intro) {width:80vw;max-width:380px;flex-shrink:0;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:15px;margin:0;padding:0}
+  .home-scroll>.horizontal-screen :is(.type-v2--h1,.type-v2--h2) {font-size:clamp(41px,10.3vw,64px);letter-spacing:-.07em}
+  .home-scroll .type-v2--h3 {font-size:clamp(32px,8.5vw,47px);letter-spacing:-.06em}
+  .home-scroll .type-v2--body {font-size:17px;line-height:1.16;letter-spacing:-.04em}
+  .home-scroll .home-hero__copy,.home-scroll .home-events__copy,.home-scroll .home-about__copy {padding-left:12px}
+  .home-scroll>.horizontal-screen .home-artists__author-group {display:contents}
+  .home-scroll>.horizontal-screen .artwork-card {flex:0 0 auto;width:76vw;max-width:380px;align-self:center;margin:0;gap:14px}
+  .home-scroll>.horizontal-screen .artwork-card__image-link {height:auto;max-height:none;display:block}
+  .home-scroll>.horizontal-screen .artwork-card__image {width:100%;height:clamp(100px,44dvh,390px);min-height:0;max-height:100%;aspect-ratio:auto;object-fit:contain;object-position:left bottom}
+  .home-scroll>.horizontal-screen .artwork-card__caption {gap:8px}
+  .home-scroll>.horizontal-screen .home-events__card {width:min(86vw,440px);height:min(78dvh,640px);min-height:0;margin:0;padding:12px;gap:10px}
+  .home-scroll .event-card__schedule,.home-scroll .event-card__info {min-width:0;width:100%;padding:10px}
+  .home-scroll .event-card__content,.home-scroll .event-card__details {gap:12px}
+  .home-scroll>.home-exit-screen {width:100vw;padding:0}
+  .home-scroll .home-exit__graphic {width:100%;height:100%;object-fit:contain}
+  .home-scroll>.home-exit-screen>.home-notes{display:none}
+  .home-scroll .home-about__photo {flex:0 0 auto;width:65vw;max-width:320px;height:48dvh;max-height:470px;margin:0;object-fit:cover;align-self:center}
+  .home-scroll>.home-footer-screen {flex-wrap:nowrap;gap:6vw}
+  .home-scroll .home-footer__heading {width:73vw}
+  .home-scroll .home-footer__identity,.home-scroll .home-footer__social {width:65vw;align-self:center;align-items:flex-start;text-align:left}
+  .compact-menu {--menu-padding:12px;--menu-icon-size:32px}
+}
+@media(max-height:500px) and (max-width:700px) {
+  .home-scroll .event-card__details {display:none}
+  .home-scroll>.horizontal-screen {padding-block:58px 12px}
+  .home-scroll .artwork-card__price {display:none}
+}
+@media(max-width:760px) {
+  .purchase-overlay {padding:8px}
+  .purchase-dialog {width:100%;max-width:100%;flex:1 1 auto;padding:16px}
+}
+.purchase-overlay {z-index:500}
+.purchase-dialog__privacy {font:400 14px/1.3 var(--font-body);color:#545454;margin:12px 0}
+@media(max-width:760px){
+ .purchase-dialog__options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .purchase-dialog__options .selectable-option:nth-child(n){width:100%;min-width:0}
+ .purchase-dialog__actions .a-button--solid{width:100%;flex:1 1 auto}
+ .purchase-dialog__price{align-items:flex-start;gap:12px;margin:12px 0 16px}
+ .purchase-dialog .artwork-preview {display:flex;justify-content:space-between;align-items:flex-start;gap:8px;height:auto;min-height:96px}
+ .purchase-dialog .artwork-preview__text,.purchase-dialog .artwork-preview>img{position:static}
+ .purchase-dialog .artwork-preview>img{width:26%;height:88px}
+ .purchase-dialog .artwork-preview__text .type--h2{font-size:clamp(22px,6.6vw,32px);line-height:1.04}
+ .purchase-dialog .purchase-dialog__header{gap:10px;padding-bottom:12px}
+}
+
+/* Keep the paper and each clipping rectangle still; move only the ink. */
+.home-notes p {transform:translate3d(var(--notes-travel-x, 0px), 0, 0)}
+@media (prefers-reduced-motion: reduce){.home-notes p{transform:none}}

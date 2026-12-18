@@ -22,6 +22,7 @@ const NON_PLACES = {
 // Exhibition relationships and editorial categories remain in code.
 // The descriptive and purchase fields now come directly from Airtable.
 const DETAILS_BY_SLUG = {
+  'poliana-ilya-portfolio': { medium: AIRTABLE_ARTWORKS.find(w => w.slug === 'poliana-ilya-portfolio')?.medium || 'сталь' },
   'poliana-light': { ...NON_PLACES, category: 'ЖИВОПИСЬ' },
   'poliana-the-room': NON_PLACES,
   'poliana-movement': NON_PLACES,
