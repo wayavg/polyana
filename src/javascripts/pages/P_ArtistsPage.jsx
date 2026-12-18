@@ -7,6 +7,7 @@ import anima from '../../assets/images/artists-hero/artist-hero-anima.png'
 import circles from '../../assets/images/circles.png'
 import tenderAge from '../../assets/images/artists-hero/artist-hero-tender-age.jpg'
 import boots from '../../assets/images/artists-hero/artist-hero-boots.png'
+import creature from '../../assets/images/artists-hero/artist-hero-creature.png'
 
 // Keep the existing cover selection for the separate artist profiles.
 export const artistFeature = id => ARTWORKS.find(w => w.id === ({ 'anna-goncharova':'the-room', 'ilya-shalashov':'transition', 'polina-uvarova':'vase-left' })[id]) || ARTWORKS.find(w => w.artistId === id)
@@ -15,7 +16,8 @@ const works = [
   { id: 'anima', artist: 'Илья Шалашов', title: 'АНИМА', image: anima, profile: paths.artist('ilya-shalashov') },
   { id: 'circles', artist: 'Антон Шульгин', title: 'Кружочки', image: circles },
   { id: 'tender-age', artist: 'Полина Уварова', title: 'Нежный возраст', image: tenderAge },
-  { id: 'boots', artist: 'Николай Бакулев', title: 'Сапоги-скороходы', image: boots }
+  { id: 'boots', artist: 'Николай Бакулев', title: 'Сапоги-скороходы', image: boots },
+  { id: 'creature', artist: 'Владимир Горбунов', title: 'Существо № 1', image: creature }
 ]
 
 function ArtistWork({ work, revealed, onReveal, onDismiss }) {
@@ -66,7 +68,7 @@ function ArtistWork({ work, revealed, onReveal, onDismiss }) {
 export default function P_ArtistsPage() {
   const [revealed, setRevealed] = useState(null)
   return <T_ExhibitionLayout horizontal wheelAcrossLayout title="Художники" className="folio--artists">
-    <section className="artists-hero" aria-labelledby="artists-title">
+    <section className="artists-hero spatial-grid" aria-labelledby="artists-title">
       <div className="home-notes artists-hero__note-layer" aria-hidden="true">
         <p className="artists-hero__note">Каждый художник приходит со своим материалом, опытом и способом видеть. Встречаясь, эти практики не становятся одинаковыми.</p>
       </div>

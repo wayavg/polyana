@@ -91,7 +91,7 @@
 /* A right-aligned card with a long caption may fill its nominal top
    cell in a narrow, shallow window. The full note returns to the guaranteed
    empty gap in that view; the art and its caption keep their positions. */
-@media (min-width: 701px) and (max-width: 1000px) and (max-height: 470px) {
+@media (min-width: 701px) and (max-width: 1000px) and (max-height: 520px) {
   .folio--catalog .catalog-ink-column--band {
     grid-column: var(--ink-band-gap);
     grid-row: 2 / span 4;

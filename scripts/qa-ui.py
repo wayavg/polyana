@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         page.evaluate("document.fonts.ready")
     def check(expected, label):
         assert expected, label
-    routes = {"/":"x", "/works":"x", "/artists":"x", "/events":"x", "/events/non-places":"x", "/events/paradise":"x", "/about":"y", "/artists/anna-goncharova":"y", "/works/light":"y"}
+    routes = {"/":"x", "/works":"x", "/artists":"fit", "/events":"x", "/events/non-places":"x", "/events/paradise":"x", "/about":"y", "/artists/anna-goncharova":"y", "/works/light":"y"}
     for width,height in [(1440,800),(390,844)]:
         page.set_viewport_size({"width":width,"height":height})
         for route,axis in routes.items():
@@ -27,8 +27,21 @@ with sync_playwright() as pw:
             page.wait_for_timeout(100)
             dims = page.evaluate("""() => {let e=document.querySelector('.home-scroll,.folio-rail');return [document.documentElement.scrollWidth,document.documentElement.scrollHeight,e?e.scrollWidth-e.clientWidth:0,e?e.scrollHeight-e.clientHeight:0,!!document.querySelector('h1'),Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).length]}""")
             check(dims[0]<=width+1 and dims[4] and dims[5]==0,(route,width,dims))
-            if axis=="x" and width>700: check(dims[1]<=height+2 and dims[2]>50,(route,width,dims))
+            if axis=="fit" and width>=1240:
+                check(dims[1]<=height+2 and dims[2]<=1,(route,width,dims))
+                expect(page.locator(".artists-hero__work")).to_have_count(5)
+                expect(page.locator(".folio--artists .folio-topline:visible")).to_have_count(0)
+            elif axis=="x" and width>700: check(dims[1]<=height+2 and dims[2]>50,(route,width,dims))
             else: check(dims[1]>height+50 and dims[2]<=2,(route,width,dims))
+    for width in (1024, 1240):
+        page.set_viewport_size({"width":width,"height":620})
+        goto("/artists")
+        assembly=page.locator(".artists-hero")
+        expect(assembly.locator(".artists-hero__work")).to_have_count(5)
+        rail=page.locator(".folio--artists .folio-rail")
+        has_rail=rail.evaluate("e=>e.scrollWidth-e.clientWidth>1")
+        check(has_rail==(width<1240),("artist catalogue breakpoint",width,has_rail))
+    page.set_viewport_size({"width":390,"height":844})
     # The mobile handwriting uses the two edge columns without changing the desktop composition.
     goto("/")
     notes = page.locator('.home-notes[aria-hidden="true"] p:visible')
@@ -91,12 +104,17 @@ with sync_playwright() as pw:
     idle = sample.evaluate("""e => [e.offsetWidth, getComputedStyle(e).borderRadius,
       getComputedStyle(e).backgroundColor, getComputedStyle(e).opacity]""")
     sample.hover()
-    page.wait_for_function("""() => [...document.querySelectorAll('.catalog-chip:hover .catalog-chip__hanger')]
-      .some(e => e.clientWidth >= 19)""")
+    page.wait_for_function("""({chip, width}) => chip.matches(':hover') &&
+      chip.querySelector('.catalog-chip__hanger').clientWidth >= 19 && chip.offsetWidth >= width + 25""",
+      arg={"chip": sample.element_handle(), "width": idle[0]})
     hovered = sample.evaluate("""e => [e.offsetWidth, getComputedStyle(e).borderRadius,
       getComputedStyle(e).backgroundColor, getComputedStyle(e).opacity]""")
     check(hovered[0]-idle[0]>=25 and idle[1]=="0px" and hovered[1:]==idle[1:],
           "square filter chip expands without changing opacity or fill")
+    page.mouse.move(900, 380)
+    first_title = catalog.locator(".artwork-card__title-row a").first
+    first_title.hover()
+    expect(first_title).to_have_css("text-decoration-line", "none")
     page.mouse.move(900, 380)
     first_card, second_card = [catalog.locator(".artwork-card").nth(i).bounding_box() for i in range(2)]
     check(catalog.locator(".folio-index:visible").count() == 0, "no desktop catalogue numbering")

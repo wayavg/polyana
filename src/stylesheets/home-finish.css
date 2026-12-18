@@ -73,8 +73,8 @@
   }
 }
 @media (min-width: 701px) and (max-height: 450px) {
-  :is(.home-address-screen, .home-artist-screen--1) > .home-notes p[data-note-span='2'] {
-    --note-slot-bottom: 8px;
+  .home-scroll > :is(.home-address-screen, .home-artist-screen--1) > .home-notes p[data-note-span='2'] {
+    --note-slot-bottom: 12px;
     font-size: clamp(10px, 2.85dvh, 12px);
     line-height: 1.16;
   }

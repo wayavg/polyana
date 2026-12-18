@@ -47,7 +47,10 @@ export function findCatalogInkColumns(works, trackCount) {
     // The foundry fragments read as a single note. Above a lower-anchored
     // work, continue the paragraph into its free top cell rather than
     // breaking the text into two narrow stacks next to the work.
-    if (storyIndex === 1 && [column, column - 1].some(start =>
+    // Sparse cuts and the terminal gap keep their whole empty column:
+    // a right-aligned card with a long caption may grow into its top cell.
+    const borrowTop = works.length > 3 && column < trackCount
+    if (storyIndex === 1 && borrowTop && [column, column - 1].some(start =>
       reserve(start, firstArtRow, 2, 1, { storyIndex, band: true, gapColumn: column }))) {
       reserve(column, firstArtRow + 1, 1, 3, { margin: true, bandCompanion: true })
       continue

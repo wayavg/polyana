@@ -1,8 +1,10 @@
-/* T05's first composition. Keep the four artworks on their own tracks;
-   the folded canvas continues beyond the right edge of the first viewport. */
+/* The artists' collection shares the homepage's four-track canvas.
+   Keep the compact menu; the catalogue no longer repeats its wordmark. */
+.folio--artists > .folio-topline { display: none; }
 .folio--artists .artists-hero {
-  --artists-name-size: clamp(20px, 2.4vw, 36px);
-  --artists-name-gap: clamp(8px, 2.2dvh, 24px);
+  --artists-heading-size: clamp(42px, 5.56vw, var(--type-h1-size));
+  --artists-name-size: clamp(20px, 2.25vw, 36px);
+  --artists-name-gap: clamp(8px, 1.65dvh, 18px);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -12,17 +14,16 @@
   position: relative;
   z-index: 1;
   align-self: start;
-  font-size: clamp(42px, 5.56vw, 80px);
+  font-size: var(--artists-heading-size);
   line-height: .8;
 }
 .folio--artists .artists-hero__note-layer { z-index: -1; }
 .folio--artists .artists-hero__note {
   position: absolute;
   inset-block-start: 9%;
-  /* One continuous passage across two tracks of the desktop site grid.
-     Keep the composition’s original right edge inside the wider stage. */
-  inset-inline-end: 19.9%;
-  width: calc((100vw - 2 * var(--grid-margin-x) - var(--grid-column-gap)) / 2);
+  /* One continuous passage across the canvas’s middle two tracks. */
+  inset-inline-start: calc(var(--grid-margin-x) + var(--artist-track-width) + var(--grid-column-gap));
+  width: calc(2 * var(--artist-track-width) + var(--grid-column-gap));
   font: 400 clamp(18px, 3.26vw, 47px)/.98 'Polyana Podpod', cursive;
   text-align: right;
   text-transform: lowercase;
@@ -41,6 +42,7 @@
 .folio--artists .artists-hero__work--circles { --artist-image-aspect: 260 / 322; }
 .folio--artists .artists-hero__work--tender-age { --artist-image-aspect: 201.24 / 306.023; }
 .folio--artists .artists-hero__work--boots { --artist-image-aspect: 330 / 312; }
+.folio--artists .artists-hero__work--creature { --artist-image-aspect: 312 / 619; }
 .folio--artists .artists-hero__control {
   display: block;
   position: relative;
@@ -84,14 +86,14 @@
 .folio--artists .artists-hero__control:focus-visible { outline-offset: -2px; }
 .folio--artists .artists-hero__control:focus-visible .artists-hero__name,
 .folio--artists .artists-hero__work[data-revealed='true'] .artists-hero__name {
-  clip-path: inset(-3px);
+  clip-path: inset(-.35em -.18em);
   opacity: 1;
   transform: none;
 }
 .folio--artists .artists-hero__control:focus-visible .artists-hero__name { transition: none; }
 @media (hover: hover) {
   .folio--artists .artists-hero__work:hover .artists-hero__name {
-    clip-path: inset(-3px);
+    clip-path: inset(-.35em -.18em);
     opacity: 1;
     transform: none;
   }
@@ -99,35 +101,56 @@
 
 @media (min-width: 701px) {
   .folio--artists .artists-hero {
-    width: 116%;
+    --artist-track-width: calc((100% - 2 * var(--grid-margin-x) - 3 * var(--grid-column-gap)) / 4);
+    --artist-row-height: calc((100dvh - 2 * var(--grid-margin-y) - 3 * var(--grid-row-gap)) / 4);
+    --artist-caption-height: calc(1.1 * var(--artists-name-size) + var(--artists-name-gap) + 10px);
+    --artist-image-limit: calc(2 * var(--artist-row-height) + var(--grid-row-gap) - var(--artist-caption-height));
+    width: 100%;
+    min-width: 1120px;
     height: 100%;
-    padding-block-end: 10px;
-    /* Fractions follow the artwork edges on Figma’s 1440px grid. */
-    grid-template-columns: minmax(0, 351fr) minmax(0, 28fr) minmax(0, 140fr) minmax(0, 33fr)
-      minmax(0, 38fr) minmax(0, 260fr) minmax(0, 260fr) minmax(0, 330fr);
-    grid-template-rows: minmax(0, 14fr) minmax(0, 3fr) minmax(0, 12fr)
-      minmax(0, 7fr) minmax(0, 25fr) minmax(0, 39fr);
   }
-  .folio--artists .artists-hero__heading { grid-area: 2 / 4 / 4 / 8; }
-  .folio--artists .artists-hero__name { white-space: nowrap; }
-  .folio--artists .artists-hero__work { width: min(100%, calc(var(--artist-image-height) * var(--artist-image-aspect))); }
+  .folio--artists .artists-hero__heading { grid-area: 2 / 2 / 3 / 4; }
+  .folio--artists .artists-hero__name { line-height: 1.1; white-space: nowrap; }
+  .folio--artists .artists-hero__image-frame {
+    width: min(100%, calc(var(--artist-image-height) * var(--artist-image-aspect)));
+  }
   .folio--artists .artists-hero__work--anima {
-    grid-area: 5 / 1 / -1 / 3;
-    --artist-image-height: 29dvh;
-    /* Keep a visible seam where the cutout passes the lower paper work. */
-    max-width: calc(100% * 351 / 379 - clamp(12px, 1vw, 18px));
+    grid-area: 3 / 1 / 5 / 2;
+    --artist-image-height: min(29dvh, var(--artist-image-limit));
   }
-  .folio--artists .artists-hero__work--circles { grid-area: 4 / 6 / -1 / 7; --artist-image-height: 37dvh; }
+  .folio--artists .artists-hero__work--circles {
+    grid-area: 2 / 3 / 5 / 4;
+    /* Keep room for the display face where the heading reaches into track 3. */
+    --artist-top-offset: calc(1.16 * var(--artists-heading-size) + 8px);
+    --artist-image-height: min(35dvh, calc(3 * var(--artist-row-height) + 2 * var(--grid-row-gap)
+      - var(--artist-caption-height) - var(--artist-top-offset)));
+    margin-block-start: var(--artist-top-offset);
+  }
   .folio--artists .artists-hero__work--tender-age {
-    grid-area: 6 / 2 / -1 / 5;
-    --artist-image-height: min(32dvh, calc(39dvh - var(--artists-name-size) - var(--artists-name-gap) - 8px));
+    grid-area: 3 / 2 / 5 / 3;
+    --artist-image-height: min(31dvh, var(--artist-image-limit));
+    align-self: end;
   }
-  .folio--artists .artists-hero__work--boots { grid-area: 3 / 8 / -1 / 9; --artist-image-height: 34dvh; }
+  .folio--artists .artists-hero__work--boots {
+    grid-area: 1 / 4 / 3 / 5;
+    --artist-top-offset: clamp(18px, 8dvh, 68px);
+    --artist-image-height: min(32dvh, calc(var(--artist-image-limit) - var(--artist-top-offset)));
+    margin-block-start: var(--artist-top-offset);
+  }
+  .folio--artists .artists-hero__work--creature {
+    grid-area: 3 / 4 / 5 / 5;
+    --artist-image-height: min(35dvh, var(--artist-image-limit));
+    align-self: end;
+  }
+  .folio--artists .artists-hero__work--creature .artists-hero__image-frame { margin-inline-start: auto; }
+  .folio--artists .artists-hero__work--creature .artists-hero__name { text-align: end; }
 }
 
 @media (max-width: 700px) {
   .folio--artists .artists-hero {
     grid-template-columns: var(--mobile-grid);
+    grid-template-rows: none;
+    padding: 0;
     gap: clamp(56px, 15svh, 120px) 0;
   }
   .folio--artists .artists-hero__heading {
@@ -138,6 +161,6 @@
   .folio--artists .artists-hero__note-layer { display: none; }
   .folio--artists .artists-hero__work--anima { grid-column: 1 / -1; }
   .folio--artists :is(.artists-hero__work--circles,.artists-hero__work--boots) { grid-column: 2 / span 2; }
-  .folio--artists .artists-hero__work--tender-age { grid-column: 1 / span 2; }
+  .folio--artists :is(.artists-hero__work--tender-age,.artists-hero__work--creature) { grid-column: 1 / span 2; }
   .folio--artists .artists-hero__name { padding-inline: var(--mobile-inset); font-size: clamp(25px, 6.4vw, 36px); }
 }
