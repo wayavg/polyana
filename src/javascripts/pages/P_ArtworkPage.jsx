@@ -26,7 +26,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
         <p className="doc-lead">{author ? <Link to={paths.artist(author.id)}>{author.name}</Link> : artwork.artist}</p>
         <dl className="folio-facts">{artwork.medium && <div><dt>Материал</dt><dd>{artwork.medium}</dd></div>}
           {artwork.dimensions && <div><dt>Размер</dt><dd>{artwork.isDemo && '≈ '}{artwork.dimensions}</dd></div>}
-          <div><dt>Стоимость</dt><dd>{formatArtworkPrice(artwork.price, artwork.isDemo)}</dd></div></dl>
+          <div><dt>Стоимость</dt><dd>{formatArtworkPrice(artwork.price)}</dd></div></dl>
         <A_CTAButton onClick={()=>setDialog(true)}>Уточнить приобретение</A_CTAButton>
         <p className="folio-small">{artwork.availability || 'Наличие и условия приобретения уточняются.'}</p>
       </div>

@@ -6,8 +6,8 @@ export const formatRuble = (value) =>
     .format(value)
     .replace(/\u00a0/g, ' ') + ' ₽'
 
-export const formatArtworkPrice = (price, isDemo = false) =>
-  Number.isFinite(price) ? (isDemo ? '≈ ' : '') + formatRuble(price) : 'По запросу'
+export const formatArtworkPrice = (price) =>
+  Number.isFinite(price) ? formatRuble(price) : 'По запросу'
 
 export default function M_PriceDisplay({ price, note, compact = false, isDemo = false }) {
   return (
@@ -17,7 +17,7 @@ export default function M_PriceDisplay({ price, note, compact = false, isDemo = 
         as="p"
         variant={compact ? 'h2' : 'h1'}
       >
-        {formatArtworkPrice(price, isDemo)}
+        {formatArtworkPrice(price)}
       </A_Typography>
       {note && <A_Typography variant="caption">{note}</A_Typography>}
     </div>

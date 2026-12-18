@@ -8,7 +8,7 @@ import { paths } from '../router/paths.js'
 // Figma 686:3416 — shared caption with default and hover states.
 // The parent chooses the card's position in the spatial grid.
 export default function M_ArtworkCard({ artwork, className = '', artworkHref, onPurchase }) {
-  const price = artwork.priceLabel || formatArtworkPrice(artwork.price, artwork.isDemo)
+  const price = artwork.priceLabel || formatArtworkPrice(artwork.price)
   const image = artwork.image ? (
     <img className="artwork-card__image" src={artwork.image} alt={artwork.title} />
   ) : (

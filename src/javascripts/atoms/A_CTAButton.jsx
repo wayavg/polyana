@@ -16,7 +16,7 @@ export default function A_CTAButton({
       </A_Typography>
       {showPictogram && (
         <span className="a-cta__icon" aria-hidden="true">
-          <img src={enterPictogram} alt="" width={56} height={27} />
+          <img src={enterPictogram} alt="" width={57} height={32} />
         </span>
       )}
     </Tag>
