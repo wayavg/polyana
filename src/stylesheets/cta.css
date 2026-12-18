@@ -33,10 +33,12 @@
   width: 0;
   height: var(--cta-icon-height);
   margin-inline-start: 0;
+  margin-inline-end: 0;
   overflow: hidden;
   pointer-events: none;
   transition: width var(--motion-cta) var(--motion-roll-up),
-    margin-inline-start var(--motion-cta) var(--motion-roll-up);
+    margin-inline-start var(--motion-cta) var(--motion-roll-up),
+    margin-inline-end var(--motion-cta) var(--motion-roll-up);
 }
 .a-cta__icon img {
   display: block;
@@ -51,6 +53,7 @@
   .a-cta:not(:disabled):hover .a-cta__icon {
     width: var(--cta-icon-width);
     margin-inline-start: var(--cta-gap);
+    margin-inline-end: -2px;
   }
   .a-cta:not(:disabled):hover .a-cta__icon img {
     opacity: 1;
@@ -60,6 +63,7 @@
 .a-cta:not(:disabled):is(:focus-visible, :active) .a-cta__icon {
   width: var(--cta-icon-width);
   margin-inline-start: var(--cta-gap);
+  margin-inline-end: -2px;
 }
 .a-cta:not(:disabled):is(:focus-visible, :active) .a-cta__icon img {
   opacity: 1;
