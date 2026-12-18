@@ -22,7 +22,7 @@
 
   /* Keep the same grid and menu placement as the home page. The toolbar is
      out of flow so neither its content nor its overflow moves the menu. */
-  .folio--catalog .home-fixed-menu > .catalog-toolbar {
+  :is(.folio--catalog, .folio--events) .home-fixed-menu > .catalog-toolbar {
     position: absolute;
     inset-block-start: 0;
     /* Start near the closed menu; its expanded panel stacks above the strip. */
@@ -40,7 +40,7 @@
     scrollbar-color: #9c978a transparent;
     background: var(--paper);
   }
-  .folio--catalog .catalog-filters-desktop {
+  :is(.folio--catalog, .folio--events) .catalog-filters-desktop {
     display: flex;
     align-items: center;
     justify-content: start;
@@ -49,8 +49,8 @@
     gap: clamp(22px, 1.8vw, 32px);
     padding: 5px 4px;
   }
-  .folio--catalog .catalog-chip-group { display: flex; align-items: center; gap: 8px; }
-  .folio--catalog .catalog-chip {
+  :is(.folio--catalog, .folio--events) .catalog-chip-group { display: flex; align-items: center; gap: 8px; }
+  :is(.folio--catalog, .folio--events) .catalog-chip {
     --catalog-hanger-size: 20px;
     display: inline-flex;
     align-items: center;
@@ -67,13 +67,13 @@
     white-space: nowrap;
     transition: border-color 140ms ease;
   }
-  .folio--catalog .catalog-chip:hover { border-color: var(--ink); }
-  .folio--catalog .catalog-chip[aria-pressed='true'] {
+  :is(.folio--catalog, .folio--events) .catalog-chip:hover { border-color: var(--ink); }
+  :is(.folio--catalog, .folio--events) .catalog-chip[aria-pressed='true'] {
     border-color: var(--ink);
     background: var(--ink);
     color: var(--paper);
   }
-  .folio--catalog .catalog-chip__hanger {
+  :is(.folio--catalog, .folio--events) .catalog-chip__hanger {
     display: block;
     flex: 0 0 auto;
     width: 0;
@@ -83,25 +83,25 @@
     pointer-events: none;
     transition: width 220ms var(--motion-roll-up), margin-inline-start 220ms var(--motion-roll-up);
   }
-  .folio--catalog .catalog-chip__hanger svg {
+  :is(.folio--catalog, .folio--events) .catalog-chip__hanger svg {
     display: block;
     width: var(--catalog-hanger-size);
     height: var(--catalog-hanger-size);
   }
   @media (hover: hover) {
-    .folio--catalog .catalog-chip:hover > .catalog-chip__hanger {
+    :is(.folio--catalog, .folio--events) .catalog-chip:hover > .catalog-chip__hanger {
       width: var(--catalog-hanger-size);
       margin-inline-start: 8px;
     }
   }
-  .folio--catalog .catalog-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  :is(.folio--catalog, .folio--events) .catalog-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   /* Expand before the toolbar measures a keyboard-focused chip for scrolling. */
-  .folio--catalog .catalog-chip:focus-visible > .catalog-chip__hanger {
+  :is(.folio--catalog, .folio--events) .catalog-chip:focus-visible > .catalog-chip__hanger {
     width: var(--catalog-hanger-size);
     margin-inline-start: 8px;
     transition: none;
   }
-  .folio--catalog .catalog-chip--reset {
+  :is(.folio--catalog, .folio--events) .catalog-chip--reset {
     inline-size: 34px;
     block-size: 34px;
     justify-content: center;
@@ -162,6 +162,6 @@
     padding-block: 4px;
   }
   .folio--catalog .catalog-chip-group { grid-column: 1; justify-self: start; }
-  .folio--catalog .catalog-chip { min-block-size: 30px; padding-block: 4px; }
+  :is(.folio--catalog, .folio--events) .catalog-chip { min-block-size: 30px; padding-block: 4px; }
   .folio--catalog .catalog-chip--reset { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 }

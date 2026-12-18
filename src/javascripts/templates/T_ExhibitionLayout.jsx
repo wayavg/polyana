@@ -16,13 +16,13 @@ export function Signpost({ to, children, className = '' }) {
 export function SectionName({ children }) { return <span className="folio-kicker">{children}</span> }
 export function Intro({ kicker, title, lead, children }) {
   return <header className="folio-intro">
-    <SectionName>{kicker}</SectionName><h1>{title}</h1>
+    {kicker && <SectionName>{kicker}</SectionName>}<h1>{title}</h1>
     <div className="folio-intro__body">{lead && <p>{lead}</p>}{children}</div>
   </header>
 }
 export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
 
-export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false }) {
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false, showTopline = true }) {
   const { ref, layoutRef } = useHorizontalWheel({ enabled: horizontal, acrossLayout: wheelAcrossLayout })
   useNoteParallax(ref, {
     horizontal, refreshKey: resetKey, catalogue: catalogHandwriting
@@ -57,7 +57,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
   return <div ref={layoutRef} className={['folio', horizontal ? 'folio--rail' : 'folio--vertical', className].filter(Boolean).join(' ')} style={style}>
     <a className="folio-skip" href="#folio-main" onClick={e => { e.preventDefault(); document.getElementById('folio-main')?.focus() }}>К содержанию</a>
     <div className="home-fixed-menu spatial-grid"><O_Menu />{toolbar}</div>
-    <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>
+    {showTopline && <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>}
     {horizontal ? <main id="folio-main" ref={ref} className="folio-rail" tabIndex={0} aria-label={title} onKeyDown={keyboard}>{children}</main>
       : <main id="folio-main" ref={ref} className="folio-document" tabIndex={-1}>{children}</main>}
     {horizontal && <div ref={bar} className="folio-position" hidden={!canScroll} aria-hidden="true"><span>листайте вбок</span><i /></div>}

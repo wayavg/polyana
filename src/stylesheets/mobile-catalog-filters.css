@@ -1,16 +1,18 @@
 .mobile-catalog-filters { display: none; }
 
 @media (max-width: 700px) {
-  .folio--catalog {
+  :is(.folio--catalog, .folio--events) {
     --mobile-catalog-menu-slot: calc(max(12px, env(safe-area-inset-top, 0px)) + 44px);
     --mobile-catalog-filter-row: 40px;
     --mobile-catalog-filter-gap: 4px;
     --mobile-catalog-filter-pad: 6px;
-    --mobile-catalog-filter-height: calc(3 * var(--mobile-catalog-filter-row) +
-      2 * var(--mobile-catalog-filter-gap) + 2 * var(--mobile-catalog-filter-pad) + 1px);
+    --mobile-catalog-filter-height: calc(var(--mobile-catalog-filter-rows, 3) * var(--mobile-catalog-filter-row) +
+      (var(--mobile-catalog-filter-rows, 3) - 1) * var(--mobile-catalog-filter-gap) + 2 * var(--mobile-catalog-filter-pad) + 1px);
   }
 
-  .folio--catalog .home-fixed-menu > .mobile-catalog-filters {
+  .folio--events { --mobile-catalog-filter-rows: 1; }
+
+  :is(.folio--catalog, .folio--events) .home-fixed-menu > .mobile-catalog-filters {
     position: absolute;
     inset: var(--mobile-catalog-menu-slot) 0 auto;
     /* O_Menu has z-index 4 and still covers this toolbar when expanded. */
@@ -25,7 +27,7 @@
     pointer-events: auto;
   }
 
-  .folio--catalog .folio-rail {
+  :is(.folio--catalog, .folio--events) .folio-rail {
     padding-block-start: calc(var(--mobile-catalog-menu-slot) + var(--mobile-catalog-filter-height) + 24px);
   }
 
@@ -43,7 +45,7 @@
 
   .mobile-catalog-filters__rail::-webkit-scrollbar { display: none; }
 
-  .folio--catalog .mobile-catalog-filters__chip {
+  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip {
     flex: none;
     min-block-size: 36px;
     border: 1px solid #8e8d88;
@@ -56,18 +58,18 @@
     cursor: pointer;
   }
 
-  .folio--catalog .mobile-catalog-filters__chip[aria-pressed='true'] {
+  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip[aria-pressed='true'] {
     border-color: var(--ink);
     background: var(--ink);
     color: #fff;
   }
 
-  .folio--catalog .mobile-catalog-filters__chip:focus-visible {
+  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
   }
 
-  .folio--catalog .mobile-catalog-filters__chip[aria-pressed='true']:focus-visible {
+  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip[aria-pressed='true']:focus-visible {
     outline-color: #fff;
   }
 
