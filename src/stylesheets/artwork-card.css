@@ -56,15 +56,38 @@
 .artwork-card__title-row a:hover { text-decoration: underline; }
 .artwork-card__author:hover { text-decoration: none; }
 .artwork-card__price { flex: 0 0 auto; }
-/* Reserve the hover button's space so artwork never jumps or shrinks on hover.
-   The price is always reachable on touch; keyboard focus reveals it too. */
+/* Roll down like the compact menu without moving the card or its caption.
+   The price stays visible on touch and opens immediately for keyboard focus. */
 @media (hover: hover) and (pointer: fine) {
-  .artwork-card__price { opacity: 0; pointer-events: none; transition: opacity 140ms ease; }
+  .artwork-card__price {
+    clip-path: inset(0 -5px 100%);
+    pointer-events: none;
+    transition: clip-path var(--motion-menu) var(--motion-roll-up);
+  }
+  .artwork-card__price > * {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--motion-reveal) var(--motion-roll-up),
+      transform var(--motion-reveal) var(--motion-roll-up);
+  }
   .artwork-card:hover .artwork-card__price,
-  .artwork-card:focus-within .artwork-card__price { opacity: 1; pointer-events: auto; }
+  .artwork-card:focus-within .artwork-card__price {
+    clip-path: inset(-5px);
+    pointer-events: auto;
+  }
+  .artwork-card:hover .artwork-card__price > *,
+  .artwork-card:focus-within .artwork-card__price > * {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: var(--motion-menu-content-delay);
+  }
+  .artwork-card:focus-within .artwork-card__price,
+  .artwork-card:focus-within .artwork-card__price > * {
+    transition: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .artwork-card__price { transition: none; }
+  .artwork-card__price, .artwork-card__price > * { transition: none; }
 }
 
 /* Catalogue preview reuses the existing artwork cards. */
