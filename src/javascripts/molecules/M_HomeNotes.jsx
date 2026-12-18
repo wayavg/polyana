@@ -15,11 +15,21 @@ const SLOTS = {
   'home-works-screen--pair': [[24, 53, 48], [24, 74, 25]],
   'home-works-screen--distance': [[0, 3, 48], [0, 27, 48], [0, 54, 48], [49, 3, 48], [49, 27, 48]]
 }
-const NOTE = 'они существуют рядом, сталкиваются и меняют друг друга. общее здесь рождается не из сходства, а из самого процесса. '
+const OPENING = 'они существуют рядом, сталкиваются и меняют друг друга.'
+const CLOSING = 'общее здесь рождается не из сходства, а из самого процесса.'
+const NOTE = OPENING + ' ' + CLOSING
+
+// The shorter, fully written notes leave space for the next row or the
+// bottom of the viewport, rather than hiding half of a repeated paragraph.
+function noteFor(y, width) {
+  if (width <= 25) return 'общее рождается в процессе.'
+  if (width <= 32 || y >= 52) return OPENING
+  return NOTE
+}
 export default function M_HomeNotes({ screen }) {
   const key = screen.split(' ').reverse().find(name => SLOTS[name])
   if (!key) return null
   return <div className="home-notes" aria-hidden="true">
-    {SLOTS[key].map(([x, y, width], i) => <p key={i} style={{ left: x + '%', top: y + '%', width: width + '%' }}>{NOTE.repeat(2)}</p>)}
+    {SLOTS[key].map(([x, y, width], i) => <p key={i} style={{ left: x + '%', top: y + '%', width: width + '%' }}>{noteFor(y, width)}</p>)}
   </div>
 }

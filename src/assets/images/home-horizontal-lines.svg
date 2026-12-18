@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 823" preserveAspectRatio="none">
+  <!-- One seamless slice of Figma 687:4450; original color, spacing and vertical blur. -->
+  <defs>
+    <filter id="soft-ruling" x="0" y="0" width="1440" height="823" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0 5.5"/>
+    </filter>
+  </defs>
+  <path d="M0 11.5h1440 M0 44.8333h1440 M0 78.1667h1440 M0 111.5h1440 M0 144.833h1440 M0 178.167h1440 M0 211.5h1440 M0 244.833h1440 M0 278.167h1440 M0 311.5h1440 M0 344.833h1440 M0 378.167h1440 M0 411.5h1440 M0 444.833h1440 M0 478.167h1440 M0 511.5h1440 M0 544.833h1440 M0 578.167h1440 M0 611.5h1440 M0 644.833h1440 M0 678.167h1440 M0 711.5h1440 M0 744.833h1440 M0 778.167h1440 M0 811.5h1440" fill="none" stroke="#BDBDBD" filter="url(#soft-ruling)"/>
+</svg>
