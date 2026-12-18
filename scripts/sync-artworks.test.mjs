@@ -37,7 +37,7 @@ test('rejects empty records, duplicate slugs, missing/ambiguous images, invalid 
   assert.throws(() => normalizeRecords([record('poliana-light', 1, { [FIELDS.title]: '' })], ['light.png']), /Название/)
 })
 
-test('requests only six public fields by ID and follows pagination', async () => {
+test('requests only the public fields by ID and follows pagination', async () => {
   const requests = []
   const first = record('poliana-light', 1)
   const second = record('poliana-the-room', 2)
@@ -60,4 +60,25 @@ test('fails closed on unauthorized responses and pagination loops', async () => 
   await assert.rejects(() => fetchRecords('fake-test-token', async () => ({
     ok: true, json: async () => ({ records: [], offset: 'loop' })
   })), /repeated Airtable pagination/)
+})
+
+test('includes optional draft details; blank prices mean on request', () => {
+  const values = {
+    [FIELDS.description]: 'Черновой текст',
+    [FIELDS.dimensions]: '30 × 40 см',
+    [FIELDS.availability]: 'Уточняется',
+    [FIELDS.isDemo]: true
+  }
+  const [priced, onRequest] = normalizeRecords([
+    record('poliana-light', 1, { ...values, [FIELDS.price]: 37000 }),
+    record('poliana-the-room', 2, { ...values, [FIELDS.price]: null })
+  ], ['light.png', 'the-room.jpg'])
+  assert.equal(priced.price, 37000)
+  assert.equal(priced.isDemo, true)
+  assert.equal(priced.description, 'Черновой текст')
+  assert.equal(priced.dimensions, '30 × 40 см')
+  assert.equal(priced.availability, 'Уточняется')
+  assert.equal(onRequest.price, undefined)
+  assert.throws(() => normalizeRecords([record('poliana-light', 1, { [FIELDS.price]: -1 })], ['light.png']), /Цена/)
+  assert.equal(normalizeRecords([record('poliana-light', 1, { [FIELDS.isDemo]: false })], ['light.png'])[0].isDemo, undefined)
 })

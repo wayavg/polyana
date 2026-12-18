@@ -19,21 +19,13 @@ const NON_PLACES = {
   exhibitionImage
 }
 
-// Retain previously established catalogue details that aren't in Airtable yet.
+// Exhibition relationships and editorial categories remain in code.
+// The descriptive and purchase fields now come directly from Airtable.
 const DETAILS_BY_SLUG = {
-  'poliana-light': {
-    ...NON_PLACES,
-    category: 'ЖИВОПИСЬ',
-    dimensions: '70 × 45 см',
-    price: 37000,
-    currency: 'RUB',
-    availability: 'Наличие и условия уточняются',
-    description: 'Light — живописная работа Анны Гончаровой, созданная в 2025 году. Произведение представлено в каталоге персональной выставки NON-PLACES, проходившей в «Поляне» в 2026 году.'
-  },
-  'poliana-the-room': { ...NON_PLACES, dimensions: '80 × 80 см' },
-  'poliana-movement': { ...NON_PLACES, dimensions: '80 × 120 см' },
-  'poliana-perspective': { ...NON_PLACES, dimensions: '85 × 100 см' },
-  'poliana-transition': { price: 100000, currency: 'RUB' }
+  'poliana-light': { ...NON_PLACES, category: 'ЖИВОПИСЬ' },
+  'poliana-the-room': NON_PLACES,
+  'poliana-movement': NON_PLACES,
+  'poliana-perspective': NON_PLACES
 }
 
 export const ARTWORKS = [...AIRTABLE_ARTWORKS]

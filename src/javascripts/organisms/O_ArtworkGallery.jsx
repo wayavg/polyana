@@ -45,7 +45,7 @@ export default function O_ArtworkGallery({ artworks }) {
             <A_Typography variant="small">
               {artwork.artist} · {artwork.year}
               <br />
-              {artwork.medium} · {artwork.dimensions}
+              {[artwork.medium, artwork.dimensions && (artwork.isDemo ? '≈ ' : '') + artwork.dimensions].filter(Boolean).join(' · ')}
             </A_Typography>
             <A_TextLink to={`/works/${artwork.id}`}>СМОТРЕТЬ РАБОТУ</A_TextLink>
           </div>

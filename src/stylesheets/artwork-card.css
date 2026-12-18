@@ -78,6 +78,12 @@
   max-width: 720px;
   margin: 24px 0 48px;
 }
+.catalog-artwork-detail__metadata {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  max-width: 560px;
+}
 .catalog-artwork-detail .artwork-card__image {
   aspect-ratio: auto;
   max-height: 75vh;

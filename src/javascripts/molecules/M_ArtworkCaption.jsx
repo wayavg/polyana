@@ -5,7 +5,7 @@ export default function M_ArtworkCaption({ artwork }) {
   return (
     <A_Typography variant="small">
       {artwork.artist}. {artwork.title}, {artwork.year}. {artwork.medium},{' '}
-      {artwork.dimensions}
+      {artwork.dimensions && (artwork.isDemo ? '≈ ' : '') + artwork.dimensions}
     </A_Typography>
   )
 }

@@ -15,6 +15,7 @@ export default function O_PurchasePanel({ artwork, onInquiry }) {
       </div>
       <M_PriceDisplay
         price={artwork.price}
+        isDemo={artwork.isDemo}
         note={artwork.availability}
       />
       <A_Button
