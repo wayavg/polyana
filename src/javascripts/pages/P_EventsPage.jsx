@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-import T_ExhibitionLayout, { Intro } from '../templates/T_ExhibitionLayout.jsx'
+import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_StairScroll from '../atoms/A_StairScroll.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
+import O_EventInk from '../organisms/O_EventInk.jsx'
 import O_ExhibitionArchive from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import { ARTISTS } from '../data/artists.js'
@@ -33,25 +34,26 @@ export default function P_EventsPage() {
     return () => cancelAnimationFrame(frame)
   }, [requested, location.key])
 
-  function continueDown() {
-    // At wide widths the current poster already shares the opening screen.
-    const stacked = window.matchMedia('(max-width: 920px)').matches
-    const target = destinations.current[stacked ? 'current' : 'upcoming']
+  function enterStock() {
+    const target = destinations.current.past
     if (!target) return
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.querySelector('a.event-card')?.focus({ preventScroll: true })
+    target.querySelector('h2')?.focus({ preventScroll: true })
     target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' })
   }
 
-  return <T_ExhibitionLayout title="События" className="folio--events" showTopline={false} footer={<O_HomeFooter />}>
-    <Intro title={<>выставки<br/>и проекты</>} lead="От персональных выставок до встреч и совместных проектов. Здесь то, что происходит на Поляне.">
-      <span className="folio-small">Проектов: {PROGRAMME.length}</span>
-      <A_StairScroll onClick={continueDown} />
-    </Intro>
+  return <T_ExhibitionLayout title="События" className="folio--events" showTopline={false} catalogHandwriting footer={<O_HomeFooter />}>
+    <O_EventInk />
+    <header className="folio-intro"><h1>выставки<br/>и проекты</h1></header>
     {featured.map(event => <section key={event.id} ref={el => { destinations.current[event.state] = el }}
       aria-label={EVENT_STATES[event.state]} className={'folio-leaf event-leaf event-leaf--' + event.state}>
       <M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)} statusLabel={programmeLabel(event)} />
     </section>)}
-    {archive.length > 0 && <O_ExhibitionArchive events={archive} sectionRef={el => { destinations.current.past = el }} />}
+    {archive.length > 0 && <>
+      <div className="event-stock-cue">
+        <A_StairScroll onClick={enterStock} label="Спуститься на склад" controls="events-stock" />
+      </div>
+      <O_ExhibitionArchive events={archive} sectionRef={el => { destinations.current.past = el }} />
+    </>}
   </T_ExhibitionLayout>
 }

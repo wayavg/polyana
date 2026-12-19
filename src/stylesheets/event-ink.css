@@ -1,0 +1,87 @@
+/* Absolutely positioned over the same tracks as the programme. They never
+   create a grid item in flow or change where a poster, case or link lands. */
+.folio--events .folio-document { isolation: isolate; }
+
+.folio--events .event-ink {
+  z-index: -1;
+  display: block;
+  grid-column: 1 / -1;
+  overflow: clip;
+  overflow-anchor: none;
+  pointer-events: none;
+}
+
+.folio--events .event-ink--opening { grid-row: 1 / 2; }
+.folio--events .event-ink--upcoming { grid-row: 2 / 4; }
+.folio--events .event-ink--stock { grid-row: 5 / 6; }
+.folio--events .folio-document:not(:has(#events-stock)) .event-ink--stock { display: none; }
+
+.folio--events .event-ink p {
+  inset-inline: max(4px, var(--ink-inset, 4px)) auto;
+  inset-block-start: var(--ink-top);
+  inline-size: calc((100% - var(--programme-gap, 24px)) / 2 - 8px);
+  font-size: clamp(16px, min(1.75vw, 3.2svh), 27px);
+  color: #777;
+  opacity: .43;
+  filter: blur(1.6px);
+}
+
+.folio--events .event-ink p[data-note-voice='secondary'] {
+  opacity: .36;
+  filter: blur(2.4px);
+}
+
+.folio--events .event-ink--opening [data-note-slot='1'] { --ink-top: 30%; }
+.folio--events .event-ink--opening [data-note-slot='2'] { --ink-top: 82%; }
+
+.folio--events .event-ink--upcoming p {
+  inset-inline: auto 4px;
+  --ink-top: 38%;
+}
+.folio--events .event-ink--upcoming [data-note-slot='2'] { --ink-top: 63%; }
+.folio--events .event-ink--upcoming [data-note-slot='3'] { --ink-top: 83%; }
+
+.folio--events .event-ink--stock [data-note-slot='1'] {
+  --ink-top: 28%;
+  inset-inline: auto 4px;
+}
+.folio--events .event-ink--stock [data-note-slot='2'] { --ink-top: 72%; }
+
+.folio--events .event-ink__narrow-copy { display: none; }
+
+/* Short, full-bleed writing measures for the stacked programme. The cards
+   paint over the ink if they meet; the gaps are allowed to stay off-centre. */
+@media (max-width: 920px) {
+  .folio--events .event-ink--opening { grid-row: 1 / 3; }
+  .folio--events .event-ink--upcoming { grid-row: 3 / 5; }
+  .folio--events .event-ink [data-note-desktop-only] { display: none; }
+  .folio--events .event-ink__wide-copy { display: none; }
+  .folio--events .event-ink__narrow-copy { display: inline; }
+  .folio--events .event-ink--opening [data-note-slot='1'] {
+    --ink-top: calc(132px + 17svh);
+    inset-inline: auto 4px;
+    text-align: end;
+  }
+  .folio--events .event-ink--opening [data-note-slot='2'] { --ink-top: calc(132px + 29svh); }
+  .folio--events .event-ink--upcoming [data-note-slot='1'] {
+    --ink-top: 14svh;
+    text-align: end;
+  }
+  .folio--events .event-ink--upcoming [data-note-slot='2'] {
+    --ink-top: 87%;
+    inset-inline: 4px auto;
+  }
+  .folio--events .event-ink--stock [data-note-slot='1'] { text-align: end; }
+}
+
+@media (max-width: 700px) {
+  .folio--events .event-ink p {
+    inline-size: calc(100% * 2 / 3);
+    font-size: clamp(17px, 4.65vw, 23px);
+  }
+  .folio--events .event-ink--opening [data-note-slot='1'],
+  .folio--events .event-ink--upcoming [data-note-slot='1'],
+  .folio--events .event-ink--stock [data-note-slot='1'] { inset-inline: auto 0; }
+  .folio--events .event-ink--opening [data-note-slot='2'],
+  .folio--events .event-ink--upcoming [data-note-slot='2'] { inset-inline: 0 auto; }
+}

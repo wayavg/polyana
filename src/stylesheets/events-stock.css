@@ -1,3 +1,31 @@
+/* A centered stair sign marks the transition without becoming part of the
+   stockroom viewport. Its animation still respects reduced motion. */
+.folio--events .event-stock-cue {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(124px, 23svh, 215px);
+}
+.folio--events .event-stock-cue .stair-scroll {
+  --stock-cue-icon: clamp(60px, 6vw, 92px);
+  place-self: center;
+  inline-size: calc(var(--stock-cue-icon) + 2px);
+  block-size: calc(var(--stock-cue-icon) + 2px);
+}
+.folio--events .event-stock-cue .stair-scroll > svg {
+  inline-size: var(--stock-cue-icon);
+  block-size: var(--stock-cue-icon);
+}
+.folio--events .event-archive .event-archive__heading {
+  margin-inline-start: 0;
+  text-align: center;
+}
+.folio--events .event-archive .event-archive__heading:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  align-self: center;
+}
+
 /* The stockroom is a pause between the programme and its contact page.
    Keep the top inset inside the rack, not in scroll-margin: an incoming
    link should frame the boxes, never the trailing edge of the poster. */
@@ -9,12 +37,14 @@
 .folio--events .event-archive > .event-archive__rack {
   min-block-size: 100vh;
   min-block-size: 100svh;
+  gap: clamp(64px, 12svh, 140px);
   padding-block: clamp(88px, 17svh, 200px) clamp(36px, 9svh, 110px);
 }
 /* On short landscape displays, keep the shelf legible without trapping
    movement. Where boxes wrap, the rack can grow taller than a screen. */
 @media (max-height: 520px) {
   .folio--events .event-archive > .event-archive__rack {
+    gap: clamp(48px, 11svh, 58px);
     padding-block: 104px 20px;
   }
 }

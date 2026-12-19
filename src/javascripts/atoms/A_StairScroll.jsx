@@ -11,9 +11,9 @@ const poses = [
   { arms: 'M20.5 12.5 16.1 15.1 16.7 18.3 M22.5 13.5 25 15.9 27.1 16.7', legs: 'M20 19 20.4 24.5 21.3 28.2 M21 19 24 23 20.6 26.3' }
 ]
 
-export default function A_StairScroll({ onClick, label = 'Дальше по странице' }) {
+export default function A_StairScroll({ onClick, label = 'Дальше по странице', controls }) {
   return (
-    <button className="stair-scroll" type="button" onClick={onClick} aria-label={label} title={label}>
+    <button className="stair-scroll" type="button" onClick={onClick} aria-label={label} aria-controls={controls} title={label}>
       <svg viewBox="0 0 42 42" aria-hidden="true" focusable="false">
         <rect x="1" y="1" width="40" height="40" rx="1" fill="white" stroke="currentColor" strokeWidth="2"/>
         <svg x="4" y="3" width="34" height="35" viewBox="4 3 34 35" overflow="hidden">

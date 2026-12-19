@@ -215,14 +215,24 @@ with sync_playwright() as pw:
         heights = posters.evaluate_all("cards => cards.map(card => card.getBoundingClientRect().height)")
         check(len(heights) == 2 and all(abs(value - height) < 2 for value in heights),
               ("featured posters fill one screen each", width, height, heights))
+        expect(events.locator(".folio-intro").get_by_role("heading", level=1)).to_be_visible()
+        expect(events.locator(".folio-intro__body")).to_have_count(0)
         if width >= 1240:
-            check(abs(posters.first.bounding_box()["y"]) < 2, "first poster starts at top of desktop screen")
-        events.get_by_role("button", name="Дальше по странице").click()
-        selector = ".event-leaf--upcoming" if width >= 1240 else ".event-leaf--current"
-        page.wait_for_function(
-            "selector => Math.abs(document.querySelector(selector).getBoundingClientRect().top) < 2",
-            arg=selector,
-        )
+            current, upcoming = posters.first.bounding_box(), posters.last.bounding_box()
+            check(abs(current["y"]) < 2, "first poster starts at top of desktop screen")
+            check(abs(upcoming["y"] - height * .75) < 2 and upcoming["x"] < current["x"],
+                  "upcoming poster peeks one grid row into the opening screen")
+        stair = events.locator(".event-stock-cue").get_by_role("button", name="Спуститься на склад")
+        expect(stair).to_have_attribute("aria-controls", "events-stock")
+        stair.click()
+        page.wait_for_function("() => Math.abs(document.querySelector('#events-stock').getBoundingClientRect().top) < 2")
+        heading = archive.get_by_role("heading", name="Склад")
+        expect(heading).to_be_focused()
+        title_box = heading.bounding_box()
+        shelf_box = archive.locator(".event-archive__shelf").first.bounding_box()
+        check(abs(title_box["x"] + title_box["width"] / 2 - width / 2) < 2
+              and shelf_box["y"] - title_box["y"] - title_box["height"] >= 64,
+              "stock title is centered and has more space above the boxes")
         goto("/events?status=past")
         page.wait_for_function("() => Math.abs(document.querySelector('#events-stock').getBoundingClientRect().top) < 2")
         footer = events.locator("footer.home-footer-screen")

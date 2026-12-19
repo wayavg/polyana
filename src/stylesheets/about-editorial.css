@@ -222,7 +222,10 @@
   position: absolute;
   z-index: 0;
   pointer-events: none;
-  inline-size: min(43%, 620px);
+  inset-inline-start: var(--about-ink-start, 0%);
+  inset-block-start: var(--about-ink-top, auto);
+  inset-block-end: var(--about-ink-bottom, auto);
+  inline-size: var(--about-ink-width, min(43%, 620px));
   max-block-size: none;
   overflow: visible;
   opacity: 1;
@@ -236,13 +239,13 @@
 .about-ink span { display: block; }
 .about-ink span:nth-child(2) { font-family: 'Bad Script', 'Polyana Podpod', cursive; margin-inline-start: 14%; }
 .about-ink span:nth-child(3) { margin-inline-start: 6%; }
-.about-ink--hero { inset-inline-start: 31%; inset-block-end: 5%; }
-.about-ink--history { inset-inline-start: 65%; inset-block-start: 13%; inline-size: 30%; }
-.about-ink--practices { inset-inline-start: 1%; inset-block-end: 4%; }
-.about-ink--formats { inset-inline-start: 8%; inset-block-end: 7%; }
-.about-ink--team { inset-inline-start: 5%; inset-block-end: 10%; }
-.about-ink--projects { inset-inline-start: 40%; inset-block-end: 4%; }
-.about-ink--contact { inset-inline-start: 60%; inset-block-end: 9%; inline-size: 36%; }
+.about-ink--hero { --about-ink-start: 40%; --about-ink-bottom: 5%; }
+.about-ink--history { --about-ink-start: 65%; --about-ink-top: 13%; --about-ink-width: 30%; }
+.about-ink--practices { --about-ink-start: 1%; --about-ink-bottom: 4%; }
+.about-ink--formats { --about-ink-start: 8%; --about-ink-bottom: 7%; }
+.about-ink--team { --about-ink-start: 5%; --about-ink-bottom: 10%; }
+.about-ink--projects { --about-ink-start: 40%; --about-ink-bottom: 4%; }
+.about-ink--contact { --about-ink-start: 60%; --about-ink-bottom: 9%; --about-ink-width: 36%; }
 
 @media (min-width: 701px) and (max-width: 980px) {
   .about-practices__copy { grid-column: 1 / span 5; }
@@ -290,14 +293,14 @@
   .about-projects__archive article:nth-child(2n) { grid-column: 2 / -1; margin-block-start: 0; }
   .about-projects__more { grid-column: 1 / -1; }
   .about-contact :is(.about-contact__press, .about-contact__work, .about-contact__visit, .about-contact__links) { grid-column: 1 / -1; }
-  .about-ink-layer > .about-ink { filter: blur(1.1px); inline-size: min(67%, 360px); }
-  .about-ink--hero { inset-inline-start: 0; inset-block-end: 10%; }
-  .about-ink--history { inset-inline-start: 22%; inset-block-start: 15%; }
-  .about-ink--practices { inset-block-end: 17%; }
-  .about-ink--formats { inset-inline-start: 3%; inset-block-end: 9%; }
-  .about-ink--team { inset-inline-start: 0; inset-block-end: 50%; }
-  .about-ink--projects { inset-inline-start: 30%; inset-block-end: 4%; }
-  .about-ink--contact { inset-inline-start: 26%; inset-block-end: 7%; }
+  .about-ink-layer > .about-ink { filter: blur(1.1px); inline-size: min(67%, 360px); color: rgb(44 43 40 / 24%); }
+  .about-ink--hero { --about-ink-start: 0; --about-ink-bottom: 10%; }
+  .about-ink--history { --about-ink-start: 22%; --about-ink-top: 15%; }
+  .about-ink--practices { --about-ink-bottom: 17%; }
+  .about-ink--formats { --about-ink-start: 3%; --about-ink-bottom: 9%; }
+  .about-ink--team { --about-ink-start: 0; --about-ink-bottom: 50%; }
+  .about-ink--projects { --about-ink-start: 30%; --about-ink-bottom: 4%; }
+  .about-ink--contact { --about-ink-start: 26%; --about-ink-bottom: 7%; }
 }
 
 @media (max-width: 375px) {
