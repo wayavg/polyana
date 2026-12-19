@@ -95,15 +95,22 @@
 .home-scroll > .horizontal-screen > :not(.home-notes):not(.purchase-overlay) { z-index: 1; }
 @media (max-width: 700px) { .home-notes { display: none; } }
 
-/* The ruling in Figma spans the first twelve panels. Because the lines
-   are uniform along x, each panel can paint a small, seamless slice. */
-.home-scroll > .horizontal-screen:nth-child(-n+12)::after {
-  content: '';
-  position: absolute;
+/* The original soft ruling is one viewport layer, shared by every route. */
+.site-ruling {
+  position: fixed;
   inset: 0;
+  z-index: 2;
   background: url('../assets/images/home-horizontal-lines.svg') center / 100% 102.875% no-repeat;
   pointer-events: none;
-  z-index: 2;
+  user-select: none;
+}
+@media (max-width: 700px) {
+  /* Do not rescale the lines while mobile browser chrome is changing height. */
+  .site-ruling {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
+  }
 }
 .home-scroll :is(h1, h2, h3, p, figcaption):not(.home-notes p) {
   filter: blur(.25px);

@@ -35,6 +35,7 @@ function ScrollToTop() {
 export default function AppRouter() {
   return (
     <HashRouter>
+      <div className="site-ruling" data-site-ruling aria-hidden="true" />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<P_HomePage />} />
