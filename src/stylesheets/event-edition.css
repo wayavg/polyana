@@ -36,7 +36,10 @@
 }
 .event-edition__date { font-variant-numeric: tabular-nums; }
 .event-edition__actions { gap: 4px; }
+.event-edition__ink-filter { position: absolute; pointer-events: none; }
 .folio--event-edition .event-edition__heading {
+  filter: url(#non-places-ink-imprint);
+  text-shadow: .35px .45px .65px rgba(14, 14, 14, .44);
   font-size: clamp(34px, min(5.2vw, 8svh), var(--type-h2-size));
   text-transform: lowercase; line-height: .96; overflow-wrap: break-word;
 }

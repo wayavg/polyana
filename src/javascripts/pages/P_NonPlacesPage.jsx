@@ -85,6 +85,14 @@ export default function P_NonPlacesPage({ exhibition }) {
       artworkHref={paths.artwork(work.id)} onPurchase={setSelected} />)
 
   return <>
+    <svg className="event-edition__ink-filter" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="non-places-ink-imprint" x="-4%" y="-12%" width="108%" height="124%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".17 .23" numOctaves="2" seed="12" result="paperGrain" />
+          <feDisplacementMap in="SourceGraphic" in2="paperGrain" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
     <T_ExhibitionLayout title={exhibition.title} horizontal wheelAcrossLayout showTopline={false} className="folio--event-edition">
       <Spread name="hero" label="non-places-title" index={0}>
         <header className="event-edition__intro" id="non-places-title">
