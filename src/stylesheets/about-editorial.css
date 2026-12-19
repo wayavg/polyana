@@ -48,6 +48,12 @@
   hyphens: auto;
   overflow-wrap: break-word;
 }
+.about-hero .about-hero__lead {
+  text-align: start;
+  text-wrap: balance;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
 .about-photo img { inline-size: 100%; block-size: auto; }
 .about-photo a { display: block; }
 .about-photo figcaption { margin-block-start: 9px; max-inline-size: 45ch; }
@@ -232,17 +238,6 @@
   .about-hero__lead { grid-column: 1; }
   .about-hero__photo { grid-column: 2 / span 2; display: grid; justify-items: center; }
   .about-hero__intro { grid-column: 4; }
-}
-
-@media (min-width: 981px) {
-  .about-hero__intro { position: relative; }
-  .about-hero__intro::before {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: calc(-.5 * var(--about-gap));
-    border-inline-start: 1px solid var(--about-rule);
-  }
 }
 
 @media (min-width: 701px) and (max-width: 980px) {
