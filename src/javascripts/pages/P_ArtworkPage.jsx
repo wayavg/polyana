@@ -178,13 +178,13 @@ function WorkLabel({ work, onPurchase }) {
     ['год', work.year],
     ['материал', work.medium],
     ['размер', work.dimensions],
-    ['стоимость', work.priceLabel || formatArtworkPrice(work.price)]
+    ['стоимость', work.catalogOnly ? null : work.priceLabel || formatArtworkPrice(work.price)]
   ].filter(([, value]) => value != null && value !== '')
   return <div className="work-edition__label">
-    <dl>{rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
-    <div className="work-edition__purchase">
+    {rows.length > 0 && <dl>{rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>}
+    {!work.catalogOnly && <div className="work-edition__purchase">
       <A_CTAButton onClick={() => onPurchase(work)}>уточнить приобретение</A_CTAButton>
-    </div>
+    </div>}
   </div>
 }
 
@@ -233,9 +233,13 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
           <MarginNote placement="opening" extra={margins?.opening} />
         </header>
 
-        {description.length > 0 && <section className="work-edition__grid work-edition__reading">
+        {(description.length > 0 || artwork.source) && <section className="work-edition__grid work-edition__reading">
           <PaperHeading>о работе</PaperHeading>
-          <div className="work-edition__text"><Paragraphs text={description} /></div>
+          <div className="work-edition__text">
+            <Paragraphs text={description} />
+            {artwork.source && <A_EditorialLink className="work-edition__link" href={artwork.source} target="_blank" rel="noopener noreferrer"
+              icon={<span aria-hidden="true">↗</span>}>источник: «Поляна» в Telegram</A_EditorialLink>}
+          </div>
           <MarginNote spread={2} placement="reading" extra={margins?.reading} />
         </section>}
 

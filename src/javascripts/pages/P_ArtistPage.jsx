@@ -7,6 +7,7 @@ import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import { ArtistPractices } from '../molecules/M_ArtistCard.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
 import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
+import { ExhibitionArchiveRacks } from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
@@ -82,15 +83,28 @@ function WorksSpread({ works, onSelect, note }) {
   </section>
 }
 
+const ARCHIVE_EVENTS = PROGRAMME.filter(event => event.state === 'past')
+
 function ProjectsSpread({ events }) {
   if (!events.length) return null
+  if (events.length > 1) {
+    // Preserve each archived exhibition's original crate shape on the shelf.
+    // Append any current/upcoming artist events last so archive shapes stay fixed.
+    const racks = [...ARCHIVE_EVENTS, ...events.filter(event => event.state !== 'past')]
+    const visibleEventIds = new Set(events.map(event => event.id))
+    return <section className="artist-grid artist-edition__projects artist-edition__projects--shelf">
+      <Heading>выставки и проекты</Heading>
+      <div className="artist-edition__archive">
+        <ExhibitionArchiveRacks events={racks} visibleEventIds={visibleEventIds} />
+      </div>
+    </section>
+  }
+  const [event] = events
   return <section className="artist-grid artist-edition__projects">
     <Heading>выставки и проекты</Heading>
     <ul className="artist-edition__programme">
-      {events.map(event => <li key={event.id}>
-        <M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)}
-          statusLabel={programmeLabel(event)} />
-      </li>)}
+      <li><M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)}
+        statusLabel={programmeLabel(event)} /></li>
     </ul>
   </section>
 }

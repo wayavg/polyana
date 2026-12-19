@@ -22,6 +22,11 @@ const NON_PLACES = {
 // Exhibition relationships and editorial categories remain in code.
 // The descriptive and purchase fields now come directly from Airtable.
 const DETAILS_BY_SLUG = {
+  // Works documented by «Поляна» in its public Telegram archive.
+  'poliana-shalashov-futuroarkhaika': { category: "Скульптура", source: 'https://t.me/b12b12b12b12b12/715', editorial: { alt: "Скульптурный объект с неровными фрагментами застывшей стали и шлака на стальном пруте" } },
+  'poliana-gorbunov-poberezhye': { category: "Объект", source: 'https://t.me/b12b12b12b12b12/723', editorial: { alt: "Панель с неровным краем и рисунком, закреплённая на выставочной стене" } },
+  'poliana-bakulev-veter-gazeta': { category: "Графика", source: 'https://t.me/b12b12b12b12b12/714', editorial: { alt: "Абстрактный рисунок с диагональными полосами и коричневыми следами на бумаге" } },
+  'poliana-shulgin-tsvety-v-slovakh': { category: "Коллаж", source: 'https://t.me/b12b12b12b12b12/672', editorial: { alt: "Лист блокнота с веточкой, рукописными датами и красной печатью" } },
   'poliana-ilya-portfolio': { medium: AIRTABLE_ARTWORKS.find(w => w.slug === 'poliana-ilya-portfolio')?.medium || 'сталь' },
   'poliana-light': {
     ...NON_PLACES,
@@ -92,6 +97,7 @@ export const ARTWORKS = [...AIRTABLE_ARTWORKS]
   .map((artwork) => ({
     ...artwork,
     ...DETAILS_BY_SLUG[artwork.slug],
+    catalogOnly: artwork.availability === 'Не предлагается к приобретению' || artwork.availability === 'Возможность приобретения не подтверждена',
     id: artwork.slug.replace(/^poliana-/, ''),
     artistId: ARTISTS.find((artist) => artist.name === artwork.artist)?.id,
     image: IMAGE_BY_SLUG[artwork.slug]

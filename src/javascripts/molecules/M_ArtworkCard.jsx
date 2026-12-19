@@ -41,7 +41,7 @@ export default function M_ArtworkCard({ artwork, className = '', artworkHref, on
             {artwork.medium && <A_Typography system="v2" variant="body-small">{artwork.medium}</A_Typography>}
           </div>
         </div>
-        {onPurchase && (
+        {onPurchase && !artwork.catalogOnly && (
           <div className="artwork-card__price">
             <A_PriceButton aria-label={price + ' — запросить приобретение работы «' + artwork.title + '»'}
               onClick={() => onPurchase(artwork)}>
