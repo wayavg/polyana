@@ -102,10 +102,12 @@
 .work-edition__practice { row-gap: calc(var(--ed-row) * .45); padding-block: calc(var(--ed-row) * .35) calc(var(--ed-row) * .65); }
 .work-edition__practice-title { grid-column: 1 / span 2; }
 .work-edition__bio { grid-column: 3 / span 2; max-inline-size: 43ch; }
-.work-edition__works { grid-column: 1 / -1; align-items: start; row-gap: var(--ed-gap); }
-.work-edition__works > :nth-child(1) { grid-column: 1 / span 2; }
-.work-edition__works > :nth-child(2) { grid-column: 3; margin-top: calc(var(--ed-row) * .82); }
-.work-edition__works > :nth-child(3) { grid-column: 4; margin-top: calc(var(--ed-row) * .23); }
+.work-edition__related { padding-block-start: var(--ed-row); row-gap: calc(var(--ed-row) * .65); }
+.work-edition__related > h2 { grid-column: 2 / span 2; text-align: center; }
+.work-edition__works { grid-column: 1 / -1; align-items: start; row-gap: calc(var(--ed-row) * .85); }
+.work-edition__works > :nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+.work-edition__works > :nth-child(2) { grid-column: 4; grid-row: 1; margin-block-start: var(--ed-row); }
+.work-edition__works > :nth-child(3) { grid-column: 2 / span 2; grid-row: 2; }
 .work-edition__works .artwork-card__image { display: block; aspect-ratio: auto; width: 100%; height: auto; }
 .work-edition__exit { padding-block: 30px calc(var(--ed-row) * .5); row-gap: 16px; }
 .work-edition__exit a:first-child { grid-column: 2; }
@@ -133,9 +135,11 @@
   .work-edition__event > .event-card { min-block-size: clamp(380px, 62svh, 620px); }
   .work-edition__exhibition .work-edition__ink > p { top: 39%; }
   .work-edition__works { margin-inline: calc(-1 * var(--ed-edge)); column-gap: 0; row-gap: calc(var(--ed-row) * .7); }
-  .work-edition__works > :nth-child(1) { grid-column: 1 / -1; margin: 0; }
-  .work-edition__works > :nth-child(2) { grid-column: 1 / span 2; margin: 0; }
-  .work-edition__works > :nth-child(3) { grid-column: 2 / span 2; margin: 0; }
+  .work-edition__related > h2 { grid-column: 1 / -1; }
+  .work-edition__works > :nth-child(n) { grid-row: auto; margin: 0; }
+  .work-edition__works > :nth-child(1) { grid-column: 1 / -1; }
+  .work-edition__works > :nth-child(2) { grid-column: 1 / span 2; }
+  .work-edition__works > :nth-child(3) { grid-column: 2 / span 2; }
   .work-edition__exit { padding-block: var(--ed-row) 40px; }
   .work-edition__exit a:first-child { grid-column: 1 / span 2; }
   .work-edition__exit a:last-child { grid-column: 1 / span 2; }

@@ -121,21 +121,23 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
 
         {event && <ExhibitionSpread event={event} copy={artwork.editorial?.exhibitionText} workTitle={artwork.title} />}
 
-        {(author || nearby.length > 0) && <section className="work-edition__grid work-edition__practice">
-          {author ? <>
-            <header className="work-edition__practice-title">
-              <p className="work-edition__rubric">об авторе</p>
-              <PaperHeading className="work-edition__proper">{author.name}</PaperHeading>
-            </header>
-            <div className="work-edition__bio">
-              <Paragraphs text={author.description} />
-              <PageLink to={paths.artist(author.id)}>к художнику</PageLink>
-            </div>
-          </> : <PaperHeading className="work-edition__practice-title">другие работы</PaperHeading>}
-          {nearby.length > 0 && <div className="work-edition__works" aria-label="Другие работы автора">
+        {author && <section className="work-edition__grid work-edition__practice">
+          <header className="work-edition__practice-title">
+            <p className="work-edition__rubric">об авторе</p>
+            <PaperHeading className="work-edition__proper">{author.name}</PaperHeading>
+          </header>
+          <div className="work-edition__bio">
+            <Paragraphs text={author.description} />
+            <PageLink to={paths.artist(author.id)}>к художнику</PageLink>
+          </div>
+        </section>}
+
+        {nearby.length > 0 && <section className="work-edition__grid work-edition__related">
+          <PaperHeading>другие работы</PaperHeading>
+          <div className="work-edition__works">
             {nearby.map(item => <M_ArtworkCard key={item.id} artwork={item}
               artworkHref={paths.artwork(item.id)} onPurchase={setSelected} />)}
-          </div>}
+          </div>
         </section>}
         <nav className="work-edition__grid work-edition__exit" aria-label="Дальше по каталогу">
           <PageLink to={paths.works}>все работы</PageLink>
