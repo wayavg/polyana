@@ -193,7 +193,7 @@ export default function P_AboutPage() {
         </div>
         <div className="about-contact__work">
           <A_Typography system="v2" variant="h3" tone="ink">Сотрудничество</A_Typography>
-          <AboutBody>Расскажите, что вы хотите сделать вместе с «Поляной», для кого этот проект и в какие сроки вы его задумываете.</AboutBody>
+          <AboutBody>Давайте дружить! Будем безразмерно рады придумать вместе выставку, кинопоказ или что-нибудь, чему ещё нет названия. Пишите, даже если идея пока только на салфетке.</AboutBody>
           <AboutLink href={'mailto:' + SPACE.collaborationEmail}>{SPACE.collaborationEmail}</AboutLink>
         </div>
         <div className="about-contact__visit">
