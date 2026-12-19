@@ -100,20 +100,45 @@ function useOpeningPlateEdge(heroRef, enabled) {
     if (!enabled || !hero) return
     const feature = hero.querySelector('.artist-edition__feature--anima')
     if (!feature) return
-    // Move the art and its caption without changing the hero's grid sizing.
-    // The feature wrapper itself remains at its original grid coordinates.
-    const align = () => feature.style.setProperty('--artist-opening-lift',
-      (hero.getBoundingClientRect().top - feature.getBoundingClientRect().top) + 'px')
+    const masthead = hero.querySelector('.artist-edition__masthead')
+    const lead = masthead.querySelector('.artist-edition__lead')
+    const card = feature.querySelector('.artwork-card')
+    const note = feature.querySelector('.artist-edition__plate-note')
+    const desktop = window.matchMedia('(min-width: 701px)')
+    const props = ['--artist-opening-lift', '--artist-opening-clearance', '--artist-opening-note']
+    const set = (property, value) => {
+      const px = value + 'px'
+      if (hero.style.getPropertyValue(property) !== px) hero.style.setProperty(property, px)
+    }
+    const align = () => {
+      if (!desktop.matches) {
+        props.forEach(property => hero.style.removeProperty(property))
+        return
+      }
+      const lift = hero.getBoundingClientRect().top - feature.getBoundingClientRect().top
+      set('--artist-opening-lift', lift)
+      if (!lead || !card || !note) return
+      // On a very short screen the common baseline can go below the fold,
+      // but never back up into the artwork card's text.
+      const currentClearance = parseFloat(hero.style.getPropertyValue('--artist-opening-clearance')) || 0
+      const currentNote = parseFloat(hero.style.getPropertyValue('--artist-opening-note')) || 0
+      const clearTop = card.getBoundingClientRect().bottom + 20
+      const leadAtBottom = lead.getBoundingClientRect().top - currentClearance
+      const noteAtRest = note.getBoundingClientRect().top - currentNote
+      const sharedTop = Math.max(clearTop, leadAtBottom)
+      set('--artist-opening-clearance', sharedTop - leadAtBottom)
+      set('--artist-opening-note', sharedTop - noteAtRest)
+    }
     align()
     const observer = new ResizeObserver(align)
-    observer.observe(hero)
-    observer.observe(feature)
-    observer.observe(hero.querySelector('.artist-edition__masthead'))
+    for (const element of [hero, feature, masthead, lead, card, note]) {
+      if (element) observer.observe(element)
+    }
     window.addEventListener('resize', align, { passive: true })
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', align)
-      feature.style.removeProperty('--artist-opening-lift')
+      props.forEach(property => hero.style.removeProperty(property))
     }
   }, [enabled, heroRef])
 }

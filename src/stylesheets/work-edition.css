@@ -81,7 +81,7 @@
 }
 .work-edition__ink > p > span { display: block; filter: blur(1.6px); }
 .work-edition__ink > p > span + span { font-family: 'Bad Script', cursive; filter: blur(2.4px); }
-/* Additional two-track blocks for Light; the shared layer still measures
+/* Optional editorial two-track blocks; the shared layer still measures
    every paragraph together, so placements don't get separate speeds. */
 .work-edition__ink-extra[data-note-placement='opening'] {
   --ed-note-top: 16%;
@@ -178,7 +178,11 @@
   .work-edition__reading > h2, .work-edition__text, .work-edition__exhibition-copy, .work-edition__practice-title, .work-edition__bio { grid-column: 1 / -1; }
   .work-edition__exhibition-copy { padding-inline-start: 0; }
   .work-edition__event { grid-column: 1 / -1; }
-  .work-edition__event > .event-card { min-block-size: 600px; }
+  .work-edition__event > .event-card {
+    min-block-size: 600px;
+    margin-inline: calc(-1 * var(--ed-edge));
+    padding-inline: calc(var(--event-panel-padding) + var(--ed-edge));
+  }
   .work-edition__exhibition { --ed-note-mobile-column: 1; --ed-note-mobile-top: 39%; }
   .work-edition .work-edition__portrait { grid-column: 2 / -1; }
   .folio--work-edition > .home-footer-screen {
@@ -210,6 +214,12 @@
   }
   .work-edition__works > :nth-child(2) > .artwork-card__image-link {
     margin-inline-end: calc(-1 * var(--ed-image-bleed));
+  }
+
+  /* The poster reaches the viewport edge; its two panels stay on the grid. */
+  .work-edition__event > .event-card {
+    margin-inline-end: calc(-1 * var(--ed-image-bleed));
+    padding-inline-end: calc(var(--event-panel-padding) + var(--ed-image-bleed));
   }
 
   /* The plate fills three tracks. The title and label share the fourth. */
@@ -244,7 +254,8 @@
     padding-block-start: 24px;
   }
   .folio--work-edition .work-edition__front:not(.work-edition__front--text) h1.work-edition__heading {
-    font-size: clamp(42px, 39cqi, 150px);
+    font-size: clamp(34px, var(--ed-title-fluid, 39cqi), 150px);
+    hyphens: auto;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__author {
     font-size: clamp(20px, 11cqi, 40px);
