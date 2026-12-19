@@ -1,35 +1,190 @@
-import React from 'react'
-import { Link } from 'react-router'
-import T_ExhibitionLayout, { SectionName, Signpost } from '../templates/T_ExhibitionLayout.jsx'
+import React, { useEffect } from 'react'
+import { Link, useLocation } from 'react-router'
+import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
+import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
+import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import { paths } from '../router/paths.js'
 import { HOME_MEDIA } from '../data/homeMedia.js'
+import { ARTISTS } from '../data/artists.js'
+import { ARTWORKS } from '../data/artworks.js'
+import { EVENTS } from '../data/events.js'
 import { SPACE } from '../data/space.js'
-const team = [
-  ['Илья Шалашов','основатель, художник'], ['Антон Шульгин','сооснователь, художник, куратор'],
-  ['Александра Степанова','соосновательница, главный редактор, художница'],
-  ['Александра Зайцева','соосновательница, куратор, менеджер проектов'],
-  ['Анастасия Степанова','соосновательница, организатор киноклуба, редактор'],
-  ['Николай Бакулев','сооснователь, художник, поэт'], ['Владимир Горбунов','художник, сооснователь киноклуба']
-]
+import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_FILMS, ABOUT_PROJECTS } from '../data/about.js'
+import formatRussianText from '../utils/formatRussianText.js'
+import '../../stylesheets/about-editorial.css'
+
+const ANCHORS = ['about-history', 'about-team']
+const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
+const nonPlaces = EVENTS.find(event => event.id === 'non-places')
+
+function AboutLink({ to, href, children, down = false, ...props }) {
+  const content = <>{children} {down ? <span aria-hidden="true">↓</span> : <A_WalkingPictogram />}</>
+  return to
+    ? <Link className="about-link" to={to} {...props}>{content}</Link>
+    : <a className="about-link" href={href} {...props}>{content}</a>
+}
+
+function Ink({ children, placement = '' }) {
+  return <div className="home-notes about-ink-layer" aria-hidden="true">
+    <p className={'about-ink ' + placement}>{children.map((line, index) => <span key={index}>{line}</span>)}</p>
+  </div>
+}
+
+function AboutPhoto({ src, alt, width, height, caption, to, eager = false, className = '' }) {
+  const img = <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  return <figure className={'about-photo ' + className}>
+    {to ? <Link to={to}>{img}</Link> : img}
+    <figcaption>{formatRussianText(caption)}</figcaption>
+  </figure>
+}
+
+function AboutHeading({ title, id }) {
+  return <h2 className="about-spread__title" id={id} tabIndex={ANCHORS.includes(id) ? -1 : undefined}>{title}</h2>
+}
+
 export default function P_AboutPage() {
-  return <T_ExhibitionLayout title="О Поляне">
-    <header className="doc-hero"><div className="doc-hero__type"><SectionName>История объединения</SectionName><h1>за Поляной<br/>люди</h1>
-      <p className="doc-lead">Мы — независимое объединение художников и кураторов из Санкт-Петербурга. Делаем выставки, показываем кино и встречаемся вокруг искусства.</p></div>
-      {HOME_MEDIA.greenPhoto && <figure className="doc-hero__image"><img src={HOME_MEDIA.greenPhoto} alt="Участники объединения «Поляна»" /><figcaption>команда «Поляны»</figcaption></figure>}</header>
-    <section className="doc-section"><div className="doc-label"><SectionName>01 / история</SectionName><h2>сначала<br/>было Б-12</h2></div>
-      <div className="history-lines"><article><time>2021</time><p>В сентябре по инициативе Ильи Шалашова на Биржевой линии, 12 прошла первая выставка. Так появилось пространство Б-12.</p></article>
-        <article><time>2023</time><p>За два года в Б-12 прошло 17 экспозиций. Последняя выставка на этой площадке состоялась осенью 2023 года.</p></article>
-        <article><time>2025</time><p>6 марта новый этап открыла <Link to={paths.event('zemlyanichnaya-polyana')}>«Земляничная поляна»</Link> под кураторством Антона Шульгина. Её название осталось с объединением.</p></article></div></section>
-    <section className="doc-section"><div className="doc-label"><SectionName>02 / принципы</SectionName><h2>как мы<br/>работаем</h2></div>
-      <div className="doc-prose"><p>У каждого художника свой материал и способ работать с образом. Мы строим совместные проекты вокруг этих различий: смотрим работы, обсуждаем их и ищем форму для встречи со зрителем.</p>
-        <Signpost to={paths.artists}>Познакомиться с художниками</Signpost></div></section>
-    <section className="doc-section"><div className="doc-label"><SectionName>03 / участники</SectionName><h2>команда</h2>
-      {HOME_MEDIA.brightPhoto && <img className="team-inset" src={HOME_MEDIA.brightPhoto} alt="Команда на фоне инсталляции"/>}</div>
-      <dl className="team-list">{team.map(([name,role]) => <div key={name}><dt>{name}</dt><dd>{role}</dd></div>)}</dl></section>
-    <section className="doc-section"><div className="doc-label"><SectionName>04 / встречи</SectionName><h2>пространство</h2></div>
-      <div className="doc-prose"><address>{SPACE.city}<br/>{SPACE.address}</address><p>{SPACE.hours}</p>
-        <Signpost to={paths.events}>Выставки и проекты</Signpost></div></section>
-    <section className="doc-section"><div className="doc-label"><SectionName>05 / контакты</SectionName><h2>для прессы и сотрудничества</h2></div><div className="doc-prose"><p>Предложить проект или запросить материалы для публикации можно у команды объединения.</p><a className="folio-link" href={'mailto:' + SPACE.collaborationEmail}>{SPACE.collaborationEmail} ↗</a><a className="folio-link" href={SPACE.telegramUrl}>Анонсы в Telegram ↗</a></div></section>
-    <nav className="doc-end"><Signpost to={paths.home}>На главную</Signpost><Signpost to={paths.works}>Смотреть работы</Signpost></nav>
+  const { hash } = useLocation()
+  useEffect(() => {
+    const id = hash.slice(1)
+    if (!ANCHORS.includes(id)) return
+    const frame = requestAnimationFrame(() => {
+      const heading = document.getElementById(id)
+      heading?.focus({ preventScroll: true })
+      heading?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash])
+
+  return <T_ExhibitionLayout title="О Поляне" className="folio--about" showTopline={false} footer={<O_HomeFooter />}>
+    <div className="about-editorial" lang="ru">
+      <header className="about-grid about-hero">
+        <p className="about-label about-hero__imprint">Независимое объединение художников и кураторов / Санкт-Петербург</p>
+        <div className="about-hero__type">
+          <h1>о Поляне</h1>
+          <p className="about-hero__lead">{formatRussianText('У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться.')}</p>
+          <p className="about-hero__intro">{formatRussianText('«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.')}</p>
+          <nav className="about-hero__jump" aria-label="Разделы страницы">
+            <AboutLink to={paths.about + '#about-history'} down>как всё началось</AboutLink>
+            <AboutLink to={paths.about + '#about-team'} down>кто делает Поляну</AboutLink>
+          </nav>
+        </div>
+        {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
+          alt="Группа участников «Поляны» в зале с яркой инсталляцией" caption="Групповая фотография из архива «Поляны»" eager />}
+        <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
+      </header>
+
+      <section className="about-grid about-spread about-history" aria-labelledby="about-history">
+        <AboutHeading id="about-history" title="Как всё началось" />
+        <ol className="about-history__timeline">
+          {ABOUT_TIMELINE.map(({ year, label, text, event }) => <li className="about-grid about-history__entry" key={year}>
+            <time className="about-year" dateTime={year}>{year}</time>
+            <div className="about-history__copy">
+              <h3 className="about-label">{label}</h3>
+              <p>{formatRussianText(text)}</p>
+              {event && <AboutLink to={paths.event(event)}>о «Земляничной поляне»</AboutLink>}
+            </div>
+          </li>)}
+        </ol>
+        <Ink placement="about-ink--history">{['оставить след', 'здесь встретились']}</Ink>
+      </section>
+
+      <section className="about-grid about-spread about-practices" aria-labelledby="about-practices">
+        <AboutHeading id="about-practices" title="Как мы работаем" />
+        <div className="about-practices__copy">
+          <h3>Свой способ работать</h3>
+          <p className="about-justified">{formatRussianText('Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.')}</p>
+          <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
+        </div>
+        <div className="about-practices__diptych">
+          {practices.map(work => <AboutPhoto key={work.id} src={work.image} alt={work.title + ', ' + work.artist}
+            width={work.id === 'transition' ? 817 : 522} height={work.id === 'transition' ? 1143 : 698}
+            caption={work.artist + ' · «' + work.title + '», ' + work.year} to={paths.artwork(work.id)} />)}
+        </div>
+        <div className="about-practices__case about-grid">
+          <div className="about-practices__case-title"><p className="about-label">Выставка-диалог</p><h3>«Альбом»</h3></div>
+          <p className="about-justified about-practices__case-copy">{formatRussianText('Полина Уварова и Дарья Иукканен обратились к гербарию северной флоры. В керамике они воссоздали гербарные листы, а в металле передали формы засушенных растений. Выставку курировала Александра Зайцева.')}</p>
+          <div className="about-practices__case-link"><AboutLink to={paths.event('album')}>о выставке «Альбом»</AboutLink></div>
+        </div>
+        <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
+      </section>
+
+      <section className="about-grid about-spread about-formats" aria-labelledby="about-formats">
+        <AboutHeading id="about-formats" title="Не только выставки" />
+        <div className="about-formats__stat">
+          <span className="about-big-number">22</span>
+          <p>события за первый год «Поляны»</p>
+        </div>
+        <div className="about-formats__copy">
+          <p className="about-justified">{formatRussianText('Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.')}</p>
+          <p>{formatRussianText('Кинопрограмму вели Анастасия Степанова и Владимир Горбунов.')}</p>
+        </div>
+        <div className="about-formats__programme">
+          <h3 className="about-label">Из программы киноклуба</h3>
+          <ul>{ABOUT_FILMS.map(({ name, date, datetime }) => <li key={datetime}><time dateTime={datetime}>{date}</time><span>{name}</span></li>)}</ul>
+          <AboutLink to={paths.events}>смотреть программу</AboutLink>
+        </div>
+        <Ink placement="about-ink--formats">{['место для разговора', 'касается другого']}</Ink>
+      </section>
+
+      <section className="about-grid about-spread about-team" aria-labelledby="about-team">
+        <AboutHeading id="about-team" title="Кто делает Поляну" />
+        <p className="about-team__intro">{formatRussianText('Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.')}</p>
+        {HOME_MEDIA.greenPhoto && <AboutPhoto className="about-team__photo" src={HOME_MEDIA.greenPhoto} width={328} height={272}
+          alt="Участники объединения рядом с зелёной инсталляцией" caption="Из архива команды «Поляны»" />}
+        <ul className="about-team__roster">
+          {ABOUT_TEAM.map(({ name, artist, role, project }) => <li key={name}>
+            <h3>{artist && ARTISTS.some(person => person.id === artist) ? <Link to={paths.artist(artist)}>{name}</Link> : name}</h3>
+            <p className="about-label">{formatRussianText(role)}</p>
+            <p>{formatRussianText(project)}</p>
+          </li>)}
+        </ul>
+        <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
+        <Ink placement="about-ink--team">{['здесь встретились', 'место для разговора']}</Ink>
+      </section>
+
+      <section className="about-grid about-spread about-projects" aria-labelledby="about-projects">
+        <AboutHeading id="about-projects" title="Что мы уже сделали" />
+        {nonPlaces?.image && <article className="about-projects__feature about-grid">
+          <div className="about-projects__feature-copy">
+            <p className="about-label">Персональная выставка · 2026</p>
+            <h3>NON-PLACES</h3>
+            <p className="about-justified">{formatRussianText('Анна Гончарова исследует состояние перехода и неопределённости через живопись, инсталляции и видеоарт. Выставку курировала Александра Зайцева.')}</p>
+            <AboutLink to={paths.event(nonPlaces.id)}>смотреть выставку</AboutLink>
+          </div>
+          <AboutPhoto src={nonPlaces.image} width={1365} height={2048} alt={nonPlaces.imageAlt} caption="NON-PLACES · вид экспозиции, 2026" to={paths.event(nonPlaces.id)} />
+        </article>}
+        <div className="about-projects__archive">
+          {ABOUT_PROJECTS.map(({ id, title, label, copy }) => <article key={id}>
+            <p className="about-label">{formatRussianText(label)}</p>
+            <h3><Link to={paths.event(id)}>{title}</Link></h3>
+            <p className="about-justified">{formatRussianText(copy)}</p>
+          </article>)}
+        </div>
+        <div className="about-projects__more"><AboutLink to={paths.events + '?status=past'}>смотреть склад</AboutLink></div>
+        <Ink placement="about-ink--projects">{['оставить след', 'посмотри сбоку']}</Ink>
+      </section>
+
+      <section className="about-grid about-spread about-contact" aria-labelledby="about-contact">
+        <AboutHeading id="about-contact" title="Продолжить разговор" />
+        <div className="about-contact__press">
+          <h3>Для прессы</h3>
+          <p>{formatRussianText('Напишите команде, если нужны сведения о выставке, материалы для публикации или контакты участника проекта. Если хотите использовать фотографии, уточните у команды, как получить разрешение и указать авторство.')}</p>
+        </div>
+        <div className="about-contact__work">
+          <h3>Сотрудничество</h3>
+          <p>{formatRussianText('Расскажите, что вы хотите сделать вместе с «Поляной», для кого этот проект и в какие сроки вы его задумываете.')}</p>
+        </div>
+        <div className="about-contact__visit">
+          <h3>Планируете визит?</h3>
+          <p>{formatRussianText('Адрес, время и условия посещения смотрите в карточке конкретного события.')}</p>
+          <AboutLink to={paths.events}>к событиям</AboutLink>
+        </div>
+        <div className="about-contact__links">
+          <AboutLink href={'mailto:' + SPACE.collaborationEmail}>{SPACE.collaborationEmail}</AboutLink>
+          <AboutLink href={SPACE.telegramUrl}>анонсы в Telegram</AboutLink>
+        </div>
+        <Ink placement="about-ink--contact">{['место для разговора', 'почерк к почерку']}</Ink>
+      </section>
+    </div>
   </T_ExhibitionLayout>
 }
