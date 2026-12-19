@@ -1,65 +1,43 @@
-import React, { useLayoutEffect, useRef } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import React, { useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router'
 import T_ExhibitionLayout, { Intro } from '../templates/T_ExhibitionLayout.jsx'
-import { CatalogChipGroup, SwipeChips, revealCatalogChipOnFocus } from '../molecules/M_FilterChipGroups.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
+import O_ExhibitionArchive from '../organisms/O_ExhibitionArchive.jsx'
 import { ARTISTS } from '../data/artists.js'
 import { PROGRAMME, EVENT_STATES, programmeLabel } from '../data/programme.js'
-import { paths } from '../router/paths.js'
 
-const statusItems = Object.keys(EVENT_STATES)
-const formatStatus = key => EVENT_STATES[key]
-const firstResult = toolbar => toolbar?.closest('.folio--events')?.querySelector('.event-leaf')
+const featured = ['current', 'upcoming'].flatMap(state => PROGRAMME.filter(event => event.state === state))
+const archive = PROGRAMME.filter(event => event.state === 'past')
 
 export default function P_EventsPage() {
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const requested = params.get('status')
-  const state = Object.hasOwn(EVENT_STATES, requested) ? requested : ''
-  const shown = PROGRAMME.filter(event => !state || event.state === state)
-  const mobileToolbar = useRef(null)
-  const returnToResults = useRef(false)
+  const destinations = useRef({})
 
-  const changeStatus = next => {
-    if ((requested || '') === next) return
-    const toolbar = mobileToolbar.current
-    const leading = firstResult(toolbar)
-    returnToResults.current = !!(toolbar?.getClientRects().length && leading &&
-      leading.getBoundingClientRect().top < toolbar.getBoundingClientRect().bottom - 12)
-    const updated = new URLSearchParams(params)
-    if (next) updated.set('status', next)
-    else updated.delete('status')
-    setParams(updated, { replace: true })
-  }
-
-  useLayoutEffect(() => {
-    if (!returnToResults.current) return
-    returnToResults.current = false
-    const toolbar = mobileToolbar.current
-    const leading = firstResult(toolbar)
-    if (!leading) return
-    // From deep in the archive, show the new first card below the fixed row.
-    const offset = leading.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom - 16
-    window.scrollTo(0, Math.max(0, window.scrollY + offset))
+  useEffect(() => {
+    // Older menu links and bookmarks used filters. Land on the matching
+    // section instead, keeping the whole programme in the same catalogue.
+    const target = Object.hasOwn(EVENT_STATES, requested) && destinations.current[requested]
+    if (!target) return
+    const frame = requestAnimationFrame(() => {
+      if (window.matchMedia('(max-width: 700px)').matches) {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      } else {
+        const rail = target.closest('.folio-rail')
+        if (rail) rail.scrollLeft += target.getBoundingClientRect().left - rail.getBoundingClientRect().left
+      }
+    })
+    return () => cancelAnimationFrame(frame)
   }, [requested])
 
-  const filter = { label: 'Статус события', allLabel: 'Все', items: statusItems, value: state,
-    onChange: changeStatus, format: formatStatus }
-  const toolbar = <>
-    <div className="catalog-toolbar" onFocus={revealCatalogChipOnFocus}>
-      <div className="catalog-filters-desktop"><CatalogChipGroup {...filter} /></div>
-    </div>
-    <div ref={mobileToolbar} className="mobile-catalog-filters"><SwipeChips {...filter} /></div>
-  </>
-
-  return <T_ExhibitionLayout horizontal wheelAcrossLayout title="События" className="folio--events" resetKey={state}
-    showTopline={false} toolbar={toolbar}>
+  return <T_ExhibitionLayout horizontal wheelAcrossLayout title="События" className="folio--events" showTopline={false}>
     <Intro title={<>выставки<br/>и проекты</>} lead="От персональных выставок до встреч и совместных проектов. Здесь то, что происходит на Поляне.">
-      <span className="folio-small" role="status">Проектов: {shown.length}</span>
+      <span className="folio-small">Проектов: {PROGRAMME.length}</span>
     </Intro>
-    {shown.map(event => <section key={event.id} className={'folio-leaf event-leaf event-leaf--'+event.state}>
-      {event.image ? <M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)} statusLabel={programmeLabel(event)} />
-        : <Link className="type-poster" to={paths.event(event.id)}><span className="poster-meta">{EVENT_STATES[event.state]} / {event.type}</span>
-          <h2>{event.title}</h2><span className="poster-base">{event.dates}<span aria-hidden="true">↗</span></span></Link>}
+    {featured.map(event => <section key={event.id} ref={el => { destinations.current[event.state] = el }}
+      aria-label={EVENT_STATES[event.state]} className={'folio-leaf event-leaf event-leaf--' + event.state}>
+      <M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)} statusLabel={programmeLabel(event)} />
     </section>)}
+    {archive.length > 0 && <O_ExhibitionArchive events={archive} sectionRef={el => { destinations.current.past = el }} />}
   </T_ExhibitionLayout>
 }

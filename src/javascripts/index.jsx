@@ -7,6 +7,7 @@ import '../stylesheets/mobile-layout.css'
 import '../stylesheets/works-catalog.css'
 import '../stylesheets/works-notes.css'
 import '../stylesheets/artists-hero.css'
+import '../stylesheets/event-archive.css'
 
 const root = document.getElementById('root')
 if (root) {

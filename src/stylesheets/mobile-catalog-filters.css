@@ -1,7 +1,7 @@
 .mobile-catalog-filters { display: none; }
 
 @media (max-width: 700px) {
-  :is(.folio--catalog, .folio--events) {
+  .folio--catalog {
     --mobile-catalog-menu-slot: calc(max(12px, env(safe-area-inset-top, 0px)) + 44px);
     --mobile-catalog-filter-row: 40px;
     --mobile-catalog-filter-gap: 4px;
@@ -10,9 +10,7 @@
       (var(--mobile-catalog-filter-rows, 3) - 1) * var(--mobile-catalog-filter-gap) + 2 * var(--mobile-catalog-filter-pad) + 1px);
   }
 
-  .folio--events { --mobile-catalog-filter-rows: 1; }
-
-  :is(.folio--catalog, .folio--events) .home-fixed-menu > .mobile-catalog-filters {
+  .folio--catalog .home-fixed-menu > .mobile-catalog-filters {
     position: absolute;
     inset: var(--mobile-catalog-menu-slot) 0 auto;
     /* O_Menu has z-index 4 and still covers this toolbar when expanded. */
@@ -27,7 +25,7 @@
     pointer-events: auto;
   }
 
-  :is(.folio--catalog, .folio--events) .folio-rail {
+  .folio--catalog .folio-rail {
     padding-block-start: calc(var(--mobile-catalog-menu-slot) + var(--mobile-catalog-filter-height) + 24px);
   }
 
@@ -45,7 +43,7 @@
 
   .mobile-catalog-filters__rail::-webkit-scrollbar { display: none; }
 
-  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip {
+  .folio--catalog .mobile-catalog-filters__chip {
     flex: none;
     min-block-size: 36px;
     border: 1px solid #8e8d88;
@@ -58,18 +56,18 @@
     cursor: pointer;
   }
 
-  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip[aria-pressed='true'] {
+  .folio--catalog .mobile-catalog-filters__chip[aria-pressed='true'] {
     border-color: var(--ink);
     background: var(--ink);
     color: #fff;
   }
 
-  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip:focus-visible {
+  .folio--catalog .mobile-catalog-filters__chip:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
   }
 
-  :is(.folio--catalog, .folio--events) .mobile-catalog-filters__chip[aria-pressed='true']:focus-visible {
+  .folio--catalog .mobile-catalog-filters__chip[aria-pressed='true']:focus-visible {
     outline-color: #fff;
   }
 
