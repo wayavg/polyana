@@ -110,3 +110,14 @@
   .artist-ink > p > span:nth-child(n+3) { display: none; }
   .folio--artist-edition > .home-footer-screen.horizontal-screen { min-height: 0; height: auto; padding-inline: 16px; }
 }
+
+.artist-edition__plate-note { max-inline-size: 41ch; margin-block-start: 20px; padding-inline-end: var(--artist-edge); }
+.artist-edition__connection { padding-block: var(--artist-row); }
+.artist-edition__connection > h2 { grid-column: 1 / span 2; }
+.artist-edition__connection-copy { grid-column: 3 / span 2; max-inline-size: 45ch; }
+.artist-edition__connection-copy > .artist-edition__link { margin-block-start: 20px; }
+@media (max-width: 700px) {
+  .artist-edition__plate-note { padding-inline: var(--artist-edge); }
+  .artist-edition__connection { padding-block: var(--artist-row) 0; row-gap: 30px; }
+  .artist-edition__connection > h2, .artist-edition__connection-copy { grid-column: 1 / -1; }
+}

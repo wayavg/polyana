@@ -89,7 +89,10 @@ function ArtistSheet({ artist }) {
             {practices.length > 0 && <p className="artist-edition__disciplines">{practices.join(' · ')}</p>}
             {artist.description && <div className="artist-edition__lead"><Copy value={artist.description} /></div>}
           </div>
-          {plate && <div className="artist-edition__feature"><M_ArtworkCard artwork={plate} artworkHref={paths.artwork(plate.id)} onPurchase={setSelected} /></div>}
+          {plate && <div className="artist-edition__feature">
+            <M_ArtworkCard artwork={plate} artworkHref={paths.artwork(plate.id)} onPurchase={setSelected} />
+            {profile.heroCaption && <div className="artist-edition__plate-note"><Copy value={profile.heroCaption} /></div>}
+          </div>}
           <Marginalia words={[...practices, artist.name]} />
         </header>
 
@@ -103,6 +106,14 @@ function ArtistSheet({ artist }) {
         </section>}
 
         <WorksSpread works={selectedWorks} onSelect={setSelected} />
+        {profile.polyana && <section className="artist-grid artist-edition__connection">
+          <Heading>связь с «поляной»</Heading>
+          <div className="artist-edition__connection-copy">
+            <Copy value={profile.polyana} />
+            <ReadingLink to={paths.about}>история поляны</ReadingLink>
+          </div>
+          <Marginalia words={['выставка в мастерской', 'история поляны']} place="centre" />
+        </section>}
         <ProjectsSpread events={events} />
         <nav className="artist-grid artist-edition__links" aria-label="Дальше по сайту">
           <ReadingLink to={paths.artists}>все художники</ReadingLink>
