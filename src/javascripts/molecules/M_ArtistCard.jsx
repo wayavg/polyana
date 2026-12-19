@@ -1,6 +1,5 @@
 import React from 'react'
-import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
-import { Link } from 'react-router'
+import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import { paths } from '../router/paths.js'
 import { formatArtistDescription } from '../utils/formatRussianText.js'
@@ -32,10 +31,10 @@ export default function M_ArtistCard({ artist, className = '', headingAs = 'h3' 
       )}
       <div className="artist-card__footer">
         <ArtistPractices practices={artist.practices} />
-        <A_Typography system="v2" variant="button" as={Link} to={paths.artist(artist.id)}
-          tone="ink" className="artist-card__link" aria-label={'Перейти к художнику: ' + artist.name}>
-          перейти <A_WalkingPictogram />
-        </A_Typography>
+        <A_EditorialLink to={paths.artist(artist.id)}
+          className="artist-card__link" aria-label={'Перейти к художнику: ' + artist.name}>
+          перейти
+        </A_EditorialLink>
       </div>
     </article>
   )

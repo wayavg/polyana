@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import O_Menu from '../organisms/O_Menu.jsx'
+import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 import useHorizontalWheel from '../hooks/useHorizontalWheel.js'
 import useNoteParallax from '../hooks/useNoteParallax.js'
@@ -11,7 +12,7 @@ export function PaperTexture() {
     style={{ backgroundImage: 'url("' + HOME_MEDIA.texture + '")' }} /> : null
 }
 export function Signpost({ to, children, className = '' }) {
-  return <Link className={'folio-link ' + className} to={to}>{children}<span aria-hidden="true"> ↗</span></Link>
+  return <A_EditorialLink className={className} to={to}>{children}</A_EditorialLink>
 }
 export function SectionName({ children }) { return <span className="folio-kicker">{children}</span> }
 export function Intro({ kicker, title, lead, children }) {

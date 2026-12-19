@@ -4,7 +4,7 @@ import exitPictogram from '../../assets/images/cta-exit.svg'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_CTAButton from '../atoms/A_CTAButton.jsx'
-import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
+import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
 import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
@@ -32,7 +32,7 @@ function PaperHeading({ children, level = 'h2', className = '', ...props }) {
 }
 
 function PageLink({ to, children }) {
-  return <Link className="work-edition__link" to={to}>{children} <A_WalkingPictogram /></Link>
+  return <A_EditorialLink className="work-edition__link" to={to}>{children}</A_EditorialLink>
 }
 
 // These are editorial marginalia in the voice of the site, not artist quotations.

@@ -3,5 +3,5 @@ import T_ExhibitionLayout, { Intro, Signpost } from '../templates/T_ExhibitionLa
 import { paths } from '../router/paths.js'
 export default function P_NotFoundPage() {
   return <T_ExhibitionLayout horizontal title="Страница не найдена"><Intro title="такой страницы нет" kicker="404" lead="Возможно, ссылка изменилась.">
-    <Signpost to={paths.home}>На главную</Signpost><Signpost to={paths.works}>К работам</Signpost></Intro></T_ExhibitionLayout>
+    <Signpost to={paths.home}>на главную</Signpost><Signpost to={paths.works}>к работам</Signpost></Intro></T_ExhibitionLayout>
 }

@@ -18,7 +18,7 @@ export default function P_EventPage() {
   const next = PROGRAMME[(index+1)%PROGRAMME.length]
   return <T_ExhibitionLayout horizontal title={e.title} section="События" resetKey={e.id}>
     <Intro kicker={e.type} title={e.title} lead={e.description}><p className="folio-small">{programmeLabel(e)}<br/>{e.dates}</p>
-      <Signpost to={paths.events}>Все события</Signpost></Intro>
+      <Signpost to={paths.events}>все события</Signpost></Intro>
     {e.image && <figure className="folio-leaf event-image"><img src={e.image} alt={e.imageAlt || e.title}/><figcaption>{e.title} · вид экспозиции</figcaption></figure>}
     <section className="folio-leaf dossier-leaf"><SectionName>О проекте</SectionName>
       <h2>{slug==='non-places' ? 'между местами' : 'о выставке'}</h2>
@@ -30,6 +30,6 @@ export default function P_EventPage() {
     </section>
     {works.map((w,i) => <M_EditorialArt key={w.id} artwork={w} index={i} total={works.length}/>)}
     <section className="folio-leaf dossier-leaf dossier-leaf--end"><SectionName>Дальше по программе</SectionName><h2>{next.title}</h2>
-      <p>{next.type} · {next.dates}</p><Signpost to={paths.event(next.id)}>К проекту</Signpost><Signpost to={paths.events}>Вся программа</Signpost></section>
+      <p>{next.type} · {next.dates}</p><Signpost to={paths.event(next.id)}>к проекту</Signpost><Signpost to={paths.events}>вся программа</Signpost></section>
   </T_ExhibitionLayout>
 }

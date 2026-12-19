@@ -26,8 +26,7 @@
 }
 .artist-edition__body { text-align: justify; text-align-last: start; hyphens: auto; overflow-wrap: break-word; }
 .artist-edition__body + .artist-edition__body { margin-block-start: 1em; }
-.artist-edition__link { display: inline-flex; gap: .32em; align-items: baseline; width: fit-content; max-width: 100%; padding-block: 4px; font: 400 clamp(16px,1.4vw,21px)/1.18 var(--font-heading-next); letter-spacing: -.04em; text-decoration: none; }
-.artist-edition__link:hover { text-decoration: underline; text-underline-offset: .15em; }
+.artist-edition__link { display: inline-block; width: fit-content; max-width: 100%; padding-block: 4px; }
 
 .artist-edition__hero {
   min-block-size: min(94svh, 960px);

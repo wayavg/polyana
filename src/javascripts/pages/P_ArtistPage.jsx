@@ -1,8 +1,8 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
-import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
+import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import { ArtistPractices } from '../molecules/M_ArtistCard.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
@@ -26,8 +26,8 @@ function Copy({ value }) {
   return paragraphs.filter(Boolean).map((part, index) => <A_Typography key={index} system="v2" variant="body" className="artist-edition__body">{formatArtistDescription(part)}</A_Typography>)
 }
 
-function ReadingLink({ to, children }) {
-  return <Link to={to} className="artist-edition__link">{children} <A_WalkingPictogram /></Link>
+function ReadingLink(props) {
+  return <A_EditorialLink className="artist-edition__link" {...props} />
 }
 
 // Editorial notes based on the profile and project history, not quotes.

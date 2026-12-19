@@ -69,15 +69,9 @@
 .about-editorial .about-link {
   display: inline-block;
   justify-self: start;
-  color: var(--ink);
-  font: 400 clamp(16px, 1.38vw, 21px)/1.18 var(--font-heading-next);
-  letter-spacing: -.034em;
-  text-decoration: none;
   padding-block: 4px;
   overflow-wrap: anywhere;
 }
-.about-link:hover { text-decoration: underline; text-underline-offset: .15em; }
-.about-link .walking-pictogram { margin-inline-start: 3px; }
 .about-spread {
   border-block-start: 1px solid var(--about-rule);
   padding-block: var(--about-section);

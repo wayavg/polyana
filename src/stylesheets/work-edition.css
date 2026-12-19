@@ -28,14 +28,7 @@
 .folio--work-edition .work-edition__proper { text-transform: none; }
 .work-edition__body { text-align: justify; text-align-last: start; hyphens: auto; overflow-wrap: break-word; }
 .work-edition__body + .work-edition__body { margin-block-start: 1em; }
-.work-edition__link {
-  display: inline-flex; align-items: baseline; gap: .3em;
-  width: fit-content; max-width: 100%; padding-block: 4px;
-  color: var(--color-ink); text-decoration: none;
-  font: 400 clamp(16px, 1.36vw, 21px)/1.15 var(--font-heading-next);
-  letter-spacing: -.035em;
-}
-.work-edition__link:hover { text-decoration: underline; text-underline-offset: .15em; }
+.work-edition__link { display: inline-block; }
 
 /* In the opening spread the plate bleeds to the outer edge. No frame,
    mat, artificial crop, or caption offset is added to the reproduction. */

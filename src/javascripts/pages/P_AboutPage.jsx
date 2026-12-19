@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
-import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
+import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import { ExhibitionArchiveRacks } from '../organisms/O_ExhibitionArchive.jsx'
@@ -23,11 +23,8 @@ const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work
 const completedEvents = PROGRAMME.filter(event => event.state === 'past')
 const featuredProjectIds = new Set(ABOUT_PROJECTS.map(project => project.id))
 
-function AboutLink({ to, href, children, ...props }) {
-  const content = <>{children} <A_WalkingPictogram /></>
-  return to
-    ? <Link className="about-link" to={to} {...props}>{content}</Link>
-    : <a className="about-link" href={href} {...props}>{content}</a>
+function AboutLink(props) {
+  return <A_EditorialLink className="about-link" {...props} />
 }
 
 function Ink({ children, placement = '' }) {
