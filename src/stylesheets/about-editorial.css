@@ -43,7 +43,10 @@
   line-height: .94;
   letter-spacing: -.08em;
   text-align: center;
-  text-transform: none;
+}
+/* Use the home page's heading outline instead of the folio defaults. */
+.folio--about .about-editorial :is(h1, h2).type-v2 {
+  -webkit-text-stroke: calc(var(--type-outline) * 2) var(--type-outline-color);
 }
 .about-hero__intro { max-inline-size: 41ch; }
 .about-body {
@@ -217,7 +220,6 @@
   font-size: var(--type-h2-size);
   letter-spacing: -.083em;
   text-align: center;
-  text-transform: none;
 }
 .about-team__lead {
   grid-column: 1 / span 2;
@@ -271,6 +273,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
+.about-team__byline .about-team__name { text-transform: none; }
 .about-team__byline h3 a { text-decoration: none; }
 .about-team__byline h3 a:hover { text-decoration: underline; text-underline-offset: .14em; }
 @media (min-width: 701px) and (max-width: 960px) {

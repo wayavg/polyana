@@ -71,7 +71,7 @@ function AboutBody({ children, className = '' }) {
 }
 
 function AboutHeading({ title, id }) {
-  return <h2 className="about-spread__title" id={id} tabIndex={ANCHORS.includes(id) ? -1 : undefined}>{title}</h2>
+  return <A_Typography system="v2" variant="h2" tone="ink" className="about-spread__title" id={id} tabIndex={ANCHORS.includes(id) ? -1 : undefined}>{title}</A_Typography>
 }
 
 function TeamStory({ member, feature = false }) {
@@ -80,7 +80,7 @@ function TeamStory({ member, feature = false }) {
     ? <Link to={paths.artist(artist)}>{name}</Link>
     : name
   const byline = <header className="about-team__byline">
-    <h3>{author}</h3>
+    <A_Typography system="v2" variant="h3" tone="ink" className="about-team__name">{author}</A_Typography>
     <p className="about-label">{formatRussianText(role)}</p>
   </header>
   const image = portrait && <img className="about-team__portrait" src={portrait} width={164} height={205}
@@ -118,7 +118,7 @@ export default function P_AboutPage() {
     <div className="about-editorial" lang="ru">
       <section className="about-front-page" aria-labelledby="about-title">
         <header className="about-grid about-hero">
-          <h1 className="about-hero__masthead" id="about-title">История Поляны</h1>
+          <A_Typography system="v2" variant="h1" tone="ink" className="about-hero__masthead" id="about-title">История Поляны</A_Typography>
           <AboutBody className="about-hero__lead">«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.</AboutBody>
           <AboutBody className="about-hero__intro">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться. Так началась и «Поляна»: с общей выставки в мастерской на Васильевском острове.</AboutBody>
           {HOME_MEDIA.historyPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.historyPhoto} width={854} height={1007}
@@ -131,7 +131,7 @@ export default function P_AboutPage() {
           <ol className="about-history__timeline">
             {ABOUT_TIMELINE.map(({ year, label, text, continuation, event }) => <li className="about-history__entry" key={year}>
               <div className="about-history__story">
-                <h3>{label}</h3>
+                <A_Typography system="v2" variant="h3" tone="ink">{label}</A_Typography>
                 <AboutBody>{text}</AboutBody>
                 {continuation && <AboutBody>{continuation}</AboutBody>}
                 <time className="about-label" dateTime={year}>{year}</time>
@@ -147,7 +147,7 @@ export default function P_AboutPage() {
         <div className="spatial-grid about-practices__composition">
           <AboutHeading id="about-practices" title="Художественные практики" />
           <div className="about-practices__copy">
-            <h3>Свой способ работать</h3>
+            <A_Typography system="v2" variant="h3" tone="ink">Свой способ работать</A_Typography>
             <AboutBody>Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.</AboutBody>
             <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
           </div>
@@ -188,16 +188,16 @@ export default function P_AboutPage() {
       <section className="about-grid about-spread about-contact" aria-labelledby="about-contact">
         <AboutHeading id="about-contact" title="Продолжить разговор" />
         <div className="about-contact__press">
-          <h3>Для прессы</h3>
+          <A_Typography system="v2" variant="h3" tone="ink">Для прессы</A_Typography>
           <AboutBody>Напишите команде, если нужны сведения о выставке, материалы для публикации или контакты участника проекта. Если хотите использовать фотографии, уточните у команды, как получить разрешение и указать авторство.</AboutBody>
         </div>
         <div className="about-contact__work">
-          <h3>Сотрудничество</h3>
+          <A_Typography system="v2" variant="h3" tone="ink">Сотрудничество</A_Typography>
           <AboutBody>Расскажите, что вы хотите сделать вместе с «Поляной», для кого этот проект и в какие сроки вы его задумываете.</AboutBody>
           <AboutLink href={'mailto:' + SPACE.collaborationEmail}>{SPACE.collaborationEmail}</AboutLink>
         </div>
         <div className="about-contact__visit">
-          <h3>Планируете визит?</h3>
+          <A_Typography system="v2" variant="h3" tone="ink">Планируете визит?</A_Typography>
           <AboutBody>Адрес, время и условия посещения смотрите в карточке конкретного события.</AboutBody>
           <div className="about-contact__visit-links">
             <AboutLink to={paths.events}>к событиям</AboutLink>
