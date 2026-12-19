@@ -132,13 +132,6 @@
   align-content: start;
   gap: 12px;
 }
-.about-big-number {
-  display: block;
-  color: var(--ink);
-  font: 400 clamp(64px, 10vw, 168px)/.76 var(--font-heading-next);
-  letter-spacing: -.095em;
-  white-space: nowrap;
-}
 @media (min-width: 701px) {
   .about-history__timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .about-history__entry:nth-child(1) { grid-column: 1; }
@@ -152,7 +145,8 @@
   column-gap: var(--grid-column-gap);
 }
 .folio--about .about-practices__composition {
-  --practice-image-bleed: calc(var(--about-edge) + max(0px, (100cqw - var(--about-max)) / 2));
+  --practice-outer-extra: max(0px, calc((100cqw - var(--about-max)) / 2));
+  --practice-image-bleed: calc(var(--about-edge) + var(--practice-outer-extra));
   --practice-grid-size: max(45rem, calc(100svh - 2 * var(--grid-margin-y)));
   --practice-row: calc((var(--practice-grid-size) - 3 * var(--grid-row-gap)) / 4);
   --practice-row-gutter: var(--grid-row-gap);
@@ -203,10 +197,9 @@
   }
   .folio--about .about-practices__artwork--vase > .artwork-card__image-link { margin-inline-end: 0; }
 }
-.about-formats__stat { grid-column: 1 / span 3; display: grid; gap: 16px; }
-.about-formats__stat p { max-inline-size: 18ch; }
-.about-formats__copy { grid-column: 5 / span 3; display: grid; gap: 16px; }
-.about-formats__programme { grid-column: 9 / -1; display: grid; gap: 12px; }
+.folio--about .about-formats > .about-spread__title { grid-column: 1 / -1; text-transform: none; }
+.about-formats__copy { display: grid; gap: 16px; }
+.about-formats__programme { display: grid; gap: 12px; }
 .about-formats__programme ul { list-style: none; margin: 0; padding: 0; }
 .about-formats__programme li {
   border-block-start: 1px solid var(--about-rule);
@@ -218,6 +211,18 @@
 }
 .about-formats__programme time { font-size: .79em; color: var(--muted); }
 .about-formats__programme li span { font-family: var(--font-heading-next); }
+
+@media (min-width: 701px) {
+  .about-formats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-formats__copy { grid-column: 1; }
+  .about-formats__programme { grid-column: 3 / -1; }
+  .about-formats__programme, .about-formats__programme ul, .about-formats__programme li {
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: var(--about-gap);
+  }
+  .about-formats__programme > *, .about-formats__programme li { grid-column: 1 / -1; }
+}
 .about-team__intro { grid-column: 1 / span 5; max-inline-size: 40ch; }
 .about-team__roster {
   grid-column: 1 / -1;
@@ -296,8 +301,6 @@
   .folio--about .about-practices__composition { --practice-grid-size: max(50rem, calc(100svh - 2 * var(--grid-margin-y))); }
 }
 @media (min-width: 701px) and (max-width: 980px) {
-  .about-formats__copy { grid-column: 4 / span 4; }
-  .about-formats__programme { grid-column: 9 / -1; }
   .about-projects__archive article, .about-projects__archive article:nth-child(2n) { grid-column: auto / span 6; }
 }
 
@@ -335,10 +338,8 @@
   .about-practices__composition > .about-practices__artwork--vase { grid-column: 2 / -1; grid-row: auto; }
   /* The shared mobile caption inset is already supplied by this page. */
   .folio--about .about-practices__composition .artwork-card__caption { padding-inline: 0; }
-  .about-formats__stat { grid-column: 1 / span 2; }
-  .about-formats__stat p { font-size: .85em; }
-  .about-formats__copy { grid-column: 3 / -1; }
-  .about-formats__programme { grid-column: 2 / -1; }
+  .folio--about .about-formats > .about-spread__title { font-size: clamp(36px, 8.7vw, 60px); }
+  .about-formats__copy, .about-formats__programme { grid-column: 1 / -1; }
   .about-team__intro { grid-column: 1 / -1; }
   .about-team__roster { grid-column: 1 / -1; grid-row: auto; grid-template-columns: minmax(0, 1fr); }
   .about-team__roster li:nth-child(even) { margin-block-start: 0; }

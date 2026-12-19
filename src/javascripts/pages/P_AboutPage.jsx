@@ -16,7 +16,7 @@ import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_FILMS, ABOUT_PROJECTS } from '../data
 import formatRussianText from '../utils/formatRussianText.js'
 import '../../stylesheets/about-editorial.css'
 
-const ANCHORS = ['about-history', 'about-practices', 'about-team']
+const ANCHORS = ['about-history', 'about-practices', 'about-formats', 'about-team']
 const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
 const nonPlaces = EVENTS.find(event => event.id === 'non-places')
 
@@ -133,11 +133,7 @@ export default function P_AboutPage() {
       </section>
 
       <section className="about-grid about-spread about-formats" aria-labelledby="about-formats">
-        <AboutHeading id="about-formats" title="Не только выставки" />
-        <div className="about-formats__stat">
-          <span className="about-big-number">22</span>
-          <p>события за первый год «Поляны»</p>
-        </div>
+        <AboutHeading id="about-formats" title="22 события за первый год «Поляны»" />
         <div className="about-formats__copy">
           <AboutBody>Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.</AboutBody>
           <AboutBody>Кинопрограмму вели Анастасия Степанова и Владимир Горбунов.</AboutBody>
