@@ -100,7 +100,7 @@ export default function P_NonPlacesPage({ exhibition }) {
             <Jump target="non-places-programme">к программе</Jump>
           </div>
         </header>
-        <Photo src={exhibition.image} alt={exhibition.imageAlt} label="NON-PLACES. Вид экспозиции, 2026" className="event-edition__cover" />
+        <Photo src={exhibition.image} alt={exhibition.imageAlt} className="event-edition__cover" />
       </Spread>
 
       <Spread name="works" label="non-places-works" index={1}>
