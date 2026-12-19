@@ -87,8 +87,8 @@
   line-height: 1.08;
   text-wrap: pretty;
 }
-.artist-edition__cv-entries { display: grid; gap: 24px; }
-.artist-edition__cv-entries > div { display: grid; gap: 6px; }
+.artist-edition__cv-entries { display: grid; align-self: start; grid-auto-rows: max-content; gap: 24px; }
+.artist-edition__cv-entries > div { display: grid; grid-auto-rows: max-content; gap: 6px; }
 .folio--artist-edition .artist-edition__cv-entries dt { color: var(--color-artwork-details); line-height: 1.25; }
 .artist-edition__cv-entries dd { text-wrap: pretty; hyphens: auto; overflow-wrap: anywhere; }
 @media (701px <= width <= 1070px) {
@@ -218,12 +218,9 @@
     flex-direction: column;
     justify-content: flex-end;
     align-self: start;
-    min-block-size: calc(100svh - var(--artist-opening-inset) - var(--grid-margin-y) + var(--artist-opening-clearance, 0px));
+    min-block-size: calc(100svh - var(--artist-opening-inset) - var(--grid-margin-y));
   }
   .artist-edition__feature--anima > .artwork-card {
     transform: translateY(var(--artist-opening-lift, 0px));
-  }
-  .artist-edition__feature--anima > .artist-edition__plate-note {
-    transform: translateY(var(--artist-opening-note, 0px));
   }
 }
