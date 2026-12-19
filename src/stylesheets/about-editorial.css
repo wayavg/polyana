@@ -54,12 +54,6 @@
   hyphens: auto;
   overflow-wrap: break-word;
 }
-.about-hero .about-hero__lead {
-  text-align: start;
-  text-wrap: balance;
-  -webkit-hyphens: none;
-  hyphens: none;
-}
 .about-photo img { inline-size: 100%; block-size: auto; }
 .about-photo a { display: block; }
 .about-photo figcaption { margin-block-start: 9px; max-inline-size: 45ch; }
@@ -260,7 +254,18 @@
   font-size: clamp(23px, 2.2vw, 39px);
   overflow-wrap: anywhere;
 }
-.about-team .about-team__story--feature h3:not(.about-label) { font-size: clamp(34px, 4.35vw, 77px); }
+@media (min-width: 961px) {
+  .about-grid.about-team { row-gap: clamp(20px, 2.8vw, 42px); }
+  .about-team__band--front {
+    grid-template-rows: var(--about-viewport-row) auto;
+    row-gap: 0;
+  }
+  .about-team__band--front > .about-team__story--feature {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+  .about-team__band--front > .about-team__story:not(.about-team__story--feature) { grid-row: 2; }
+}
 .about-team__portrait {
   display: block;
   inline-size: 100%;

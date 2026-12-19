@@ -118,8 +118,8 @@ export default function P_AboutPage() {
       <section className="about-front-page" aria-labelledby="about-title">
         <header className="about-grid about-hero">
           <h1 className="about-hero__masthead" id="about-title">История Поляны</h1>
-          <AboutBody className="about-hero__lead">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться. Так началась и «Поляна»: с общей выставки в мастерской на Васильевском острове.</AboutBody>
-          <AboutBody className="about-hero__intro">«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.</AboutBody>
+          <AboutBody className="about-hero__lead">«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.</AboutBody>
+          <AboutBody className="about-hero__intro">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться. Так началась и «Поляна»: с общей выставки в мастерской на Васильевском острове.</AboutBody>
           {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
             alt="Группа участников «Поляны» в зале с яркой инсталляцией" eager />}
           <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
