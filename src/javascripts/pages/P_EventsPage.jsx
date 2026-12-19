@@ -3,6 +3,7 @@ import { useLocation } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_StairScroll from '../atoms/A_StairScroll.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
+import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import O_EventInk from '../organisms/O_EventInk.jsx'
 import O_ExhibitionArchive from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
@@ -42,7 +43,7 @@ export default function P_EventsPage() {
     target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' })
   }
 
-  return <T_ExhibitionLayout title="События" className="folio--events" showTopline={false} catalogHandwriting footer={<O_HomeFooter />}>
+  return <T_ExhibitionLayout title="События" className="folio--events" showTopline={false} catalogHandwriting footer={<O_HomeFooter feature={<M_EventFooterArtwork />} />}>
     <O_EventInk />
     <header className="folio-intro"><h1>выставки<br/>и проекты</h1></header>
     {featured.map(event => <section key={event.id} ref={el => { destinations.current[event.state] = el }}

@@ -13,8 +13,9 @@
 
 .folio--events .event-ink--opening { grid-row: 1 / 2; }
 .folio--events .event-ink--upcoming { grid-row: 2 / 4; }
+.folio--events .event-ink--transition { grid-row: 4 / 6; }
 .folio--events .event-ink--stock { grid-row: 5 / 6; }
-.folio--events .folio-document:not(:has(#events-stock)) .event-ink--stock { display: none; }
+.folio--events .folio-document:not(:has(#events-stock)) :is(.event-ink--transition, .event-ink--stock) { display: none; }
 
 .folio--events .event-ink p {
   inset-inline: max(4px, var(--ink-inset, 4px)) auto;
@@ -40,6 +41,17 @@
 }
 .folio--events .event-ink--upcoming [data-note-slot='2'] { --ink-top: 63%; }
 .folio--events .event-ink--upcoming [data-note-slot='3'] { --ink-top: 83%; }
+
+/* The same two-track measure, shifted inward to columns 2–3. Let
+   the note travel in the full transition aperture, behind both landmarks. */
+.folio--events .event-ink--transition p {
+  --ink-top: calc(var(--stock-title-inset, clamp(42px, 8svh, 90px)) +
+    var(--stock-cue-clearance, 14px) + clamp(60px, 6vw, 92px) + 2px +
+    var(--transition-ink-clearance, clamp(66px, 12svh, 129px)));
+  inset-inline: 0;
+  margin-inline: auto;
+  text-align: center;
+}
 
 .folio--events .event-ink--stock [data-note-slot='1'] {
   --ink-top: 28%;
@@ -79,9 +91,15 @@
     inline-size: calc(100% * 2 / 3);
     font-size: clamp(17px, 4.65vw, 23px);
   }
+  /* Extra shelf rows lengthen the parallax aperture on compact screens. */
+  .folio--events .event-ink--transition p { --transition-ink-clearance: clamp(66px, 8%, 140px); }
   .folio--events .event-ink--opening [data-note-slot='1'],
   .folio--events .event-ink--upcoming [data-note-slot='1'],
   .folio--events .event-ink--stock [data-note-slot='1'] { inset-inline: auto 0; }
   .folio--events .event-ink--opening [data-note-slot='2'],
   .folio--events .event-ink--upcoming [data-note-slot='2'] { inset-inline: 0 auto; }
+}
+
+@media (min-width: 560px) and (max-width: 700px) {
+  .folio--events .event-ink--transition p { --transition-ink-clearance: clamp(98px, 9.2%, 156px); }
 }

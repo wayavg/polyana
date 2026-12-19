@@ -1,10 +1,18 @@
 /* A centered stair sign marks the transition without becoming part of the
    stockroom viewport. Its animation still respects reduced motion. */
+.folio--events .folio-document {
+  --stock-title-inset: clamp(104px, 22svh, 200px);
+  --stock-lower-inset: clamp(32px, 8svh, 84px);
+  --stock-shelf-gap: clamp(72px, 16svh, 160px);
+  --stock-cue-clearance: clamp(12px, 2.3svh, 24px);
+}
 .folio--events .event-stock-cue {
   grid-column: 1 / -1;
   display: grid;
   place-items: center;
-  min-block-size: clamp(124px, 23svh, 215px);
+  /* The lower gap continues across the next section's title inset. */
+  padding-block: calc(var(--stock-title-inset) + var(--stock-cue-clearance))
+    var(--stock-cue-clearance);
 }
 .folio--events .event-stock-cue .stair-scroll {
   --stock-cue-icon: clamp(60px, 6vw, 92px);
@@ -37,20 +45,27 @@
 .folio--events .event-archive > .event-archive__rack {
   min-block-size: 100vh;
   min-block-size: 100svh;
-  gap: clamp(64px, 12svh, 140px);
-  padding-block: clamp(88px, 17svh, 200px) clamp(36px, 9svh, 110px);
+  justify-content: flex-start;
+  gap: var(--stock-shelf-gap);
+  padding-block: var(--stock-title-inset) var(--stock-lower-inset);
 }
 /* On short landscape displays, keep the shelf legible without trapping
    movement. Where boxes wrap, the rack can grow taller than a screen. */
-@media (max-height: 520px) {
-  .folio--events .event-archive > .event-archive__rack {
-    gap: clamp(48px, 11svh, 58px);
-    padding-block: 104px 20px;
+@media (max-height: 680px) {
+  .folio--events .folio-document {
+    --stock-title-inset: 88px;
+    --stock-lower-inset: clamp(24px, 7svh, 48px);
+    --stock-shelf-gap: clamp(54px, 14svh, 102px);
   }
 }
 .folio.folio--events > .folio-document { padding-block-end: 0; }
 
 @media (max-width: 700px) {
+  .folio--events .folio-document {
+    --stock-title-inset: clamp(80px, 15svh, 112px);
+    --stock-shelf-gap: clamp(68px, 13svh, 112px);
+    --stock-cue-clearance: 12px;
+  }
   .folio--events > .home-footer-screen.horizontal-screen {
     grid-template-columns: var(--mobile-grid);
     padding: 0 var(--mobile-inset, 16px) 32px;

@@ -5,7 +5,7 @@ import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { SPACE } from '../data/space.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
-export default function O_HomeFooter() {
+export default function O_HomeFooter({ feature = null }) {
   return (
     <T_HorizontalLayout as="footer" className="home-footer-screen">
       <A_Typography system="v2" variant="h2" as="p" tone="ink" className="home-footer__heading">
@@ -41,6 +41,7 @@ export default function O_HomeFooter() {
           <A_Typography system="v2" variant="footer-link" tone="ink">telegram <A_WalkingPictogram /></A_Typography>
         )}
       </div>
+      {feature}
     </T_HorizontalLayout>
   )
 }
