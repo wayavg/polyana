@@ -93,13 +93,9 @@
 .work-edition__reading { padding-block: calc(var(--ed-row) * .55) var(--ed-row); row-gap: 28px; }
 .work-edition__reading > h2 { grid-column: 1 / span 2; grid-row: 1; }
 .work-edition__text { grid-column: 1; grid-row: 2; }
-.work-edition__exhibition { align-items: center; padding-block: calc(var(--ed-row) * .3) var(--ed-row); }
+.work-edition__exhibition { padding-block: calc(var(--ed-row) * .3) var(--ed-row); }
 @media (min-width: 701px) {
-  .work-edition__exhibition-copy {
-    grid-column: 2;
-    align-self: start;
-    margin-block-start: calc(var(--ed-row) * .65);
-  }
+  .work-edition__exhibition-copy { grid-column: 2; }
 }
 .folio--work-edition .work-edition__exhibition-copy > h2 {
   margin-block-end: 28px;
