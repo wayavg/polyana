@@ -39,18 +39,11 @@
   text-align: center;
   text-transform: none;
 }
-.about-hero__lead {
-  grid-column: 1;
-}
-.about-hero__intro {
-  grid-column: 2;
-  max-inline-size: 41ch;
-}
+.about-hero__intro { max-inline-size: 41ch; }
 .about-body {
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
-.about-hero__photo { grid-column: 3 / -1; }
 .about-photo img { inline-size: 100%; block-size: auto; }
 .about-photo a { display: block; }
 .about-photo figcaption { margin-block-start: 9px; max-inline-size: 45ch; }
@@ -253,19 +246,16 @@
   border-block-start: 1px solid var(--about-rule);
 }
 
+@media (min-width: 701px) {
+  /* Use the middle pair without enlarging the portrait to the full span. */
+  .about-hero :is(.about-hero__lead, .about-hero__intro, .about-hero__photo) { grid-row: 2; }
+  .about-hero__lead { grid-column: 1; }
+  .about-hero__photo { grid-column: 2 / span 2; display: grid; justify-items: center; }
+  .about-hero__photo img { inline-size: min(100%, clamp(296px, 30vw, 456px)); }
+  .about-hero__intro { grid-column: 4; }
+}
+
 @media (min-width: 981px) {
-  /* Photo and caption each occupy one of the two remaining newspaper tracks. */
-  .about-hero__photo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--about-gap);
-    align-items: end;
-  }
-  .about-hero .about-hero__photo figcaption {
-    margin: 0;
-    padding-block-start: 9px;
-    border-block-start: 1px solid var(--about-rule);
-  }
   .about-hero__intro { position: relative; }
   .about-hero__intro::before {
     content: '';
@@ -277,9 +267,6 @@
 }
 
 @media (min-width: 701px) and (max-width: 980px) {
-  .about-hero__lead { grid-area: 2 / 1 / auto / span 2; }
-  .about-hero__intro { grid-area: 3 / 1 / auto / span 2; }
-  .about-hero__photo { grid-row: 2 / span 2; inline-size: min(100%, 328px); }
   .about-practices__copy { grid-column: 1 / span 5; }
   .about-practices__diptych { grid-column: 7 / -1; }
   .about-practices__case-title { grid-column: 1 / span 4; }

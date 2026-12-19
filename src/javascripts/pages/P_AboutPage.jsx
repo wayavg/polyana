@@ -35,7 +35,7 @@ function AboutPhoto({ src, alt, width, height, caption, to, eager = false, class
   const img = <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   return <figure className={'about-photo ' + className}>
     {to ? <Link to={to}>{img}</Link> : img}
-    <figcaption>{formatRussianText(caption)}</figcaption>
+    {caption && <figcaption>{formatRussianText(caption)}</figcaption>}
   </figure>
 }
 
@@ -70,7 +70,7 @@ export default function P_AboutPage() {
           <AboutBody className="about-hero__lead">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться.</AboutBody>
           <AboutBody className="about-hero__intro">«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.</AboutBody>
           {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
-            alt="Группа участников «Поляны» в зале с яркой инсталляцией" caption="Групповая фотография из архива «Поляны»" eager />}
+            alt="Группа участников «Поляны» в зале с яркой инсталляцией" eager />}
           <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
         </header>
 
