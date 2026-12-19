@@ -113,7 +113,7 @@ export default function P_AboutPage() {
     return () => cancelAnimationFrame(frame)
   }, [hash])
 
-  return <T_ExhibitionLayout title="История Поляны" className="folio--about" showTopline={false} footer={<O_HomeFooter feature={<M_EventFooterArtwork />} />}>
+  return <T_ExhibitionLayout title="История Поляны" className="folio--about" showTopline={false} footer={<O_HomeFooter feature={<M_EventFooterArtwork artworkId="gorbunov-fabrika-road" />} />}>
     <div className="about-editorial" lang="ru">
       <section className="about-front-page" aria-labelledby="about-title">
         <header className="about-grid about-hero">

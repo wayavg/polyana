@@ -5,10 +5,9 @@ import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
 import '../../stylesheets/event-footer-artwork.css'
 
-// The same artwork and card variant as Anna Goncharova's home screen.
-const work = ARTWORKS.find(artwork => artwork.id === 'the-room')
-
-export default function M_EventFooterArtwork() {
+// The programme keeps the work from Anna Goncharova's home screen by default.
+export default function M_EventFooterArtwork({ artworkId = 'the-room' }) {
+  const work = ARTWORKS.find(artwork => artwork.id === artworkId)
   const [selectedArtwork, setSelectedArtwork] = useState(null)
   const closeDialog = useCallback(() => setSelectedArtwork(null), [])
   if (!work?.image) return null

@@ -141,6 +141,7 @@
 /* Keep the composition on the homepage's shared spatial grid. The
    regular periodical grid resumes with the sections after practices. */
 .about-practices {
+  border-block-start: 0;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   column-gap: var(--grid-column-gap);
 }
@@ -158,6 +159,7 @@
 }
 .folio--about .about-practices__composition > .about-spread__title {
   grid-column: 1 / -1;
+  text-align: center;
   grid-row: 1;
   margin-block-end: calc(var(--about-viewport-row) - var(--practice-row-gutter));
 }
@@ -390,9 +392,42 @@
 
 }
 
+/* About's landscape artwork fills two tracks. Let this vertical page's
+   footer grow if the image and footer copy are taller than one viewport. */
+.folio--about > .home-footer-screen.horizontal-screen {
+  height: auto;
+  min-height: 100svh;
+  padding-block-end: clamp(48px, 7svh, 96px);
+}
+.folio--about > .home-footer-screen.horizontal-screen > .event-footer-artwork {
+  inline-size: 100%;
+  grid-template-rows: auto;
+  padding-block-end: clamp(16px, 3svh, 34px);
+}
+.folio--about > .home-footer-screen .event-footer-artwork .artwork-card { max-inline-size: none; }
+.folio--about > .home-footer-screen .event-footer-artwork .artwork-card__image { max-block-size: none; }
+
+@media (min-width: 701px) {
+  .folio--about > .home-footer-screen.horizontal-screen {
+    grid-template-rows: repeat(var(--grid-rows), minmax(min-content, 1fr));
+  }
+  .folio--about > .home-footer-screen.horizontal-screen > .home-footer__heading {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 100%;
+  }
+  .folio--about > .home-footer-screen.horizontal-screen > .home-footer__identity { grid-column: 1 / span 2; }
+  .folio--about > .home-footer-screen.horizontal-screen > .event-footer-artwork {
+    grid-column: 3 / -1;
+    align-self: start;
+  }
+}
 @media (max-width: 700px) {
   .folio--about > .home-footer-screen.horizontal-screen {
     grid-template-columns: var(--mobile-grid);
+    min-height: 0;
     padding-inline: var(--mobile-inset, 16px);
+    padding-block-end: clamp(44px, 7svh, 72px);
   }
 }
