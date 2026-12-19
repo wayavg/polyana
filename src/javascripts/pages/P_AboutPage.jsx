@@ -12,11 +12,11 @@ import { ARTISTS } from '../data/artists.js'
 import { ARTWORKS } from '../data/artworks.js'
 import { EVENTS } from '../data/events.js'
 import { SPACE } from '../data/space.js'
-import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_FILMS, ABOUT_PROJECTS } from '../data/about.js'
+import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_PROJECTS } from '../data/about.js'
 import formatRussianText from '../utils/formatRussianText.js'
 import '../../stylesheets/about-editorial.css'
 
-const ANCHORS = ['about-history', 'about-practices', 'about-formats', 'about-team']
+const ANCHORS = ['about-history', 'about-practices', 'about-team']
 const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
 const nonPlaces = EVENTS.find(event => event.id === 'non-places')
 
@@ -130,20 +130,6 @@ export default function P_AboutPage() {
         </div>
         <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
         {selectedArtwork && <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closePurchase} />}
-      </section>
-
-      <section className="about-grid about-spread about-formats" aria-labelledby="about-formats">
-        <AboutHeading id="about-formats" title="22 события за первый год «Поляны»" />
-        <div className="about-formats__copy">
-          <AboutBody>Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.</AboutBody>
-          <AboutBody>Кинопрограмму вели Анастасия Степанова и Владимир Горбунов.</AboutBody>
-        </div>
-        <div className="about-formats__programme">
-          <h3 className="about-label">Из программы киноклуба</h3>
-          <ul>{ABOUT_FILMS.map(({ name, date, datetime }) => <li key={datetime}><time dateTime={datetime}>{date}</time><span>{name}</span></li>)}</ul>
-          <AboutLink to={paths.events}>смотреть программу</AboutLink>
-        </div>
-        <Ink placement="about-ink--formats">{['место для разговора', 'касается другого']}</Ink>
       </section>
 
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">
