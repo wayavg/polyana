@@ -67,7 +67,7 @@
   .home-scroll .home-hero__copy br { display: inline; }
   .home-scroll :is(.type-v2--h1, .type-v2--h2) { font-size: clamp(42px, 11.6vw, 70px); letter-spacing: -.065em; }
   .home-scroll .type-v2--h3 { font-size: clamp(31px, 8.3vw, 48px); letter-spacing: -.06em; }
-  .home-scroll .type-v2--body { font-size: 17px; line-height: 1.18; letter-spacing: -.04em; }
+  :is(.home-scroll, .about-editorial) .type-v2--body { font-size: 17px; line-height: 1.18; letter-spacing: -.04em; }
   .home-scroll .home-artists__author-group { display: contents; }
   .home-scroll .home-artists__card { padding-block-start: 0; }
   .home-scroll .horizontal-screen .artwork-card {

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
+import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import { paths } from '../router/paths.js'
@@ -38,6 +39,12 @@ function AboutPhoto({ src, alt, width, height, caption, to, eager = false, class
   </figure>
 }
 
+function AboutBody({ children, className = '' }) {
+  return <A_Typography system="v2" variant="body" className={['about-body', className].filter(Boolean).join(' ')}>
+    {formatRussianText(children)}
+  </A_Typography>
+}
+
 function AboutHeading({ title, id }) {
   return <h2 className="about-spread__title" id={id} tabIndex={ANCHORS.includes(id) ? -1 : undefined}>{title}</h2>
 }
@@ -60,8 +67,8 @@ export default function P_AboutPage() {
       <section className="about-front-page" aria-labelledby="about-title">
         <header className="about-grid about-hero">
           <h1 className="about-hero__masthead" id="about-title">История Поляны</h1>
-          <p className="about-hero__lead">{formatRussianText('У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться.')}</p>
-          <p className="about-hero__intro">{formatRussianText('«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.')}</p>
+          <AboutBody className="about-hero__lead">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться.</AboutBody>
+          <AboutBody className="about-hero__intro">«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.</AboutBody>
           {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
             alt="Группа участников «Поляны» в зале с яркой инсталляцией" caption="Групповая фотография из архива «Поляны»" eager />}
           <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
@@ -74,9 +81,9 @@ export default function P_AboutPage() {
               className={continuation ? 'about-history__entry about-history__entry--continued' : 'about-history__entry'} key={year}>
               <time className="about-year" dateTime={year}>{year}</time>
               <h3 className="about-label">{label}</h3>
-              <p className="about-history__copy">{formatRussianText(text)}</p>
+              <AboutBody className="about-history__copy">{text}</AboutBody>
               {continuation && <div className="about-history__continuation">
-                <p>{formatRussianText(continuation)}</p>
+                <AboutBody>{continuation}</AboutBody>
                 {event && <AboutLink to={paths.event(event)}>о «Земляничной поляне»</AboutLink>}
               </div>}
             </li>)}
@@ -89,7 +96,7 @@ export default function P_AboutPage() {
         <AboutHeading id="about-practices" title="Как мы работаем" />
         <div className="about-practices__copy">
           <h3>Свой способ работать</h3>
-          <p className="about-justified">{formatRussianText('Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.')}</p>
+          <AboutBody className="about-justified">Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.</AboutBody>
           <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
         </div>
         <div className="about-practices__diptych">
@@ -99,7 +106,7 @@ export default function P_AboutPage() {
         </div>
         <div className="about-practices__case about-grid">
           <div className="about-practices__case-title"><p className="about-label">Выставка-диалог</p><h3>«Альбом»</h3></div>
-          <p className="about-justified about-practices__case-copy">{formatRussianText('Полина Уварова и Дарья Иукканен обратились к гербарию северной флоры. В керамике они воссоздали гербарные листы, а в металле передали формы засушенных растений. Выставку курировала Александра Зайцева.')}</p>
+          <AboutBody className="about-justified about-practices__case-copy">Полина Уварова и Дарья Иукканен обратились к гербарию северной флоры. В керамике они воссоздали гербарные листы, а в металле передали формы засушенных растений. Выставку курировала Александра Зайцева.</AboutBody>
           <div className="about-practices__case-link"><AboutLink to={paths.event('album')}>о выставке «Альбом»</AboutLink></div>
         </div>
         <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
@@ -112,8 +119,8 @@ export default function P_AboutPage() {
           <p>события за первый год «Поляны»</p>
         </div>
         <div className="about-formats__copy">
-          <p className="about-justified">{formatRussianText('Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.')}</p>
-          <p>{formatRussianText('Кинопрограмму вели Анастасия Степанова и Владимир Горбунов.')}</p>
+          <AboutBody className="about-justified">Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.</AboutBody>
+          <AboutBody>Кинопрограмму вели Анастасия Степанова и Владимир Горбунов.</AboutBody>
         </div>
         <div className="about-formats__programme">
           <h3 className="about-label">Из программы киноклуба</h3>
@@ -125,14 +132,14 @@ export default function P_AboutPage() {
 
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">
         <AboutHeading id="about-team" title="Кто делает Поляну" />
-        <p className="about-team__intro">{formatRussianText('Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.')}</p>
+        <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
         {HOME_MEDIA.greenPhoto && <AboutPhoto className="about-team__photo" src={HOME_MEDIA.greenPhoto} width={328} height={272}
           alt="Участники объединения рядом с зелёной инсталляцией" caption="Из архива команды «Поляны»" />}
         <ul className="about-team__roster">
           {ABOUT_TEAM.map(({ name, artist, role, project }) => <li key={name}>
             <h3>{artist && ARTISTS.some(person => person.id === artist) ? <Link to={paths.artist(artist)}>{name}</Link> : name}</h3>
             <p className="about-label">{formatRussianText(role)}</p>
-            <p>{formatRussianText(project)}</p>
+            <AboutBody>{project}</AboutBody>
           </li>)}
         </ul>
         <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
@@ -145,7 +152,7 @@ export default function P_AboutPage() {
           <div className="about-projects__feature-copy">
             <p className="about-label">Персональная выставка · 2026</p>
             <h3>NON-PLACES</h3>
-            <p className="about-justified">{formatRussianText('Анна Гончарова исследует состояние перехода и неопределённости через живопись, инсталляции и видеоарт. Выставку курировала Александра Зайцева.')}</p>
+            <AboutBody className="about-justified">Анна Гончарова исследует состояние перехода и неопределённости через живопись, инсталляции и видеоарт. Выставку курировала Александра Зайцева.</AboutBody>
             <AboutLink to={paths.event(nonPlaces.id)}>смотреть выставку</AboutLink>
           </div>
           <AboutPhoto src={nonPlaces.image} width={1365} height={2048} alt={nonPlaces.imageAlt} caption="NON-PLACES · вид экспозиции, 2026" to={paths.event(nonPlaces.id)} />
@@ -154,7 +161,7 @@ export default function P_AboutPage() {
           {ABOUT_PROJECTS.map(({ id, title, label, copy }) => <article key={id}>
             <p className="about-label">{formatRussianText(label)}</p>
             <h3><Link to={paths.event(id)}>{title}</Link></h3>
-            <p className="about-justified">{formatRussianText(copy)}</p>
+            <AboutBody className="about-justified">{copy}</AboutBody>
           </article>)}
         </div>
         <div className="about-projects__more"><AboutLink to={paths.events + '?status=past'}>смотреть склад</AboutLink></div>
@@ -165,15 +172,15 @@ export default function P_AboutPage() {
         <AboutHeading id="about-contact" title="Продолжить разговор" />
         <div className="about-contact__press">
           <h3>Для прессы</h3>
-          <p>{formatRussianText('Напишите команде, если нужны сведения о выставке, материалы для публикации или контакты участника проекта. Если хотите использовать фотографии, уточните у команды, как получить разрешение и указать авторство.')}</p>
+          <AboutBody>Напишите команде, если нужны сведения о выставке, материалы для публикации или контакты участника проекта. Если хотите использовать фотографии, уточните у команды, как получить разрешение и указать авторство.</AboutBody>
         </div>
         <div className="about-contact__work">
           <h3>Сотрудничество</h3>
-          <p>{formatRussianText('Расскажите, что вы хотите сделать вместе с «Поляной», для кого этот проект и в какие сроки вы его задумываете.')}</p>
+          <AboutBody>Расскажите, что вы хотите сделать вместе с «Поляной», для кого этот проект и в какие сроки вы его задумываете.</AboutBody>
         </div>
         <div className="about-contact__visit">
           <h3>Планируете визит?</h3>
-          <p>{formatRussianText('Адрес, время и условия посещения смотрите в карточке конкретного события.')}</p>
+          <AboutBody>Адрес, время и условия посещения смотрите в карточке конкретного события.</AboutBody>
           <AboutLink to={paths.events}>к событиям</AboutLink>
         </div>
         <div className="about-contact__links">
