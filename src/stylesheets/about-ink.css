@@ -39,9 +39,9 @@
 .about-ink--history { --ink-columns: 3 / span 2; --ink-top: 13%; }
 .about-ink--practices { --ink-bottom: 6%; }
 .about-ink--formats { --ink-bottom: 7%; }
-.about-ink--team { --ink-bottom: 10%; }
+.about-ink--team { --ink-columns: 2 / span 2; --ink-bottom: 10%; text-align: center; }
 .about-ink--projects { --ink-columns: 3 / span 2; --ink-bottom: 5%; }
-.about-ink--contact { --ink-columns: 3 / span 2; --ink-bottom: 8%; }
+.about-ink--contact { --ink-columns: 2 / span 2; --ink-bottom: 8%; text-align: center; }
 
 @media (max-width: 700px) {
   /* Like on the home page: two out of three full-bleed tracks. Only the
@@ -58,14 +58,15 @@
   }
 
   .about-ink > span:not(:nth-child(2)) { -webkit-text-stroke: .4px currentColor; }
+  .about-ink > .about-ink__expanded { display: none; }
 
   .about-ink--hero { --ink-columns: 1 / span 2; --ink-bottom: 8%; }
   .about-ink--history { --ink-top: 15%; }
   .about-ink--practices { --ink-bottom: 11%; }
   .about-ink--formats { --ink-columns: 2 / span 2; --ink-bottom: 4%; }
-  .about-ink--team { --ink-bottom: 8%; }
+  .about-ink--team { --ink-columns: 1 / span 2; --ink-bottom: 8%; text-align: start; }
   .about-ink--projects { --ink-bottom: 4%; }
-  .about-ink--contact { --ink-columns: 1 / span 2; --ink-bottom: 4%; }
+  .about-ink--contact { --ink-columns: 1 / span 2; --ink-bottom: 4%; text-align: start; }
   :is(.about-ink--history, .about-ink--projects) { --ink-columns: 2 / span 2; }
   :is(.about-ink--history, .about-ink--formats, .about-ink--projects) { text-align: end; }
 }

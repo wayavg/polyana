@@ -32,7 +32,8 @@ function AboutLink({ to, href, children, ...props }) {
 
 function Ink({ children, placement = '' }) {
   return <div className="home-notes about-ink-layer" aria-hidden="true">
-    <p className={'about-ink ' + placement}>{children.map((line, index) => <span key={index}>{line}</span>)}</p>
+    <p className={'about-ink ' + placement}>{children.map((line, index) =>
+      <span className={index > 1 ? 'about-ink__expanded' : undefined} key={line}>{line}</span>)}</p>
   </div>
 }
 
@@ -122,7 +123,7 @@ export default function P_AboutPage() {
           <AboutBody className="about-hero__intro">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться. Так началась и «Поляна»: с общей выставки в мастерской на Васильевском острове.</AboutBody>
           {HOME_MEDIA.historyPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.historyPhoto} width={854} height={1007}
             alt="Группа участников «Поляны» в зале с яркой инсталляцией" eager />}
-          <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
+          <Ink placement="about-ink--hero">{['здесь встретились разные почерки. ни один не стал похож на соседний.', 'сначала мастерская, потом открытая дверь.', 'то, что было разговором за столом, однажды стало выставкой.']}</Ink>
         </header>
 
         <section className="about-grid about-history" aria-labelledby="about-history">
@@ -138,7 +139,7 @@ export default function P_AboutPage() {
               </div>
             </li>)}
           </ol>
-          <Ink placement="about-ink--history">{['оставить след', 'здесь встретились']}</Ink>
+          <Ink placement="about-ink--history">{['от биржевой линии до переулка каховского.', 'у каждого места остаётся свой след.', 'одна дверь закрылась, рядом открылась другая. работы и разговоры переехали вместе.']}</Ink>
         </section>
       </section>
 
@@ -156,7 +157,7 @@ export default function P_AboutPage() {
               ? 'home-artwork about-practices__artwork--transition'
               : 'home-works__card about-practices__artwork--vase'} />)}
         </div>
-        <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
+        <Ink placement="about-ink--practices">{['приблизиться, чтобы увидеть материал. отойти, чтобы увидеть работу.', 'сбоку заметно то, чего не видно в упор.', 'металл, краска и керамика по-разному держат след руки.']}</Ink>
         {selectedArtwork && <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closePurchase} />}
       </section>
 
@@ -170,7 +171,7 @@ export default function P_AboutPage() {
         <div className="about-team__band about-team__band--staff">
           {ABOUT_TEAM.slice(3).map(member => <TeamStory key={member.name} member={member} />)}
         </div>
-        <Ink placement="about-ink--team">{['здесь встретились', 'место для разговора']}</Ink>
+        <Ink placement="about-ink--team">{['за одним столом говорят на разных языках.', 'кто-то собирает выставку. кто-то дописывает к ней текст.', 'оставить рядом место для чужой работы, даже если свой почерк совсем другой.']}</Ink>
       </section>
 
       <section className="about-grid about-spread about-projects" aria-labelledby="about-projects">
@@ -179,7 +180,7 @@ export default function P_AboutPage() {
           <ExhibitionArchiveRacks events={completedEvents} visibleEventIds={featuredProjectIds} />
         </div>
         <div className="about-projects__more"><AboutLink to={paths.events + '?status=past'}>смотреть склад</AboutLink></div>
-        <Ink placement="about-ink--projects">{['оставить след', 'посмотри сбоку']}</Ink>
+        <Ink placement="about-ink--projects">{['когда выставка заканчивается, её складывают в коробки.', 'на крышке остаётся имя, внутри — следы работы.', 'из этих коробок однажды можно собрать совсем другой рассказ.']}</Ink>
       </section>
 
       <section className="about-grid about-spread about-contact" aria-labelledby="about-contact">
@@ -201,7 +202,7 @@ export default function P_AboutPage() {
             <AboutLink href={SPACE.telegramUrl}>анонсы в Telegram</AboutLink>
           </div>
         </div>
-        <Ink placement="about-ink--contact">{['место для разговора', 'почерк к почерку']}</Ink>
+        <Ink placement="about-ink--contact">{['выставка заканчивается. разговор не обязательно.', 'можно вернуться к работе и посмотреть иначе.', 'оставить дверь приоткрытой для следующей встречи.']}</Ink>
       </section>
     </div>
   </T_ExhibitionLayout>

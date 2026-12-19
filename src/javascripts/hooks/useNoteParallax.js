@@ -7,30 +7,102 @@ const setTravel = (element, axis, distance) => {
   if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value)
 }
 
-function startHorizontal(viewport, layers, maxTravel) {
+const hundredths = value => Math.round(value * 100)
+const blurInset = 7
+
+// Measure the interval in which the copy can be on screen, allowing for
+// its motion and the soft edge of the ink. Outside it, holding the endpoint
+// is invisible. All notes on the page use a single rate inside the interval.
+function inkWindow(note, start, end, size, phaseBefore, phaseAfter, limit, minPhase, maxPhase) {
+  note.low = Math.max(-limit, Math.min(0, blurInset - start))
+  note.high = Math.min(limit, Math.max(0, size - end - blurInset))
+  note.enter = clamp(start + note.low - phaseBefore - blurInset, minPhase, maxPhase)
+  note.exit = clamp(end + note.high + phaseAfter + blurInset, minPhase, maxPhase)
+  note.active = note.exit > note.enter
+}
+
+function fitInkWindows(notes, preferredRate) {
+  const active = notes.filter(note => note.active)
+  const rate = active.reduce((rate, { low, high, enter, exit }) =>
+    Math.min(rate, (high - low) / (exit - enter)), preferredRate)
+  for (const note of active) {
+    // Stay as close as possible to the original position at the rest point.
+    note.origin = clamp(-note.rest * rate, note.low - note.enter * rate, note.high - note.exit * rate)
+  }
+  return rate
+}
+
+function paintInk(note, axis, phase, rate) {
+  if (!note.active) return
+  setTravel(note.element, axis, note.origin + clamp(phase, note.enter, note.exit) * rate)
+}
+
+function startHorizontal(viewport, layers) {
+  const entries = layers.map(layer => ({
+    layer, notes: Array.from(layer.children, element => ({ element, rest: 0 })),
+  }))
+  const notes = entries.flatMap(entry => entry.notes)
   let raf = 0
-  // Use the rendered coordinates, not scrollLeft: the horizontal loop
-  // can reorder the flex children at either end of the carousel.
+  let needsMeasure = true
+  let rate = 0
+  let canScroll = false
+
+  const measure = width => {
+    needsMeasure = false
+    canScroll = viewport.scrollWidth > viewport.clientWidth
+    if (!canScroll) {
+      notes.forEach(({ element }) => element.style.removeProperty('--notes-travel-x'))
+      return
+    }
+    const range = document.createRange()
+    for (const { layer, notes } of entries) {
+      const panel = layer.parentElement.getBoundingClientRect()
+      for (const note of notes) {
+        const { element } = note
+        range.selectNodeContents(element)
+        // The layout box may span two complete tracks. The ink does not.
+        const ink = range.getBoundingClientRect()
+        note.active = false
+        if (!ink.width || !ink.height || !panel.width) continue
+        const shifted = parseFloat(element.style.getPropertyValue('--notes-travel-x')) || 0
+        inkWindow(note, ink.left - panel.left - shifted, ink.right - panel.left - shifted,
+          panel.width, width, 0, Math.min(144, width * .12), -Infinity, Infinity)
+      }
+    }
+    rate = fitInkWindows(notes, .12)
+  }
   const paint = () => {
     raf = 0
     const frame = viewport.getBoundingClientRect()
-    layers.forEach(layer => {
-      const panel = layer.parentElement.getBoundingClientRect()
-      const limit = Math.min(panel.width * .24, frame.width * .24, maxTravel)
-      setTravel(layer, 'x', clamp((frame.left - panel.left) * .24, -limit, limit))
+    if (needsMeasure) measure(frame.width)
+    if (!canScroll) return
+    // Rendered coordinates survive the home loop's flex reordering and
+    // scrollLeft rebasing. New phases are read before any style writes.
+    const positions = entries.map(({ layer }) => frame.left - layer.parentElement.getBoundingClientRect().left)
+    entries.forEach(({ notes }, index) => {
+      notes.forEach(note => paintInk(note, 'x', positions[index], rate))
     })
   }
   const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
-  const resize = new ResizeObserver(queue)
+  const invalidateLayout = () => {
+    needsMeasure = true
+    queue()
+  }
+  const resize = new ResizeObserver(invalidateLayout)
   resize.observe(viewport)
-  layers.forEach(layer => resize.observe(layer.parentElement))
+  for (const { layer, notes } of entries) {
+    resize.observe(layer)
+    notes.forEach(({ element }) => resize.observe(element))
+  }
+  document.fonts?.addEventListener('loadingdone', invalidateLayout)
   viewport.addEventListener('scroll', queue, { passive: true })
   paint()
   return () => {
     viewport.removeEventListener('scroll', queue)
+    document.fonts?.removeEventListener('loadingdone', invalidateLayout)
     resize.disconnect()
     if (raf) cancelAnimationFrame(raf)
-    layers.forEach(layer => layer.style.removeProperty('--notes-travel-x'))
+    notes.forEach(({ element }) => element.style.removeProperty('--notes-travel-x'))
   }
 }
 
@@ -38,48 +110,43 @@ function startVertical(viewport, layers) {
   const entries = layers.map(layer => ({
     layer, notes: Array.from(layer.children, element => ({ element })),
   }))
+  const notes = entries.flatMap(entry => entry.notes)
+  const page = document.scrollingElement || document.documentElement
+  const chrome = 128
   let raf = 0
   let needsMeasure = true
   let viewportWidth = window.innerWidth
-  let anchor = window.innerHeight * .5
+  let viewportHeight = window.innerHeight
+  let rate = 0
+  let end = 0
 
-  // Keep the entire note, including its soft blur, between its panel's
-  // edges. Read document coordinates and sizes only when the layout changes.
   const measure = y => {
     needsMeasure = false
-    entries.forEach(entry => {
-      const { layer, notes } = entry
-      entry.top = layer.getBoundingClientRect().top + y
-      const height = layer.clientHeight
-      entry.bottom = entry.top + height
-      notes.forEach(note => {
-        const top = note.element.offsetTop
-        const size = note.element.offsetHeight
-        const limit = Math.min(68, height * .16)
-        const min = 5 - top
-        const max = height - top - size - 5
-        note.center = top + size / 2
-        note.min = Math.max(min, Math.min(max, -limit))
-        note.max = Math.min(max, Math.max(min, limit))
-      })
-    })
+    end = Math.max(0, page.scrollHeight - Math.max(1, viewportHeight - chrome))
+    for (const { layer, notes } of entries) {
+      const box = layer.getBoundingClientRect()
+      const top = box.top + y
+      for (const note of notes) {
+        const { element } = note
+        const height = element.offsetHeight
+        const start = element.offsetTop
+        note.active = false
+        if (!height || !box.height) continue
+        inkWindow(note, start, start + height, box.height,
+          viewportHeight + chrome, 0, Math.min(115, box.height * .22), -top, end - top)
+        note.enter += top
+        note.exit += top
+        note.rest = top + start + height / 2 - viewportHeight / 2
+      }
+    }
+    rate = fitInkWindows(notes, .14)
   }
   const paint = () => {
     raf = 0
     const y = window.scrollY
     if (needsMeasure) measure(y)
-    const scrollTop = Math.max(0, y)
-    const mid = scrollTop + anchor
-    const before = scrollTop - 128
-    const after = scrollTop + window.innerHeight + 128
-    // Culling uses cached document geometry too: no late observer activation
-    // when the first note enters view, and no per-frame layout queries.
-    for (const { notes, top, bottom } of entries) {
-      if (bottom <= before || top >= after || bottom <= top) continue
-      notes.forEach(note => {
-        setTravel(note.element, 'y', clamp((mid - top - note.center) * .14, note.min, note.max))
-      })
-    }
+    const phase = clamp(y, 0, end)
+    notes.forEach(note => paintInk(note, 'y', phase, rate))
   }
   const queue = () => { if (!raf) raf = requestAnimationFrame(paint) }
   const invalidateLayout = () => {
@@ -87,20 +154,18 @@ function startVertical(viewport, layers) {
     queue()
   }
   const onViewportResize = () => {
-    // The address bar or in-app chrome changes only height during a swipe.
-    // Keep that change from injecting a separate translation into the ink.
+    // Height-only changes from a browser bar do not add a separate motion.
     if (window.innerWidth === viewportWidth) return
     viewportWidth = window.innerWidth
-    anchor = window.innerHeight * .5
+    viewportHeight = window.innerHeight
     invalidateLayout()
   }
   const resize = new ResizeObserver(invalidateLayout)
   resize.observe(viewport)
-  entries.forEach(({ layer, notes }) => {
+  for (const { layer, notes } of entries) {
     resize.observe(layer)
     notes.forEach(({ element }) => resize.observe(element))
-  })
-  // Mobile content uses the document's native vertical scroll.
+  }
   window.addEventListener('scroll', queue, { passive: true })
   window.addEventListener('resize', onViewportResize, { passive: true })
   paint()
@@ -109,11 +174,9 @@ function startVertical(viewport, layers) {
     window.removeEventListener('resize', onViewportResize)
     resize.disconnect()
     if (raf) cancelAnimationFrame(raf)
-    entries.forEach(({ notes }) => notes.forEach(({ element }) => element.style.removeProperty('--notes-travel-y')))
+    notes.forEach(({ element }) => element.style.removeProperty('--notes-travel-y'))
   }
 }
-
-const hundredths = value => Math.round(value * 100)
 
 function setCatalogueRate(entries, maximum) {
   let rate = maximum
@@ -264,7 +327,7 @@ function startCatalogueVertical(viewport, layers) {
 }
 
 export default function useNoteParallax(viewportRef, {
-  enabled = true, refreshKey = '', horizontal = true, catalogue = false, maxHorizontalTravel = Infinity
+  enabled = true, refreshKey = '', horizontal = true, catalogue = false
 } = {}) {
   useLayoutEffect(() => {
     const viewport = viewportRef.current
@@ -281,7 +344,7 @@ export default function useNoteParallax(viewportRef, {
       else if (catalogue) stopMotion = vertical
         ? startCatalogueVertical(viewport, layers) : startCatalogueHorizontal(viewport)
       else stopMotion = vertical
-        ? startVertical(viewport, layers) : startHorizontal(viewport, layers, maxHorizontalTravel)
+        ? startVertical(viewport, layers) : startHorizontal(viewport, layers)
     }
     mobile.addEventListener('change', configure)
     reduced.addEventListener('change', configure)
@@ -291,5 +354,5 @@ export default function useNoteParallax(viewportRef, {
       reduced.removeEventListener('change', configure)
       stopMotion?.()
     }
-  }, [viewportRef, enabled, refreshKey, horizontal, catalogue, maxHorizontalTravel])
+  }, [viewportRef, enabled, refreshKey, horizontal, catalogue])
 }
