@@ -1,0 +1,134 @@
+/* A vertical programme on the four-column desktop grid. The intro and
+   current exhibition share the first spread, then the next poster and the
+   archive each get their own row. Event details retain their own layout. */
+.folio--events .folio-document {
+  --programme-gap: clamp(20px, 2.2vw, 42px);
+  --programme-space: clamp(104px, 11vw, 192px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--programme-space) var(--programme-gap);
+  width: min(100%, 1740px);
+  margin-inline: auto;
+  padding: clamp(140px, 15vh, 220px) var(--gutter) clamp(90px, 10vw, 160px);
+}
+
+.folio--events .folio-document > .folio-intro {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  align-self: center;
+  width: auto;
+  padding: 18px 0 52px;
+}
+
+.folio--events .folio-intro::after { display: none; }
+
+.folio--events .folio-document > .event-leaf {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  scroll-margin-block-start: 124px;
+}
+
+.folio--events .event-leaf--current { grid-column: 3 / span 2; grid-row: 1; }
+.folio--events .event-leaf--upcoming { grid-column: 1 / span 2; grid-row: 2; }
+
+.folio--events .event-archive {
+  grid-column: 1 / -1;
+  display: grid;
+  min-width: 0;
+  scroll-margin-block-start: 124px;
+}
+
+.folio--events .event-archive__rack {
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+
+.folio--events .event-card__heading > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+@media (min-width: 701px) {
+  .folio--events .event-leaf .event-card {
+    height: auto;
+    min-height: clamp(460px, 62svh, 660px);
+    aspect-ratio: 1.08;
+    gap: clamp(52px, 8vh, 112px);
+    padding: clamp(12px, 1.4vw, 20px);
+  }
+
+  /* A short viewport no longer makes the posters shrink or lose captions. */
+  .folio--events .event-leaf .event-card .type-v2--h3 {
+    font-size: clamp(36px, 3.4vw, 52px);
+  }
+  .folio--events .event-leaf .event-card :is(.event-card__credits, .event-card__details > .type-v2--body) {
+    display: block;
+  }
+  .folio--events .event-leaf .event-card :is(.event-card__schedule, .event-card__info) {
+    padding: clamp(10px, 1vw, 16px);
+  }
+  .folio--events .event-leaf .event-card__details { padding: 0; }
+}
+
+@media (min-width: 701px) and (max-width: 1239px) {
+  .folio--events .event-archive__shelf {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1.27fr);
+    gap: clamp(28px, 5vw, 65px) 0;
+    padding: 0;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+
+  .folio--events .event-archive__bay {
+    align-self: end;
+    padding: 0 5px 2px;
+    border-bottom: 5px solid #48433c;
+    box-shadow: 0 2px 0 #c4bcb0;
+  }
+
+  .folio--events .event-archive__bay:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  .folio--events .event-archive__bay:last-child:nth-child(3n + 2) .archive-crate--frame { width: 82%; }
+}
+
+@media (min-width: 701px) and (max-width: 920px) {
+  .folio--events .folio-document {
+    --programme-space: 112px;
+    row-gap: var(--programme-space);
+    padding-block-start: 120px;
+  }
+  .folio--events .folio-document > .folio-intro {
+    grid-column: 1 / span 3;
+    grid-row: auto;
+    padding: 0;
+    margin-block-end: -42px;
+  }
+  .folio--events .event-leaf--current { grid-column: 2 / span 3; grid-row: auto; }
+  .folio--events .event-leaf--upcoming { grid-column: 1 / span 3; grid-row: auto; }
+}
+
+@media (max-width: 700px) {
+  .folio--events .folio-document {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mobile-space, 33.333svh) 0;
+    padding: 96px 0 var(--mobile-space, 33.333svh);
+  }
+  .folio--events .folio-document > .folio-intro {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 0 var(--mobile-inset, 16px);
+    gap: 16px;
+  }
+  .folio--events .folio-document > .event-leaf {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+    gap: 16px;
+    scroll-margin-block-start: 64px;
+  }
+  .folio--events .event-archive { scroll-margin-block-start: 76px; }
+  .folio--events .event-archive__rack { padding-inline: var(--mobile-inset, 16px); }
+}

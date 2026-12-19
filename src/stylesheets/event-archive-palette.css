@@ -1,0 +1,6 @@
+/* Archive palette trial: remove this import to restore warm materials.
+   The filter preserves paper, stamps, tape and shelf detail, and never
+   reaches the featured posters. */
+.folio--events .event-archive__shelf {
+  filter: grayscale(var(--archive-grayscale, 1));
+}

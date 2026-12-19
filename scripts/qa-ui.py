@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         page.evaluate("document.fonts.ready")
     def check(expected, label):
         assert expected, label
-    routes = {"/":"x", "/works":"x", "/artists":"fit", "/events":"x", "/events/non-places":"x", "/events/paradise":"x", "/about":"y", "/artists/anna-goncharova":"y", "/works/light":"y"}
+    routes = {"/":"x", "/works":"x", "/artists":"fit", "/events":"y", "/events/non-places":"x", "/events/paradise":"x", "/about":"y", "/artists/anna-goncharova":"y", "/works/light":"y"}
     for width,height in [(1440,800),(390,844)]:
         page.set_viewport_size({"width":width,"height":height})
         for route,axis in routes.items():
@@ -206,6 +206,8 @@ with sync_playwright() as pw:
     archive = events.locator(".event-archive")
     expect(archive.get_by_role("heading", name="Архив")).to_be_visible()
     expect(archive.locator(".archive-crate")).to_have_count(7)
+    expect(archive.locator(".event-archive__shelf").first).to_have_css("filter", "grayscale(1)")
+    expect(events.locator(".event-card__image").first).to_have_css("filter", "none")
     for width,height in [(1440,800),(390,844)]:
         page.set_viewport_size({"width":width,"height":height})
         goto("/events")
