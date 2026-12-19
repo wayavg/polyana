@@ -55,36 +55,34 @@ export default function P_AboutPage() {
     return () => cancelAnimationFrame(frame)
   }, [hash])
 
-  return <T_ExhibitionLayout title="О Поляне" className="folio--about" showTopline={false} footer={<O_HomeFooter />}>
+  return <T_ExhibitionLayout title="История Поляны" className="folio--about" showTopline={false} footer={<O_HomeFooter />}>
     <div className="about-editorial" lang="ru">
-      <header className="about-grid about-hero">
-        <div className="about-hero__type">
-          <h1>о Поляне</h1>
+      <section className="about-front-page" aria-labelledby="about-title">
+        <header className="about-grid about-hero">
+          <h1 className="about-hero__masthead" id="about-title">История Поляны</h1>
           <p className="about-hero__lead">{formatRussianText('У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться.')}</p>
           <p className="about-hero__intro">{formatRussianText('«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.')}</p>
-        </div>
-        {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
-          alt="Группа участников «Поляны» в зале с яркой инсталляцией" caption="Групповая фотография из архива «Поляны»" eager />}
-        <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
-      </header>
-
-      <section className="about-grid about-spread about-history" aria-labelledby="about-history">
-        <header className="about-history__masthead">
-          <AboutHeading id="about-history" title="история Поляны" />
+          {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
+            alt="Группа участников «Поляны» в зале с яркой инсталляцией" caption="Групповая фотография из архива «Поляны»" eager />}
+          <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
         </header>
-        <ol className="about-history__timeline">
-          {ABOUT_TIMELINE.map(({ year, label, text, continuation, event }) => <li
-            className={continuation ? 'about-history__entry about-history__entry--continued' : 'about-history__entry'} key={year}>
-            <time className="about-year" dateTime={year}>{year}</time>
-            <h3 className="about-label">{label}</h3>
-            <p className="about-history__copy">{formatRussianText(text)}</p>
-            {continuation && <div className="about-history__continuation">
-              <p>{formatRussianText(continuation)}</p>
-              {event && <AboutLink to={paths.event(event)}>о «Земляничной поляне»</AboutLink>}
-            </div>}
-          </li>)}
-        </ol>
-        <Ink placement="about-ink--history">{['оставить след', 'здесь встретились']}</Ink>
+
+        <section className="about-grid about-history" aria-labelledby="about-history">
+          <h2 className="about-history__label" id="about-history" tabIndex={-1}>Как всё началось</h2>
+          <ol className="about-history__timeline">
+            {ABOUT_TIMELINE.map(({ year, label, text, continuation, event }) => <li
+              className={continuation ? 'about-history__entry about-history__entry--continued' : 'about-history__entry'} key={year}>
+              <time className="about-year" dateTime={year}>{year}</time>
+              <h3 className="about-label">{label}</h3>
+              <p className="about-history__copy">{formatRussianText(text)}</p>
+              {continuation && <div className="about-history__continuation">
+                <p>{formatRussianText(continuation)}</p>
+                {event && <AboutLink to={paths.event(event)}>о «Земляничной поляне»</AboutLink>}
+              </div>}
+            </li>)}
+          </ol>
+          <Ink placement="about-ink--history">{['оставить след', 'здесь встретились']}</Ink>
+        </section>
       </section>
 
       <section className="about-grid about-spread about-practices" aria-labelledby="about-practices">
