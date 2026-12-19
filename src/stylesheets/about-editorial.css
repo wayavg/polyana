@@ -244,15 +244,6 @@
   align-items: start;
   gap: clamp(10px, 1.15vw, 18px);
 }
-.about-team__story::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(-1 * var(--about-gap) / 2);
-  border-inline-start: 1px solid var(--about-rule);
-  pointer-events: none;
-}
-.about-team__story:first-child::before { display: none; }
 .about-team__story--feature {
   grid-column: span 2;
   grid-template-columns: subgrid;
@@ -288,8 +279,6 @@
   .about-team__story--feature { grid-column: 1 / -1; }
   .about-team__story--feature .about-team__portrait { grid-column: 1 / span 2; }
   .about-team__story--feature .about-team__story-copy { grid-column: 3 / span 2; }
-  .about-team__band--front .about-team__story:nth-child(2)::before,
-  .about-team__band--staff .about-team__story:nth-child(odd)::before { display: none; }
 }
 /* A tighter three-bay selection from the same workshop shelving. */
 .about-projects__archive {
@@ -376,7 +365,6 @@
     border-block-start: 1px solid var(--about-rule);
   }
   .about-team__band--front .about-team__story:first-child { border: 0; padding-block-start: 0; }
-  .about-team__story::before { display: none; }
   .about-team__story :is(.about-team__byline, .about-team__story-copy) { grid-column: 1 / -1; }
   .about-team__story .about-team__portrait { grid-column: 1 / span 2; }
   .about-team__story:nth-child(even) .about-team__portrait { grid-column: 2 / span 2; }
