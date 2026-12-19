@@ -10,6 +10,7 @@ import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
+import { getArtistPortfolioCover } from '../data/artistCatalogue.js'
 import { ARTWORKS } from '../data/artworks.js'
 import { ABOUT_TEAM } from '../data/about.js'
 import { PROGRAMME, programmeLabel } from '../data/programme.js'
@@ -98,7 +99,7 @@ function useOpeningPlateEdge(heroRef, enabled) {
   useLayoutEffect(() => {
     const hero = heroRef.current
     if (!enabled || !hero) return
-    const feature = hero.querySelector('.artist-edition__feature--anima')
+    const feature = hero.querySelector('.artist-edition__feature--opening')
     if (!feature) return
     const align = () => hero.style.setProperty('--artist-opening-lift',
       (hero.getBoundingClientRect().top - feature.getBoundingClientRect().top) + 'px')
@@ -120,7 +121,10 @@ function useOpeningPlateEdge(heroRef, enabled) {
 const FOOTER_WORK_BY_ARTIST = {
   'anna-goncharova': 'krasnaya',
   'ilya-shalashov': 'the-room',
-  'polina-uvarova': 'gorbunov-fabrika-road'
+  'polina-uvarova': 'gorbunov-fabrika-road',
+  'anton-shulgin': 'movement',
+  'nikolai-bakulev': 'vase-left',
+  'vladimir-gorbunov': 'distance'
 }
 
 function ArtistSheet({ artist }) {
@@ -128,13 +132,14 @@ function ArtistSheet({ artist }) {
   const heroRef = useRef(null)
   const close = useCallback(() => setSelected(null), [])
   const profile = artist.editorial || {}
-  const notes = artist.id === 'ilya-shalashov' ? ILYA_NOTES : NOTES
+  const notes = artist.id === 'ilya-shalashov' ? ILYA_NOTES : { ...NOTES, ...profile.notes }
   const team = ABOUT_TEAM.find(person => person.artist === artist.id)
   const works = ARTWORKS.filter(w => w.artistId === artist.id && w.image)
-  const plate = works.find(w => w.id === profile.selectedWorkId || w.slug === profile.selectedWorkId) || works[0]
+  const featuredWork = works.find(w => w.id === profile.selectedWorkId || w.slug === profile.selectedWorkId)
+  const portfolioCover = featuredWork ? null : getArtistPortfolioCover(artist, profile.selectedWorkId)
+  const plate = featuredWork || portfolioCover || works[0]
   const selectedWorks = works.filter(w => w !== plate)
-  const edgeOpeningPlate = artist.id === 'ilya-shalashov' && plate?.id === 'anima'
-  useOpeningPlateEdge(heroRef, edgeOpeningPlate)
+  useOpeningPlateEdge(heroRef, Boolean(plate))
   const eventIds = new Set([...(profile.eventIds || []), ...works.map(w => w.eventId).filter(Boolean)])
   const events = PROGRAMME.filter(e => eventIds.has(e.id) || e.artistId === artist.id || e.participantIds?.includes(artist.id))
   const bio = profile.bio || team?.project
@@ -152,8 +157,10 @@ function ArtistSheet({ artist }) {
             {artist.description && <div className="artist-edition__lead"><Copy value={artist.description} /></div>}
             <ArtistPractices practices={artist.practices} className="artist-edition__disciplines" />
           </div>
-          {plate && <div className={'artist-edition__feature' + (edgeOpeningPlate ? ' artist-edition__feature--anima' : '')}>
-            <M_ArtworkCard artwork={plate} artworkHref={paths.artwork(plate.id)} onPurchase={setSelected} />
+          {plate && <div className="artist-edition__feature artist-edition__feature--opening">
+            <M_ArtworkCard artwork={plate}
+              artworkHref={portfolioCover ? undefined : paths.artwork(plate.id)}
+              onPurchase={portfolioCover ? undefined : setSelected} />
             {profile.heroCaption && <div className="artist-edition__plate-note"><Copy value={profile.heroCaption} /></div>}
           </div>}
           <Marginalia words={notes.hero} />
@@ -161,10 +168,10 @@ function ArtistSheet({ artist }) {
 
         {(bio || portrait || practice) && <section className="artist-grid artist-edition__profile">
           {portrait && <figure className="artist-edition__portrait"><img src={portrait} alt={'Портрет: ' + artist.name} loading="lazy" decoding="async" /></figure>}
-          <div className="artist-edition__reader">
+          {(bio || practice) && <div className="artist-edition__reader">
             {bio && <div><Heading>об авторе</Heading><Copy value={bio} /></div>}
             {practice && <div><Heading>{profile.practiceTitle || 'о практике'}</Heading><Copy value={practice} /></div>}
-          </div>
+          </div>}
           <Marginalia words={notes.profile} place="right" />
         </section>}
 

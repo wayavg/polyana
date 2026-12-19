@@ -205,22 +205,22 @@
   }
 }
 
-/* ANIMA keeps the top/right corner; the introduction anchors at the
-   bottom of the same viewport without moving out of the left two tracks. */
+/* The opening plate keeps the top/right corner; the introduction anchors
+   at the bottom of the viewport, on the same pair of left tracks. */
 @media (min-width: 701px) {
-  .artist-edition__hero:has(.artist-edition__feature--anima) {
+  .artist-edition__hero:has(.artist-edition__feature--opening) {
     --artist-opening-inset: clamp(110px, 16svh, 180px);
     padding-block-start: var(--artist-opening-inset);
     align-content: start;
   }
-  .artist-edition__hero:has(.artist-edition__feature--anima) .artist-edition__masthead {
+  .artist-edition__hero:has(.artist-edition__feature--opening) .artist-edition__masthead {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-self: start;
     min-block-size: calc(100svh - var(--artist-opening-inset) - var(--grid-margin-y));
   }
-  .artist-edition__feature--anima > .artwork-card {
+  .artist-edition__feature--opening > :is(.artwork-card, .artist-edition__plate-note) {
     transform: translateY(var(--artist-opening-lift, 0px));
   }
 }
