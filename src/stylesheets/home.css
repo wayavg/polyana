@@ -28,7 +28,7 @@
 .home-hero__copy {
   padding-left: 64px;
   display: grid;
-  gap: 16px;
+  row-gap: 8px;
 }
 .home-hero__labels {
   display: grid;

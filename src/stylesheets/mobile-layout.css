@@ -62,7 +62,8 @@
   }
   .home-scroll :is(.home-hero__copy, .home-address__details, .home-events__copy, .home-about__copy) { padding-inline: 0; }
   .home-scroll .horizontal-screen .home-hero__intro { gap: clamp(28px, 7.5vw, 36px); }
-  .home-scroll .home-hero__copy { gap: clamp(24px, 6vw, 28px); }
+  /* Keep the action and artwork in place when the two text blocks move closer. */
+  .home-scroll .home-hero__copy { padding-block-start: calc(clamp(24px, 6vw, 28px) - 8px); }
   .home-scroll .home-hero__copy br { display: inline; }
   .home-scroll :is(.type-v2--h1, .type-v2--h2) { font-size: clamp(42px, 11.6vw, 70px); letter-spacing: -.065em; }
   .home-scroll .type-v2--h3 { font-size: clamp(31px, 8.3vw, 48px); letter-spacing: -.06em; }

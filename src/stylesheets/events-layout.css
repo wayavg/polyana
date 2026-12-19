@@ -1,6 +1,7 @@
 /* The vertical programme uses four columns. On a wide screen the right
    poster fills the first view and the left one enters for its final row. */
 .folio--events .folio-document {
+  --programme-max: 1740px;
   --programme-gap: clamp(20px, 2.2vw, 42px);
   --programme-space: clamp(104px, 11vw, 192px);
   position: relative;
@@ -8,7 +9,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
   column-gap: var(--programme-gap);
-  width: min(100%, 1740px);
+  width: min(100%, var(--programme-max));
   margin-inline: auto;
   padding: 0 var(--gutter) clamp(90px, 10vw, 160px);
 }
@@ -70,16 +71,25 @@
 }
 
 @media (min-width: 701px) {
+  /* Let the two outer edges bleed without moving the inner grid lines
+     or widening the stockroom. The query width excludes a page scrollbar. */
+  .folio--events { container-type: inline-size; }
+  .folio--events .folio-document {
+    --programme-extra: max(0px, calc((100cqw - var(--programme-max)) / 2));
+    --programme-bleed: calc(var(--gutter) + var(--programme-extra));
+  }
+  .folio--events .event-leaf--current { margin-inline-end: calc(-1 * var(--programme-bleed)); }
+  .folio--events .folio-document > .event-leaf--upcoming {
+    margin-inline-start: calc(-1 * var(--programme-bleed));
+    /* For the legacy anchor, clear the fixed menu without offsetting
+       the date panel on the poster itself. */
+    scroll-margin-block-start: calc(var(--menu-icon-size) + 2 * var(--menu-padding));
+  }
+
   .folio--events .event-leaf .event-card {
     --programme-card-inset: clamp(12px, 1.4vw, 20px);
     gap: clamp(52px, 8svh, 112px);
     padding: var(--programme-card-inset);
-  }
-
-  /* The left-aligned poster can run under the closed desktop menu.
-     Inset its date panel, not the photograph or the row itself. */
-  .folio--events .event-leaf--upcoming .event-card {
-    padding-block-start: calc(var(--menu-icon-size) + 2 * var(--menu-padding) + 12px);
   }
 
   /* A short viewport no longer makes the posters shrink or lose captions. */
@@ -128,11 +138,8 @@
   }
   .folio--events .event-leaf--current { grid-column: 2 / span 3; grid-row: auto; }
   .folio--events .event-leaf--upcoming { grid-column: 1 / span 3; grid-row: auto; }
-}
-
-@media (min-width: 701px) and (max-width: 920px) {
-  .folio--events .event-leaf--current .event-card {
-    padding-block-start: calc(var(--menu-icon-size) + 2 * var(--menu-padding) + 12px);
+  .folio--events .folio-document > .event-leaf--current {
+    scroll-margin-block-start: calc(var(--menu-icon-size) + 2 * var(--menu-padding));
   }
 }
 
