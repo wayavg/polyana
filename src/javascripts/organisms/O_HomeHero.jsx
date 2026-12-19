@@ -29,7 +29,7 @@ export default function O_HomeHero() {
           приобрести работу
         </A_CTAButton>
       </section>
-      <p className="home-hero__city-sign">Петербург</p>
+      <p className="home-hero__city-sign">Санкт-Петербург</p>
       {HERO_ARTWORK && (
         <M_HomeArtwork
           artwork={HERO_ARTWORK}
