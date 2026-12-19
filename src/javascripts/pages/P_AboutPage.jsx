@@ -4,6 +4,7 @@ import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import { ExhibitionArchiveRacks } from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
@@ -103,7 +104,7 @@ export default function P_AboutPage() {
     return () => cancelAnimationFrame(frame)
   }, [hash])
 
-  return <T_ExhibitionLayout title="История Поляны" className="folio--about" showTopline={false} footer={<O_HomeFooter />}>
+  return <T_ExhibitionLayout title="История Поляны" className="folio--about" showTopline={false} footer={<O_HomeFooter feature={<M_EventFooterArtwork />} />}>
     <div className="about-editorial" lang="ru">
       <section className="about-front-page" aria-labelledby="about-title">
         <header className="about-grid about-hero">

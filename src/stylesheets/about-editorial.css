@@ -382,3 +382,10 @@
   .about-contact :is(.about-contact__press, .about-contact__work, .about-contact__visit, .about-contact__links) { grid-column: 1 / -1; }
 
 }
+
+@media (max-width: 700px) {
+  .folio--about > .home-footer-screen.horizontal-screen {
+    grid-template-columns: var(--mobile-grid);
+    padding-inline: var(--mobile-inset, 16px);
+  }
+}
