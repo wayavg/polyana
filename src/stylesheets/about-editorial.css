@@ -300,6 +300,7 @@
 }
 .about-contact :is(.about-contact__press, .about-contact__work, .about-contact__visit) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   min-inline-size: 0;
 }
@@ -308,8 +309,13 @@
 .about-contact__visit { grid-column: 3; }
 .about-contact__visit-links {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   min-inline-size: 0;
+}
+.about-contact .about-link { max-inline-size: 100%; }
+@media (min-width: 701px) and (max-width: 840px) {
+  .about-contact h3:not(.about-label) { font-size: clamp(21px, 2.75vw, 25px); }
 }
 
 @media (min-width: 701px) {
