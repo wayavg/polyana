@@ -27,7 +27,15 @@
 .event-edition__stage, .event-edition__person, .event-edition__actions,
 .event-edition__byline { display: grid; gap: var(--edition-copy-gap); justify-items: start; }
 .event-edition__intro { gap: clamp(16px, 3svh, 32px); }
-.event-edition__byline { gap: 6px; }
+.event-edition__byline { gap: 12px; }
+.event-edition__date {
+  max-inline-size: 100%;
+  padding: 8px 12px;
+  border: var(--event-panel-border) solid var(--color-ink);
+  background: var(--color-white);
+  font: 400 16px/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
 .event-edition__actions { gap: 4px; }
 .folio--event-edition .event-edition__heading {
   font-size: clamp(34px, min(5.2vw, 8svh), var(--type-h2-size));

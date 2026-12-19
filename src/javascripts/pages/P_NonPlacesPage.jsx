@@ -91,8 +91,7 @@ export default function P_NonPlacesPage({ exhibition }) {
           <p className="event-edition__small">{exhibition.type}</p>
           <Head level="h1">{exhibition.title}</Head>
           <div className="event-edition__byline">
-            <A_EditorialLink to={artistPath}>Анна Гончарова</A_EditorialLink>
-            <p>{exhibition.dates}</p>
+            <p className="event-edition__date">{exhibition.dates}</p>
             <p>Куратор: {exhibition.curator}</p>
           </div>
           <Copy>Живопись, инсталляции и видеоарт образуют пространство перехода: прежние формы уже утрачены, а новые ещё не сложились.</Copy>
