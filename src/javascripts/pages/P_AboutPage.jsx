@@ -17,8 +17,8 @@ const ANCHORS = ['about-history', 'about-team']
 const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
 const nonPlaces = EVENTS.find(event => event.id === 'non-places')
 
-function AboutLink({ to, href, children, down = false, ...props }) {
-  const content = <>{children} {down ? <span aria-hidden="true">↓</span> : <A_WalkingPictogram />}</>
+function AboutLink({ to, href, children, ...props }) {
+  const content = <>{children} <A_WalkingPictogram /></>
   return to
     ? <Link className="about-link" to={to} {...props}>{content}</Link>
     : <a className="about-link" href={href} {...props}>{content}</a>
@@ -58,15 +58,10 @@ export default function P_AboutPage() {
   return <T_ExhibitionLayout title="О Поляне" className="folio--about" showTopline={false} footer={<O_HomeFooter />}>
     <div className="about-editorial" lang="ru">
       <header className="about-grid about-hero">
-        <p className="about-label about-hero__imprint">Независимое объединение художников и кураторов / Санкт-Петербург</p>
         <div className="about-hero__type">
           <h1>о Поляне</h1>
           <p className="about-hero__lead">{formatRussianText('У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться.')}</p>
           <p className="about-hero__intro">{formatRussianText('«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.')}</p>
-          <nav className="about-hero__jump" aria-label="Разделы страницы">
-            <AboutLink to={paths.about + '#about-history'} down>как всё началось</AboutLink>
-            <AboutLink to={paths.about + '#about-team'} down>кто делает Поляну</AboutLink>
-          </nav>
         </div>
         {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
           alt="Группа участников «Поляны» в зале с яркой инсталляцией" caption="Групповая фотография из архива «Поляны»" eager />}
@@ -74,15 +69,19 @@ export default function P_AboutPage() {
       </header>
 
       <section className="about-grid about-spread about-history" aria-labelledby="about-history">
-        <AboutHeading id="about-history" title="Как всё началось" />
+        <header className="about-history__masthead">
+          <AboutHeading id="about-history" title="история Поляны" />
+        </header>
         <ol className="about-history__timeline">
-          {ABOUT_TIMELINE.map(({ year, label, text, event }) => <li className="about-grid about-history__entry" key={year}>
+          {ABOUT_TIMELINE.map(({ year, label, text, continuation, event }) => <li
+            className={continuation ? 'about-history__entry about-history__entry--continued' : 'about-history__entry'} key={year}>
             <time className="about-year" dateTime={year}>{year}</time>
-            <div className="about-history__copy">
-              <h3 className="about-label">{label}</h3>
-              <p>{formatRussianText(text)}</p>
+            <h3 className="about-label">{label}</h3>
+            <p className="about-history__copy">{formatRussianText(text)}</p>
+            {continuation && <div className="about-history__continuation">
+              <p>{formatRussianText(continuation)}</p>
               {event && <AboutLink to={paths.event(event)}>о «Земляничной поляне»</AboutLink>}
-            </div>
+            </div>}
           </li>)}
         </ol>
         <Ink placement="about-ink--history">{['оставить след', 'здесь встретились']}</Ink>

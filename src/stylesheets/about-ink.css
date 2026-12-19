@@ -1,0 +1,75 @@
+/* Four site modules on desktop: each is exactly three tracks of the
+   editorial 12-track grid, including its internal gutters. The layer
+   paints behind the section and takes no space in the foreground grid. */
+.about-grid > .about-ink-layer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--about-gap);
+  overflow: clip;
+  overflow-anchor: none;
+}
+
+.about-ink-layer > .about-ink {
+  grid-column: var(--ink-columns, 1 / span 2);
+  grid-row: 1;
+  inline-size: auto;
+  inset-inline: 0;
+  inset-block: var(--ink-top, auto) var(--ink-bottom, auto);
+  font: 400 clamp(16px, min(2vw, 3.8svh), 30px)/1.3 'Polyana Podpod', cursive;
+  color: #777;
+  opacity: .43;
+  filter: none;
+  transform: none;
+}
+
+.about-ink > span {
+  display: block;
+  filter: blur(1.6px);
+  text-wrap: pretty;
+}
+
+.about-ink > span:nth-child(2) {
+  font-family: 'Bad Script', 'Polyana Podpod', cursive;
+  opacity: .84;
+  filter: blur(2.4px);
+}
+
+.about-ink--hero { --ink-columns: 3 / span 2; --ink-bottom: 6%; }
+.about-ink--history { --ink-columns: 3 / span 2; --ink-top: 13%; }
+.about-ink--practices { --ink-bottom: 6%; }
+.about-ink--formats { --ink-bottom: 7%; }
+.about-ink--team { --ink-bottom: 10%; }
+.about-ink--projects { --ink-columns: 3 / span 2; --ink-bottom: 5%; }
+.about-ink--contact { --ink-columns: 3 / span 2; --ink-bottom: 8%; }
+
+@media (max-width: 700px) {
+  /* Like on the home page: two out of three full-bleed tracks. Only the
+     ink extends across the editorial inset; copy and images do not move. */
+  .about-grid > .about-ink-layer {
+    grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr)));
+    column-gap: 0;
+    inset-inline: calc(-1 * var(--about-edge));
+  }
+
+  .about-ink-layer > .about-ink {
+    font-size: clamp(17px, 5vw, 25px);
+    opacity: .46;
+  }
+
+  .about-ink > span:not(:nth-child(2)) { -webkit-text-stroke: .4px currentColor; }
+
+  .about-ink--hero { --ink-columns: 1 / span 2; --ink-bottom: 8%; }
+  .about-ink--history { --ink-top: 15%; }
+  .about-ink--practices { --ink-bottom: 11%; }
+  .about-ink--formats { --ink-columns: 2 / span 2; --ink-bottom: 4%; }
+  .about-ink--team { --ink-bottom: 8%; }
+  .about-ink--projects { --ink-bottom: 4%; }
+  .about-ink--contact { --ink-columns: 1 / span 2; --ink-bottom: 4%; }
+  :is(.about-ink--history, .about-ink--projects) { --ink-columns: 2 / span 2; }
+  :is(.about-ink--history, .about-ink--formats, .about-ink--projects) { text-align: end; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-ink-layer > .about-ink { transform: translate3d(0, var(--notes-travel-y, 0px), 0); }
+}

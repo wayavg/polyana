@@ -1,10 +1,11 @@
+@import './about-ink.css';
+
 /* An editorial edition of T04. All guides and type below belong to /about. */
 .about-editorial {
   --about-edge: clamp(24px, 4.45vw, 88px);
   --about-gap: clamp(12px, 2.22vw, 34px);
   --about-rule: rgb(14 14 14 / 29%);
   --about-section: clamp(60px, 8vw, 132px);
-  --about-ink: rgb(44 43 40 / 32%);
   width: min(100%, 1760px);
   margin-inline: auto;
   padding-inline: var(--about-edge);
@@ -25,11 +26,6 @@
 .about-hero {
   padding-block: clamp(108px, 15dvh, 156px) var(--about-section);
   row-gap: clamp(24px, 3.2vw, 54px);
-}
-.about-hero__imprint {
-  grid-column: 1 / -1;
-  border-block-end: 1px solid var(--about-rule);
-  padding-block-end: 10px;
 }
 .about-hero__type {
   grid-column: 1 / span 7;
@@ -54,14 +50,6 @@
   text-wrap: balance;
 }
 .about-hero__intro { max-inline-size: 43ch; white-space: normal; }
-.about-hero__jump {
-  display: flex;
-  column-gap: clamp(16px, 2.8vw, 48px);
-  row-gap: 8px;
-  flex-wrap: wrap;
-  border-block-start: 1px solid var(--about-rule);
-  padding-block-start: 12px;
-}
 .about-hero__photo { grid-column: 9 / -1; }
 .about-photo img { inline-size: 100%; block-size: auto; }
 .about-photo a { display: block; }
@@ -111,16 +99,38 @@
   letter-spacing: -.05em;
   text-wrap: balance;
 }
+/* Four-column front page: a shared masthead and true equal text tracks.
+   The 2025 story runs through the last two tracks in reading order. */
+.about-history.about-spread {
+  padding-block-start: clamp(32px, 4vw, 64px);
+  row-gap: clamp(23px, 3vw, 46px);
+}
+.about-history__masthead {
+  grid-column: 1 / -1;
+  padding-block-end: clamp(14px, 2.4vw, 34px);
+  border-block-end: 4px double var(--ink);
+  text-align: center;
+}
+.folio--about .about-history .about-spread__title {
+  font-size: clamp(52px, 8.6vw, 144px);
+  line-height: .83;
+  text-transform: none;
+}
 .about-history__timeline {
   grid-column: 1 / -1;
+  display: grid;
+  gap: var(--about-gap);
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 clamp(12px, 2.2vw, 32px);
+  border-block-end: 1px solid var(--about-rule);
 }
 .about-history__entry {
-  border-block-start: 1px solid var(--about-rule);
-  padding-block: clamp(26px, 3.25vw, 56px);
+  min-inline-size: 0;
+  display: grid;
+  align-content: start;
   row-gap: 12px;
+  overflow-wrap: break-word;
 }
 .about-year, .about-big-number {
   display: block;
@@ -129,8 +139,40 @@
   letter-spacing: -.095em;
   white-space: nowrap;
 }
-.about-year { grid-column: 1 / span 4; }
-.about-history__copy { grid-column: 6 / 12; display: grid; gap: 14px; max-inline-size: 47ch; }
+.about-history__entry .about-year { font-size: clamp(52px, 6.6vw, 112px); }
+.about-history__continuation { min-inline-size: 0; display: grid; align-content: start; gap: 12px; }
+@media (min-width: 701px) {
+  .about-history__timeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: max-content max-content auto;
+    row-gap: 13px;
+  }
+  .about-history__entry {
+    grid-row: 1 / 4;
+    grid-template-rows: max-content minmax(33px, max-content) auto;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+  }
+  .about-history__entry:nth-child(1) { grid-column: 1; }
+  .about-history__entry:nth-child(2) { grid-column: 2; }
+  .about-history__entry--continued {
+    grid-column: 3 / span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--about-gap);
+  }
+  .about-history__entry .about-year { grid-area: 1 / 1; }
+  .about-history__entry h3 { grid-area: 2 / 1; align-self: end; }
+  .about-history__copy { grid-area: 3 / 1; }
+  .about-history__continuation { grid-area: 3 / 2; position: relative; }
+  .about-history__entry:not(:first-child)::before, .about-history__continuation::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-.5 * var(--about-gap));
+    border-inline-start: 1px solid var(--about-rule);
+  }
+}
 .about-practices__copy { grid-column: 1 / span 4; display: grid; gap: 18px; }
 .about-practices__diptych { grid-column: 6 / -1; display: grid; grid-template-columns: 1.14fr .86fr; gap: var(--about-gap); }
 .about-practices__diptych figure:nth-child(2) { margin-block-start: clamp(30px, 8.5vw, 126px); }
@@ -214,39 +256,6 @@
   border-block-start: 1px solid var(--about-rule);
 }
 
-/* Editorial annotations use the same project typefaces as the homepage, in
-   the open tracks rather than on top of copy. Reuse the site's vertical
-   note motion, clipped to each section and respecting reduced motion. */
-.about-grid > .about-ink-layer { display: block; position: absolute; inset: 0; overflow: hidden; overflow: clip; }
-.about-ink-layer > .about-ink {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  inset-inline-start: var(--about-ink-start, 0%);
-  inset-block-start: var(--about-ink-top, auto);
-  inset-block-end: var(--about-ink-bottom, auto);
-  inline-size: var(--about-ink-width, min(43%, 620px));
-  max-block-size: none;
-  overflow: visible;
-  opacity: 1;
-  color: var(--about-ink);
-  font: 400 clamp(26px, 4.75vw, 68px)/.85 'Polyana Podpod', cursive;
-  letter-spacing: -.048em;
-  transform: translate3d(0, var(--notes-travel-y, 0px), 0) rotate(-6deg);
-  filter: blur(1.45px);
-}
-@media (prefers-reduced-motion: reduce) { .about-ink-layer > .about-ink { transform: rotate(-6deg); } }
-.about-ink span { display: block; }
-.about-ink span:nth-child(2) { font-family: 'Bad Script', 'Polyana Podpod', cursive; margin-inline-start: 14%; }
-.about-ink span:nth-child(3) { margin-inline-start: 6%; }
-.about-ink--hero { --about-ink-start: 40%; --about-ink-bottom: 5%; }
-.about-ink--history { --about-ink-start: 65%; --about-ink-top: 13%; --about-ink-width: 30%; }
-.about-ink--practices { --about-ink-start: 1%; --about-ink-bottom: 4%; }
-.about-ink--formats { --about-ink-start: 8%; --about-ink-bottom: 7%; }
-.about-ink--team { --about-ink-start: 5%; --about-ink-bottom: 10%; }
-.about-ink--projects { --about-ink-start: 40%; --about-ink-bottom: 4%; }
-.about-ink--contact { --about-ink-start: 60%; --about-ink-bottom: 9%; --about-ink-width: 36%; }
-
 @media (min-width: 701px) and (max-width: 980px) {
   .about-practices__copy { grid-column: 1 / span 5; }
   .about-practices__diptych { grid-column: 7 / -1; }
@@ -268,9 +277,11 @@
   .about-hero__photo { grid-column: 2 / -1; inline-size: min(100%, 375px); justify-self: end; }
   .about-spread { row-gap: 27px; }
   .folio--about .about-spread__title { grid-column: 1 / -1; font-size: clamp(43px, 9.5vw, 60px); scroll-margin-block-start: 83px; }
-  .about-history__entry { row-gap: 20px; }
-  .about-year { grid-column: 1 / -1; }
-  .about-history__copy { grid-column: 2 / -1; gap: 10px; }
+  .about-history__timeline { row-gap: 0; }
+  .about-history__entry { padding-block: 20px; }
+  .about-history__entry:first-child { padding-block-start: 4px; }
+  .about-history__entry + .about-history__entry { border-block-start: 1px solid var(--about-rule); }
+  .about-history__entry .about-year { font-size: clamp(56px, 14vw, 85px); }
   .about-justified { text-align: start; text-align-last: auto; }
   .about-practices__copy { grid-column: 1 / -1; }
   .about-practices__diptych { grid-column: 1 / -1; }
@@ -293,14 +304,7 @@
   .about-projects__archive article:nth-child(2n) { grid-column: 2 / -1; margin-block-start: 0; }
   .about-projects__more { grid-column: 1 / -1; }
   .about-contact :is(.about-contact__press, .about-contact__work, .about-contact__visit, .about-contact__links) { grid-column: 1 / -1; }
-  .about-ink-layer > .about-ink { filter: blur(1.1px); inline-size: min(67%, 360px); color: rgb(44 43 40 / 24%); }
-  .about-ink--hero { --about-ink-start: 0; --about-ink-bottom: 10%; }
-  .about-ink--history { --about-ink-start: 22%; --about-ink-top: 15%; }
-  .about-ink--practices { --about-ink-bottom: 17%; }
-  .about-ink--formats { --about-ink-start: 3%; --about-ink-bottom: 9%; }
-  .about-ink--team { --about-ink-start: 0; --about-ink-bottom: 50%; }
-  .about-ink--projects { --about-ink-start: 30%; --about-ink-bottom: 4%; }
-  .about-ink--contact { --about-ink-start: 26%; --about-ink-bottom: 7%; }
+
 }
 
 @media (max-width: 375px) {
