@@ -5,11 +5,12 @@ import A_Typography from '../atoms/A_Typography.jsx'
 import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import M_EventCard from '../molecules/M_EventCard.jsx'
 import { formatArtworkPrice } from '../molecules/M_PriceDisplay.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
-import { PROGRAMME } from '../data/programme.js'
+import { PROGRAMME, programmeLabel } from '../data/programme.js'
 import { paths } from '../router/paths.js'
 import { formatArtistDescription } from '../utils/formatRussianText.js'
 import '../../stylesheets/work-edition.css'
@@ -74,23 +75,16 @@ function WorkLabel({ work, onPurchase }) {
   </div>
 }
 
-function ExhibitionSpread({ event, copy }) {
+function ExhibitionSpread({ event, copy, workTitle }) {
+  const artist = ARTISTS.find(item => item.id === event.artistId)
   return <section className="work-edition__grid work-edition__exhibition" aria-label={'Выставка: ' + event.title}>
     <div className="work-edition__exhibition-copy">
-      <p className="work-edition__rubric">{event.type || 'выставка'}</p>
-      <PaperHeading>{event.title}</PaperHeading>
-      <Paragraphs text={copy || event.description} />
-      {(event.dates || event.curator) && <div className="work-edition__details">
-        {event.dates && <p>{event.dates}</p>}
-        {event.curator && <p>куратор: {event.curator}</p>}
-      </div>}
-      <PageLink to={paths.event(event.id)}>к выставке</PageLink>
+      <PaperHeading>в составе выставки</PaperHeading>
+      <Paragraphs text={copy || ('Работа «' + workTitle + '» вошла в выставку «' + event.title + '».')} />
     </div>
-    {event.image && <figure className="work-edition__installation">
-      <Link to={paths.event(event.id)} aria-label={'Подробнее о выставке «' + event.title + '»'}>
-        <img src={event.image} alt={event.imageAlt || ('Выставка «' + event.title + '»')} loading="lazy" decoding="async" />
-      </Link>
-    </figure>}
+    <div className="work-edition__event">
+      <M_EventCard event={event} artist={artist} statusLabel={programmeLabel(event)} />
+    </div>
     <MarginNote spread={1} />
   </section>
 }
@@ -125,7 +119,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
           <div className="work-edition__text"><Paragraphs text={description} /></div>
         </section>}
 
-        {event && <ExhibitionSpread event={event} copy={artwork.editorial?.exhibitionText} />}
+        {event && <ExhibitionSpread event={event} copy={artwork.editorial?.exhibitionText} workTitle={artwork.title} />}
 
         {(author || nearby.length > 0) && <section className="work-edition__grid work-edition__practice">
           {author ? <>
