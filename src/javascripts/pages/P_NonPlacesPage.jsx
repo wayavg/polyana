@@ -88,12 +88,12 @@ export default function P_NonPlacesPage({ exhibition }) {
     <T_ExhibitionLayout title={exhibition.title} horizontal wheelAcrossLayout showTopline={false} className="folio--event-edition">
       <Spread name="hero" label="non-places-title" index={0}>
         <header className="event-edition__intro" id="non-places-title">
-          <p className="event-edition__small">{exhibition.type}</p>
-          <Head level="h1">{exhibition.title}</Head>
-          <div className="event-edition__byline">
-            <p className="event-edition__date">{exhibition.dates}</p>
-            <p>Куратор: {exhibition.curator}</p>
+          <div className="event-edition__badges">
+            <p className="event-edition__badge event-edition__date">{exhibition.dates}</p>
+            <p className="event-edition__badge">{exhibition.type}</p>
           </div>
+          <Head level="h1">{exhibition.title}</Head>
+          <p>Куратор: {exhibition.curator}</p>
           <Copy>Живопись, инсталляции и видеоарт образуют пространство перехода: прежние формы уже утрачены, а новые ещё не сложились.</Copy>
           <div className="event-edition__actions">
             <Jump target="non-places-works">смотреть произведения</Jump>
