@@ -213,12 +213,10 @@
 .about-team__masthead {
   align-items: end;
   row-gap: clamp(16px, 2.4vw, 32px);
-  border-block-end: 1px solid var(--ink);
   padding-block-end: clamp(20px, 3vw, 42px);
 }
 .folio--about .about-team__masthead > .about-spread__title {
   grid-column: 1 / -1;
-  border-block-end: 4px double var(--ink);
   padding-block-end: clamp(12px, 2vw, 28px);
   font-size: var(--type-h2-size);
   letter-spacing: -.083em;
@@ -229,7 +227,6 @@
 .about-team__more { grid-column: 3 / -1; justify-self: end; }
 .about-team__band { align-items: stretch; row-gap: clamp(26px, 4vw, 58px); }
 .about-team__band--staff {
-  border-block-start: 1px solid var(--about-rule);
   padding-block-start: clamp(22px, 3vw, 46px);
 }
 .about-team__story {
@@ -282,6 +279,8 @@
   .about-team__feature-copy { grid-column: 1 / span 2; }
   .about-team__story--feature .about-team__portrait { grid-column: 3 / span 2; }
 }
+.about-spread:is(.about-projects, .about-contact) { border-block-start: 0; }
+
 /* A tighter three-bay selection from the same workshop shelving. */
 .folio--about .about-projects > .about-spread__title {
   grid-column: 1 / -1;
