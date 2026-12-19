@@ -81,7 +81,7 @@
 }
 .work-edition__ink > p > span { display: block; filter: blur(1.6px); }
 .work-edition__ink > p > span + span { font-family: 'Bad Script', cursive; filter: blur(2.4px); }
-/* Additional two-track blocks for Light; the shared layer still measures
+/* Optional editorial two-track blocks; the shared layer still measures
    every paragraph together, so placements don't get separate speeds. */
 .work-edition__ink-extra[data-note-placement='opening'] {
   --ed-note-top: 16%;
@@ -244,7 +244,8 @@
     padding-block-start: 24px;
   }
   .folio--work-edition .work-edition__front:not(.work-edition__front--text) h1.work-edition__heading {
-    font-size: clamp(42px, 39cqi, 150px);
+    font-size: clamp(34px, var(--ed-title-fluid, 39cqi), 150px);
+    hyphens: auto;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__author {
     font-size: clamp(20px, 11cqi, 40px);
