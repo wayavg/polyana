@@ -46,7 +46,6 @@
   --artwork-image-gap: calc(var(--space-unit) * 12);
   --artwork-info-gap: calc(var(--space-unit) * 4);
   --artwork-details-gap: calc(var(--space-unit) * 1);
-  --artwork-price-gap: calc(var(--space-unit) * 8);
   --artwork-price-padding-y: calc(var(--space-unit) * 5);
   --artwork-price-padding-x: calc(var(--space-unit) * 10);
   --color-artwork-details: rgb(86 86 86 / 90%);

@@ -51,7 +51,6 @@
 .folio-art .artwork-card__image {height:clamp(95px,40dvh,470px);width:100%;max-width:100%;object-position:left bottom;aspect-ratio:auto}
 .folio-art--1 .artwork-card__image {height:clamp(110px,46dvh,540px)}
 .folio-art--2 .artwork-card__image {height:clamp(115px,35dvh,380px)}
-.folio-art .artwork-card__caption { gap: var(--artwork-info-gap); }
 .folio-art .artwork-card__price {min-height:0}
 .artist-leaf {width:clamp(430px,44vw,740px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
 .artist-leaf__picture {height:min(32dvh,340px);display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-decoration:none}

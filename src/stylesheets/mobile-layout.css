@@ -90,7 +90,7 @@
   .folio .folio-art .artwork-card { gap: var(--mobile-caption-gap); }
   .home-scroll .artwork-card__caption, .folio .artwork-card__caption {
     width: 100%; padding-inline: var(--mobile-inset);
-    gap: var(--mobile-caption-gap); overflow-wrap: break-word;
+    overflow-wrap: break-word;
   }
   .home-scroll .home-events__card, .folio .event-leaf .event-card {
     grid-column: 1 / -1; grid-row: auto;
