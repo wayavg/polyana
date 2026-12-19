@@ -6,10 +6,13 @@
   justify-self: end;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  inline-size: min(100%, 272px);
+  inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 0;
 }
+
+/* Footer cards follow the slot, not the mobile width cap for home cards. */
+.home-footer-screen > .event-footer-artwork > .artwork-card { max-width: none; }
 
 @media (max-width: 700px) {
   /* Keep the established footer order and align the artwork to the right. */
@@ -17,6 +20,5 @@
     grid-column: 2 / -1;
     grid-row: 4;
     grid-template-rows: auto;
-    inline-size: min(100%, 240px);
   }
 }
