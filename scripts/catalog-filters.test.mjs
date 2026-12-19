@@ -39,7 +39,7 @@ test('the checked-in catalogue yields only the real artists, years, and kinds', 
     'Анна Гончарова', 'Антон Шульгин', 'Владимир Горбунов', 'Илья Шалашов', 'Николай Бакулев', 'Полина Уварова'
   ])
   assert.deepEqual(options.kind, [
-    'Графика', 'Живопись', 'Керамика', 'Коллаж', UNKNOWN_ARTWORK_KIND, 'Объект', 'Скульптура'
+    'Графика', 'Живопись', 'Керамика', 'Коллаж', UNKNOWN_ARTWORK_KIND, 'Скульптура'
   ])
   assert.deepEqual(options.year, ['2010', '2018', '2019', '2020', '2023', '2024', '2025', '2026'])
   assert.deepEqual(slugs(filterCatalogArtworks(artworks, { kind: 'Скульптура' })), [
@@ -51,8 +51,8 @@ test('the checked-in catalogue yields only the real artists, years, and kinds', 
   assert.deepEqual(slugs(filterCatalogArtworks(artworks, { kind: 'Графика', author: 'Полина Уварова' })), [
     'poliana-kak-lidka'
   ])
-  assert.deepEqual(slugs(filterCatalogArtworks(artworks, { kind: 'Объект', author: 'Владимир Горбунов' })), [
-    'poliana-gorbunov-poberezhye'
+  assert.deepEqual(slugs(filterCatalogArtworks(artworks, { kind: 'Графика', author: 'Владимир Горбунов' })), [
+    'poliana-for-d-s', 'poliana-gorbunov-poberezhye'
   ])
   assert.deepEqual(slugs(filterCatalogArtworks(artworks, { kind: 'Графика', author: 'Николай Бакулев' })), [
     'poliana-bakulev-veter-gazeta'
@@ -82,7 +82,7 @@ test('desktop material filter uses the runtime steel enrichment without changing
     ? { ...work, medium: work.medium || 'сталь' }
     : work)
   assert.deepEqual(getDesktopCatalogKindOptions(runtime), [
-    'Графика', 'Живопись', 'Керамика', 'Коллаж', 'Металл', 'Объект'
+    'Графика', 'Живопись', 'Керамика', 'Коллаж', 'Металл'
   ])
   assert.ok(getCatalogFilterOptions(runtime).kind.includes('Скульптура'))
   assert.deepEqual(slugs(filterCatalogArtworks(artworks, { kind: 'Металл' })), ['poliana-transition', 'poliana-anima', 'poliana-shalashov-futuroarkhaika'])

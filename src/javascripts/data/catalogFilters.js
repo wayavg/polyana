@@ -33,7 +33,7 @@ const editorialKinds = new Map([
   ['poliana-krasnaya', 'Коллаж'],
   ['poliana-anima', 'Скульптура'],
   ['poliana-shalashov-futuroarkhaika', 'Скульптура'],
-  ['poliana-gorbunov-poberezhye', 'Объект'],
+  ['poliana-gorbunov-poberezhye', 'Графика'],
   ['poliana-bakulev-veter-gazeta', 'Графика'],
   ['poliana-shulgin-tsvety-v-slovakh', 'Коллаж']
 ])

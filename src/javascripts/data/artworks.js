@@ -23,8 +23,8 @@ const NON_PLACES = {
 // The descriptive and purchase fields now come directly from Airtable.
 const DETAILS_BY_SLUG = {
   // Works documented by «Поляна» in its public Telegram archive.
-  'poliana-shalashov-futuroarkhaika': { source: 'https://t.me/b12b12b12b12b12/715', editorial: { alt: "Скульптурный объект с неровными фрагментами застывшей стали и шлака на стальном пруте" } },
-  'poliana-gorbunov-poberezhye': { source: 'https://t.me/b12b12b12b12b12/723', editorial: { alt: "Панель с неровным краем и рисунком, закреплённая на выставочной стене" } },
+  'poliana-shalashov-futuroarkhaika': { source: 'https://t.me/b12b12b12b12b12/716?single', editorial: { alt: "Скульптурный объект с неровными фрагментами застывшей стали и шлака на стальном пруте" } },
+  'poliana-gorbunov-poberezhye': { source: 'https://t.me/b12b12b12b12b12/727?single', editorial: { alt: "Панель с неровным краем и рисунком, закреплённая на выставочной стене" } },
   'poliana-bakulev-veter-gazeta': { source: 'https://t.me/b12b12b12b12b12/714', editorial: { alt: "Абстрактный рисунок с диагональными полосами и коричневыми следами на бумаге" } },
   'poliana-shulgin-tsvety-v-slovakh': { source: 'https://t.me/b12b12b12b12b12/672', editorial: { alt: "Лист блокнота с веточкой, рукописными датами и красной печатью" } },
   'poliana-ilya-portfolio': { medium: AIRTABLE_ARTWORKS.find(w => w.slug === 'poliana-ilya-portfolio')?.medium || 'сталь' },
