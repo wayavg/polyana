@@ -127,37 +127,51 @@
   .artist-edition__masthead { align-self: start; }
 }
 @media (max-width:700px) {
-  .artist-edition { --artist-edge:16px; --artist-gap:12px; --artist-row:clamp(74px,18svh,160px); --artist-section-gap:var(--mobile-space,33.333svh); }
-  .artist-grid, .artist-edition__plates { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .artist-edition__hero { min-block-size: 0; padding-block: 110px 0; row-gap: 38px; }
+  .artist-edition {
+    --artist-edge: var(--mobile-inset, 16px);
+    --artist-gap: 0px;
+    --artist-section-gap: var(--mobile-space, 33.333svh);
+  }
+  .artist-grid, .artist-edition__plates { grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr))); }
+  .artist-edition__hero { min-block-size: 0; padding-block: clamp(112px, 17svh, 148px) 0; row-gap: 40px; }
   .artist-edition__masthead { grid-column: 1 / -1; }
-  .folio--artist-edition h1.artist-edition__name { font-size: clamp(54px, 13.2vw, 90px); }
+  .folio--artist-edition h1.artist-edition__name { font-size: clamp(42px, 11.6vw, 70px); letter-spacing: -.065em; }
+  .folio--artist-edition .artist-edition__heading { font-size: clamp(42px, 11.6vw, 62px); letter-spacing: -.065em; }
+  .artist-edition :is(.artist-edition__body, .artist-edition__cv-entries > div > dd) {
+    font-size: 17px; line-height: 1.18; letter-spacing: -.04em;
+  }
   .artist-edition__lead { max-inline-size: none; }
   .artist-edition__feature { grid-column: 1 / -1; grid-row: 2; margin-inline: calc(-1 * var(--artist-edge)); }
   .artist-edition__feature .artwork-card__image { max-height: none; }
   .artist-edition__feature .artwork-card__caption, .artist-edition__plates .artwork-card__caption { padding-inline: var(--artist-edge); }
-  .artist-edition__profile, .artist-edition__works, .artist-edition__projects { padding-block: var(--artist-section-gap) 0; row-gap: 36px; }
-  .artist-edition .artist-edition__portrait { grid-column: 1 / span 2; margin-inline-start: calc(-1 * var(--artist-edge)); }
-  .artist-edition__reader { grid-column: 1 / -1; grid-template-columns: 1fr; gap: 38px; }
+  .artist-edition :is(.artist-edition__feature, .artist-edition__plates) .artwork-card { gap: var(--mobile-caption-gap, 20px); }
+  .artist-edition__profile, .artist-edition__works, .artist-edition__projects { padding-block: var(--artist-section-gap) 0; row-gap: 40px; }
+  .artist-edition .artist-edition__portrait { grid-column: 1 / span 2; }
+  .artist-edition__reader { grid-column: 1 / -1; grid-template-columns: 1fr; row-gap: 38px; }
+  .artist-edition__reader > :only-child { max-inline-size: none; }
   .artist-edition__profile .artist-edition__heading { margin-block-end: 18px; }
   .artist-edition__works > h2, .artist-edition__projects > h2 { grid-column: 1 / -1; }
-  .artist-edition__plates { margin-block-start: 0; margin-inline: calc(-1 * var(--artist-edge)); column-gap: 0; }
+  .artist-edition__plates { margin-block-start: 0; margin-inline: calc(-1 * var(--artist-edge)); column-gap: 0; row-gap: var(--artist-section-gap); }
   .artist-edition__plates > :nth-child(n) { margin: 0; }
   .artist-edition__plates > :nth-child(3n+1) { grid-column: 1 / -1; }
   .artist-edition__plates > :nth-child(3n+2) { grid-column: 1 / span 2; }
   .artist-edition__plates > :nth-child(3n+3) { grid-column: 2 / span 2; }
   .artist-edition__programme { grid-column: 1 / -1; }
   .artist-edition__programme .event-card {
-    min-block-size: 600px;
+    min-block-size: clamp(560px, 78svh, 700px);
     margin-inline: calc(-1 * var(--artist-edge));
-    padding-inline: calc(var(--event-panel-padding) + var(--artist-edge));
+    padding-inline: var(--artist-edge);
   }
+  .artist-edition__programme :is(.event-card__schedule, .event-card__info) { width: 100%; min-width: 0; padding: 12px; }
   .artist-edition__links { padding-block: var(--artist-section-gap) 38px; row-gap: 12px; }
   .artist-edition__links > :nth-child(n) { grid-column: 1 / -1; }
   .artist-grid > .artist-ink { grid-template-columns: repeat(3,minmax(0,1fr)); inset-inline: calc(-1 * var(--artist-edge)); column-gap: 0; }
   .folio--artist-edition .artist-ink > p { font-size: clamp(17px,5vw,25px); }
   .folio--artist-edition .artist-ink--right > p, .folio--artist-edition .artist-ink--centre > p { grid-column: 2 / span 2; }
-  .folio--artist-edition > .home-footer-screen.horizontal-screen { min-height: 0; height: auto; padding-inline: 16px; grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr))); }
+  .folio--artist-edition > .home-footer-screen.horizontal-screen {
+    min-height: 0; height: auto; padding-inline: var(--mobile-inset, 16px);
+    grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr)));
+  }
 }
 
 .artist-edition__plate-note { max-inline-size: 41ch; margin-block-start: 20px; padding-inline-end: var(--artist-edge); }
