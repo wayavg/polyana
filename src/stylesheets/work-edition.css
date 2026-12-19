@@ -1,10 +1,11 @@
 /* An artwork is presented as an open exhibition sheet, not a shop card.
    Four newspaper columns; on a phone the same sheet is read in three tracks. */
 .work-edition {
+  --ed-width: 1800px;
   --ed-edge: clamp(24px, 4.45vw, 88px);
   --ed-gap: clamp(16px, 2.22vw, 36px);
   --ed-row: clamp(84px, calc((100svh - 100px) / 4), 208px);
-  max-inline-size: 1800px;
+  max-inline-size: var(--ed-width);
   margin-inline: auto;
   padding-inline: var(--ed-edge);
 }
@@ -185,8 +186,21 @@
   .folio--work-edition > .home-footer-screen.horizontal-screen { min-height: 0; height: auto; padding-inline: 16px; grid-template-columns: var(--mobile-grid); }
 }
 
-/* The plate fills three tracks. The title and label share the fourth. */
 @media (min-width: 701px) {
+  .folio--work-edition > .folio-document { container-type: inline-size; }
+  .work-edition {
+    /* Include the centering margin when the article reaches its max width. */
+    --ed-image-bleed: calc(var(--ed-edge) + max(0px, (100cqi - var(--ed-width)) / 2));
+  }
+  .work-edition .work-edition__plate,
+  .work-edition__works > :nth-child(1) > .artwork-card__image-link {
+    margin-inline-start: calc(-1 * var(--ed-image-bleed));
+  }
+  .work-edition__works > :nth-child(2) > .artwork-card__image-link {
+    margin-inline-end: calc(-1 * var(--ed-image-bleed));
+  }
+
+  /* The plate fills three tracks. The title and label share the fourth. */
   .work-edition__front:not(.work-edition__front--text) {
     padding-block-start: 0;
     min-block-size: 0;

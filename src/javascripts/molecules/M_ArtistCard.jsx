@@ -5,6 +5,19 @@ import A_Typography from '../atoms/A_Typography.jsx'
 import { paths } from '../router/paths.js'
 import { formatArtistDescription } from '../utils/formatRussianText.js'
 
+export function ArtistPractices({ practices = [], className = '' }) {
+  if (!practices.length) return null
+  return (
+    <ul className={['artist-card__practices', className].filter(Boolean).join(' ')} aria-label="Художественные практики">
+      {practices.map(practice => (
+        <A_Typography key={practice} system="v2" variant="body-small" as="li">
+          {practice}
+        </A_Typography>
+      ))}
+    </ul>
+  )
+}
+
 // Text block from the horizontal layout. The adjacent artwork is a separate grid item.
 export default function M_ArtistCard({ artist, className = '', headingAs = 'h3' }) {
   return (
@@ -18,13 +31,7 @@ export default function M_ArtistCard({ artist, className = '', headingAs = 'h3' 
         </A_Typography>
       )}
       <div className="artist-card__footer">
-        <ul className="artist-card__practices" aria-label="Художественные практики">
-          {(artist.practices || []).map((practice) => (
-            <A_Typography key={practice} system="v2" variant="body-small" as="li">
-              {practice}
-            </A_Typography>
-          ))}
-        </ul>
+        <ArtistPractices practices={artist.practices} />
         <A_Typography system="v2" variant="button" as={Link} to={paths.artist(artist.id)}
           tone="ink" className="artist-card__link" aria-label={'Перейти к художнику: ' + artist.name}>
           перейти <A_WalkingPictogram />

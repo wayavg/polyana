@@ -26,7 +26,6 @@
 }
 .artist-edition__body { text-align: justify; text-align-last: start; hyphens: auto; overflow-wrap: break-word; }
 .artist-edition__body + .artist-edition__body { margin-block-start: 1em; }
-.artist-edition__disciplines { color: var(--muted); font: 400 16px/1.26 var(--font-body); letter-spacing: -.035em; }
 .artist-edition__link { display: inline-flex; gap: .32em; align-items: baseline; width: fit-content; max-width: 100%; padding-block: 4px; font: 400 clamp(16px,1.4vw,21px)/1.18 var(--font-heading-next); letter-spacing: -.04em; text-decoration: none; }
 .artist-edition__link:hover { text-decoration: underline; text-underline-offset: .15em; }
 
@@ -36,7 +35,7 @@
   align-content: center;
 }
 .artist-edition__masthead { grid-column: 1 / span 2; grid-row: 1; }
-.artist-edition__disciplines { margin-block-start: clamp(21px, 4svh, 40px); }
+.artist-edition__masthead > .artist-edition__disciplines { margin-block-start: var(--artist-card-gap); }
 .artist-edition__lead { max-inline-size: 38ch; margin-block-start: 24px; }
 .artist-edition__feature { grid-column: 3 / span 2; grid-row: 1; align-self: center; margin-inline-end: calc(-1 * var(--artist-edge)); }
 .artist-edition .artwork-card { width: 100%; max-width: none; }
@@ -112,9 +111,18 @@
 }
 
 .artist-edition__plate-note { max-inline-size: 41ch; margin-block-start: 20px; padding-inline-end: var(--artist-edge); }
-.artist-edition__connection { padding-block: var(--artist-row); }
-.artist-edition__connection > h2 { grid-column: 1 / span 2; }
-.artist-edition__connection-copy { grid-column: 3 / span 2; max-inline-size: 45ch; }
+.artist-edition__connection {
+  padding-block: var(--artist-row);
+  row-gap: clamp(24px, calc(var(--artist-row) * .22), 48px);
+}
+.artist-edition__connection > h2,
+.artist-edition__connection-copy { grid-column: 2 / span 2; }
+.artist-edition__connection > h2 { grid-row: 1; }
+.folio--artist-edition .artist-edition__connection > .artist-edition__heading {
+  font-size: clamp(36px, 4vw, var(--type-h2-size));
+  text-wrap: balance;
+}
+.artist-edition__connection-copy { grid-row: 2; }
 .artist-edition__connection-copy > .artist-edition__link { margin-block-start: 20px; }
 @media (max-width: 700px) {
   .artist-edition__plate-note { padding-inline: var(--artist-edge); }
@@ -128,4 +136,35 @@
 .artist-edition__plate-note .artist-edition__body {
   text-align: start;
   text-wrap: pretty;
+}
+
+/* «Зёрна» is a two-column plate, independent of catalogue order. */
+.artist-edition__plates > .artist-edition__plate--grains { grid-column: 2 / span 2; }
+
+/* Extend the outer images, not the editorial tracks or captions. The
+   document width accounts for classic scrollbars and centered wide layouts. */
+@media (min-width: 701px) {
+  .folio--artist-edition > .folio-document { container-type: inline-size; }
+  .artist-edition {
+    --artist-bleed: calc(var(--artist-edge) + max(0px, (100cqi - 1760px) / 2));
+  }
+  .artist-edition__plates > :nth-child(4n+1):not(.artist-edition__plate--grains) > .artwork-card__image-link {
+    margin-inline-start: calc(-1 * var(--artist-bleed));
+  }
+  .artist-edition__plates > :is(:nth-child(4n+2), :nth-child(4n+4)):not(.artist-edition__plate--grains) > .artwork-card__image-link {
+    margin-inline-end: calc(-1 * var(--artist-bleed));
+  }
+  .artist-edition__feature { margin-inline-end: calc(-1 * var(--artist-bleed)); }
+  .artist-edition__feature .artwork-card__caption { padding-inline-end: var(--artist-bleed); }
+  .folio--artist-edition .artist-edition__feature .artwork-card__image {
+    max-block-size: 65svh;
+    object-position: right center;
+  }
+}
+
+/* Only the featured ANIMA plate rises to the opening's top on desktop. */
+@media (min-width: 701px) {
+  .artist-edition__feature--anima > :is(.artwork-card, .artist-edition__plate-note) {
+    transform: translateY(var(--artist-opening-lift, 0px));
+  }
 }

@@ -373,6 +373,17 @@
   }
   .folio--about .about-practices__composition > .about-spread__title { font-size: clamp(29px, 8.3vw, 58px); overflow-wrap: anywhere; }
   .about-practices__composition > .about-practices__artwork--vase { grid-column: 2 / -1; grid-row: auto; }
+  .about-practices__artwork--transition > .artwork-card__image-link {
+    margin-inline-end: calc(-1 * var(--practice-image-bleed));
+  }
+  .folio--about .about-practices__artwork--transition .artwork-card__image {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    min-block-size: 0;
+    block-size: auto;
+    aspect-ratio: auto;
+  }
   /* The shared mobile caption inset is already supplied by this page. */
   .folio--about .about-practices__composition .artwork-card__caption { padding-inline: 0; }
   .about-grid.about-team {

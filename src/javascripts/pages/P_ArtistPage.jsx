@@ -1,9 +1,10 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import { ArtistPractices } from '../molecules/M_ArtistCard.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
@@ -54,7 +55,8 @@ function WorksSpread({ works, onSelect, note }) {
   return <section className="artist-grid artist-edition__works">
     <Heading>избранные работы</Heading>
     <div className="artist-edition__plates">
-      {works.map(work => <M_ArtworkCard key={work.id} artwork={work} artworkHref={paths.artwork(work.id)} onPurchase={onSelect} />)}
+      {works.map(work => <M_ArtworkCard key={work.id} artwork={work} artworkHref={paths.artwork(work.id)}
+        onPurchase={onSelect} className={work.id === 'ilya-portfolio' ? 'artist-edition__plate--grains' : undefined} />)}
     </div>
     <Marginalia words={note} place="centre" />
   </section>
@@ -73,8 +75,33 @@ function ProjectsSpread({ events }) {
   </section>
 }
 
+function useOpeningPlateEdge(heroRef, enabled) {
+  useLayoutEffect(() => {
+    const hero = heroRef.current
+    if (!enabled || !hero) return
+    const feature = hero.querySelector('.artist-edition__feature--anima')
+    if (!feature) return
+    // Move the art and its caption without changing the hero's grid sizing.
+    // The feature wrapper itself remains at its original grid coordinates.
+    const align = () => feature.style.setProperty('--artist-opening-lift',
+      (hero.getBoundingClientRect().top - feature.getBoundingClientRect().top) + 'px')
+    align()
+    const observer = new ResizeObserver(align)
+    observer.observe(hero)
+    observer.observe(feature)
+    observer.observe(hero.querySelector('.artist-edition__masthead'))
+    window.addEventListener('resize', align, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', align)
+      feature.style.removeProperty('--artist-opening-lift')
+    }
+  }, [enabled, heroRef])
+}
+
 function ArtistSheet({ artist }) {
   const [selected, setSelected] = useState(null)
+  const heroRef = useRef(null)
   const close = useCallback(() => setSelected(null), [])
   const profile = artist.editorial || {}
   const notes = artist.id === 'ilya-shalashov' ? ILYA_NOTES : NOTES
@@ -82,24 +109,25 @@ function ArtistSheet({ artist }) {
   const works = ARTWORKS.filter(w => w.artistId === artist.id && w.image)
   const plate = works.find(w => w.id === profile.selectedWorkId || w.slug === profile.selectedWorkId) || works[0]
   const selectedWorks = works.filter(w => w !== plate)
+  const edgeOpeningPlate = artist.id === 'ilya-shalashov' && plate?.id === 'anima'
+  useOpeningPlateEdge(heroRef, edgeOpeningPlate)
   const eventIds = new Set([...(profile.eventIds || []), ...works.map(w => w.eventId).filter(Boolean)])
   const events = PROGRAMME.filter(e => eventIds.has(e.id) || e.artistId === artist.id || e.participantIds?.includes(artist.id))
   const bio = profile.bio || team?.project
   const portrait = profile.portrait || team?.portrait
   const practice = profile.practice || team?.continuation
-  const practices = artist.practices || []
 
   return <>
     <T_ExhibitionLayout title={artist.name} section="Художники" className="folio--artist-edition"
       showTopline={false} resetKey={artist.id} footer={<O_HomeFooter />}>
       <article className="artist-edition" lang="ru" aria-label={artist.name}>
-        <header className="artist-grid artist-edition__hero">
+        <header ref={heroRef} className="artist-grid artist-edition__hero">
           <div className="artist-edition__masthead">
             <Heading level="h1" className="artist-edition__name">{artist.name}</Heading>
-            {practices.length > 0 && <p className="artist-edition__disciplines">{practices.join(' · ')}</p>}
             {artist.description && <div className="artist-edition__lead"><Copy value={artist.description} /></div>}
+            <ArtistPractices practices={artist.practices} className="artist-edition__disciplines" />
           </div>
-          {plate && <div className="artist-edition__feature">
+          {plate && <div className={'artist-edition__feature' + (edgeOpeningPlate ? ' artist-edition__feature--anima' : '')}>
             <M_ArtworkCard artwork={plate} artworkHref={paths.artwork(plate.id)} onPurchase={setSelected} />
             {profile.heroCaption && <div className="artist-edition__plate-note"><Copy value={profile.heroCaption} /></div>}
           </div>}
