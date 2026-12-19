@@ -1,21 +1,23 @@
-import React from 'react'
-import { Link } from 'react-router'
+import React, { useCallback, useState } from 'react'
+import M_ArtworkCard from './M_ArtworkCard.jsx'
+import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
-import formatRussianText from '../utils/formatRussianText.js'
 import '../../stylesheets/event-footer-artwork.css'
 
-// A quiet closing image from the catalogue's featured NON-PLACES exhibition.
+// The same artwork and card variant as Anna Goncharova's home screen.
 const work = ARTWORKS.find(artwork => artwork.id === 'the-room')
 
 export default function M_EventFooterArtwork() {
+  const [selectedArtwork, setSelectedArtwork] = useState(null)
+  const closeDialog = useCallback(() => setSelectedArtwork(null), [])
   if (!work?.image) return null
 
-  return <figure className="event-footer-artwork">
-    <Link to={paths.artwork(work.id)} aria-label={'Смотреть работу «' + work.title + '»'}>
-      <img src={work.image} width={729} height={683} loading="lazy" decoding="async"
-        alt="Тёмные архитектурные формы и световые проёмы на картине" />
-    </Link>
-    <figcaption>{formatRussianText(work.title + ' · ' + work.artist)}</figcaption>
-  </figure>
+  return <>
+    <div className="event-footer-artwork">
+      <M_ArtworkCard artwork={work} artworkHref={paths.artwork(work.id)}
+        className="home-artists__work" onPurchase={setSelectedArtwork} />
+    </div>
+    {selectedArtwork && <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closeDialog} />}
+  </>
 }

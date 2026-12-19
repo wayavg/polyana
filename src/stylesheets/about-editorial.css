@@ -230,11 +230,10 @@
 }
 
 @media (min-width: 701px) {
-  /* Use the middle pair without enlarging the portrait to the full span. */
+  /* Let the portrait fill both middle tracks at its original aspect ratio. */
   .about-hero :is(.about-hero__lead, .about-hero__intro, .about-hero__photo) { grid-row: 2; }
   .about-hero__lead { grid-column: 1; }
   .about-hero__photo { grid-column: 2 / span 2; display: grid; justify-items: center; }
-  .about-hero__photo img { inline-size: min(100%, clamp(296px, 30vw, 456px)); }
   .about-hero__intro { grid-column: 4; }
 }
 

@@ -1,38 +1,22 @@
-/* The event index alone fills the quiet upper-right column of the footer.
-   The image may use parts of the first two rows, but never the text cells. */
+/* Position the shared homepage card; its artwork, caption and price keep
+   their existing styles. Three rows give it room above the social links. */
 .home-footer-screen > .event-footer-artwork {
   grid-column: 4 / -1;
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
   justify-self: end;
-  align-self: start;
   display: grid;
-  justify-items: end;
-  gap: 8px;
-  max-inline-size: min(100%, 272px);
-  margin: 0;
+  grid-template-rows: minmax(0, 1fr);
+  inline-size: min(100%, 272px);
   min-inline-size: 0;
-}
-.event-footer-artwork > a { display: block; min-inline-size: 0; max-inline-size: 100%; }
-.event-footer-artwork img {
-  display: block;
-  inline-size: auto;
-  block-size: auto;
-  max-inline-size: 100%;
-  max-block-size: clamp(72px, 30svh, 255px);
-}
-.event-footer-artwork figcaption {
-  font-size: 13px;
-  text-align: end;
-  overflow-wrap: anywhere;
+  min-block-size: 0;
 }
 
 @media (max-width: 700px) {
-  /* Do not displace contact details on short phones; finish in the right
-     two of three tracks, below the original footer content. */
+  /* Keep the established footer order and align the artwork to the right. */
   .home-footer-screen > .event-footer-artwork {
     grid-column: 2 / -1;
     grid-row: 4;
-    max-inline-size: min(100%, 200px);
+    grid-template-rows: auto;
+    inline-size: min(100%, 240px);
   }
-  .event-footer-artwork img { max-block-size: 170px; }
 }
