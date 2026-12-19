@@ -44,9 +44,27 @@ const MARGINS = [
   ['одна работа ещё перед глазами, а рядом уже другая.', 'соседство меняет то, что замечаешь в каждой.'],
   ['выставка заканчивается, разговор продолжается.', 'можно вернуться к работе через день или через год. и увидеть другое.']
 ]
-function MarginNote({ spread = 0 }) {
+const LIGHT_MARGINS = {
+  opening: [
+    'свет проступает раньше, чем становятся видны стены.',
+    'ещё шаг — и привычное место уже выглядит иначе.'
+  ],
+  reading: [
+    'издалека — просто красное поле.',
+    'вблизи заметно, как одна линия прерывает другую.',
+    'взгляд возвращается к белой полосе у самого края.'
+  ],
+  related: [
+    'можно проследить одну линию до края картины,',
+    'а потом посмотреть, где она продолжается в следующей.'
+  ]
+}
+function MarginNote({ spread = 0, extra }) {
   return <div className="home-notes work-edition__ink" aria-hidden="true">
     <p>{MARGINS[spread].map(line => <span key={line}>{line}</span>)}</p>
+    {extra && <p className="work-edition__ink-extra" data-note-placement={extra}>
+      {LIGHT_MARGINS[extra].map(line => <span key={line}>{line}</span>)}
+    </p>}
   </div>
 }
 
@@ -107,6 +125,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
   const description = artwork.editorial?.description || artwork.description
   const alt = artwork.editorial?.alt || [artwork.title, artwork.artist].filter(Boolean).join(', ')
   const nearby = relatedArtworks.filter(item => item.image).slice(0, 3)
+  const isLight = artwork.id === 'light'
 
   return <>
     <T_ExhibitionLayout title={[artwork.title, artwork.artist].filter(Boolean).join(' · ')} className="folio--work-edition"
@@ -116,20 +135,22 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
       </>} />}>
       <article className="work-edition" lang="ru" aria-labelledby={heading}>
         <header className={'work-edition__grid work-edition__front' + (artwork.image ? '' : ' work-edition__front--text')}>
-          <div className="work-edition__masthead">
-            {artwork.artist && <p className="work-edition__author">{author
-              ? <Link to={paths.artist(author.id)}>{author.name}</Link> : artwork.artist}</p>}
-            <PaperHeading level="h1" id={heading}>{artwork.title}</PaperHeading>
+          <div className="work-edition__sidebar">
+            <div className="work-edition__masthead">
+              {artwork.artist && <p className="work-edition__author">{author
+                ? <Link to={paths.artist(author.id)}>{author.name}</Link> : artwork.artist}</p>}
+              <PaperHeading level="h1" id={heading}>{artwork.title}</PaperHeading>
+            </div>
+            <WorkLabel work={artwork} onPurchase={setSelected} />
           </div>
           <WorkPlate work={artwork} alt={alt} />
-          <WorkLabel work={artwork} onPurchase={setSelected} />
-          <MarginNote />
+          <MarginNote extra={isLight ? 'opening' : undefined} />
         </header>
 
         {description && <section className="work-edition__grid work-edition__reading">
           <PaperHeading>о работе</PaperHeading>
           <div className="work-edition__text"><Paragraphs text={description} /></div>
-          <MarginNote spread={2} />
+          <MarginNote spread={2} extra={isLight ? 'reading' : undefined} />
         </section>}
 
         {event && <ExhibitionSpread event={event} copy={artwork.editorial?.exhibitionText} workTitle={artwork.title} />}
@@ -154,7 +175,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
             {nearby.map(item => <M_ArtworkCard key={item.id} artwork={item}
               artworkHref={paths.artwork(item.id)} onPurchase={setSelected} />)}
           </div>
-          <MarginNote spread={3} />
+          <MarginNote spread={3} extra={isLight ? 'related' : undefined} />
         </section>}
         <nav className="work-edition__grid work-edition__exit" aria-label="Дальше по каталогу">
           <PageLink to={paths.works}>все работы</PageLink>
