@@ -1,9 +1,11 @@
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
+import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
+import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 import { ARTISTS } from '../data/artists.js'
@@ -14,7 +16,7 @@ import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_FILMS, ABOUT_PROJECTS } from '../data
 import formatRussianText from '../utils/formatRussianText.js'
 import '../../stylesheets/about-editorial.css'
 
-const ANCHORS = ['about-history', 'about-team']
+const ANCHORS = ['about-history', 'about-practices', 'about-team']
 const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
 const nonPlaces = EVENTS.find(event => event.id === 'non-places')
 
@@ -70,6 +72,8 @@ function AboutHeading({ title, id }) {
 
 export default function P_AboutPage() {
   const { hash } = useLocation()
+  const [selectedArtwork, setSelectedArtwork] = useState(null)
+  const closePurchase = useCallback(() => setSelectedArtwork(null), [])
   useEffect(() => {
     const id = hash.slice(1)
     if (!ANCHORS.includes(id)) return
@@ -114,16 +118,18 @@ export default function P_AboutPage() {
       </section>
 
       <section className="about-grid about-spread about-practices" aria-labelledby="about-practices">
-        <AboutHeading id="about-practices" title="Как мы работаем" />
-        <div className="about-practices__copy">
-          <h3>Свой способ работать</h3>
-          <AboutBody>Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.</AboutBody>
-          <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
-        </div>
-        <div className="about-practices__diptych">
-          {practices.map(work => <AboutPhoto key={work.id} src={work.image} alt={work.title + ', ' + work.artist}
-            width={work.id === 'transition' ? 817 : 522} height={work.id === 'transition' ? 1143 : 698}
-            caption={work.artist + ' · «' + work.title + '», ' + work.year} to={paths.artwork(work.id)} />)}
+        <div className="spatial-grid about-practices__composition">
+          <AboutHeading id="about-practices" title="Художественные практики" />
+          <div className="about-practices__copy">
+            <h3>Свой способ работать</h3>
+            <AboutBody>Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.</AboutBody>
+            <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
+          </div>
+          {practices.map(work => <M_ArtworkCard key={work.id} artwork={work} artworkHref={paths.artwork(work.id)}
+            onPurchase={setSelectedArtwork}
+            className={work.id === 'transition'
+              ? 'home-artwork about-practices__artwork--transition'
+              : 'home-works__card about-practices__artwork--vase'} />)}
         </div>
         <div className="about-practices__case about-grid">
           <div className="about-practices__case-title"><p className="about-label">Выставка-диалог</p><h3>«Альбом»</h3></div>
@@ -131,6 +137,7 @@ export default function P_AboutPage() {
           <div className="about-practices__case-link"><AboutLink to={paths.event('album')}>о выставке «Альбом»</AboutLink></div>
         </div>
         <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
+        {selectedArtwork && <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closePurchase} />}
       </section>
 
       <section className="about-grid about-spread about-formats" aria-labelledby="about-formats">
@@ -156,14 +163,18 @@ export default function P_AboutPage() {
         <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
         {HOME_MEDIA.greenPhoto && <AboutPhoto className="about-team__photo" src={HOME_MEDIA.greenPhoto} width={328} height={272}
           alt="Участники объединения рядом с зелёной инсталляцией" caption="Из архива команды «Поляны»" />}
+        <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
         <ul className="about-team__roster">
-          {ABOUT_TEAM.map(({ name, artist, role, project }) => <li key={name}>
-            <h3>{artist && ARTISTS.some(person => person.id === artist) ? <Link to={paths.artist(artist)}>{name}</Link> : name}</h3>
-            <p className="about-label">{formatRussianText(role)}</p>
-            <AboutBody>{project}</AboutBody>
+          {ABOUT_TEAM.map(({ name, artist, role, project, portrait }) => <li key={name}>
+            {portrait && <img className="about-team__portrait" src={portrait} width={164} height={205}
+              alt="" loading="lazy" decoding="async" />}
+            <div className="about-team__profile">
+              <h3>{artist && ARTISTS.some(person => person.id === artist) ? <Link to={paths.artist(artist)}>{name}</Link> : name}</h3>
+              <p className="about-label">{formatRussianText(role)}</p>
+              <AboutBody>{project}</AboutBody>
+            </div>
           </li>)}
         </ul>
-        <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
         <Ink placement="about-ink--team">{['здесь встретились', 'место для разговора']}</Ink>
       </section>
 

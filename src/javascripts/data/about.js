@@ -1,29 +1,37 @@
+import ilyaShalashov from '../../assets/images/team-portraits/ilya-shalashov.webp'
+import antonShulgin from '../../assets/images/team-portraits/anton-shulgin.webp'
+import alexandraStepanova from '../../assets/images/team-portraits/alexandra-stepanova.webp'
+import alexandraZaitseva from '../../assets/images/team-portraits/alexandra-zaitseva.webp'
+import anastasiaStepanova from '../../assets/images/team-portraits/anastasia-stepanova.webp'
+import nikolaiBakulev from '../../assets/images/team-portraits/nikolai-bakulev.webp'
+import vladimirGorbunov from '../../assets/images/team-portraits/vladimir-gorbunov.webp'
+
 // Editorial copy from the approved T04 wireframe, the project’s Notion and
 // «Портфолио Поляна». The past locations belong to the historical timeline.
 export const ABOUT_TIMELINE = [
   {
     year: '2021', label: 'Начало Б-12',
-    text: 'В сентябре по инициативе Ильи Шалашова на Биржевой линии, 12 прошла первая выставка. Так появилось пространство Б-12, где художники могли показывать свои работы и пробовать новые выставочные форматы.'
+    text: 'В сентябре по инициативе Ильи Шалашова в небольшой комнате на Биржевой линии, 12 прошла первая выставка. За ней последовали персональные выставки. Художники следили за работой друг друга, и каждый новый показ влиял на следующий.'
   },
   {
     year: '2023', label: 'Последняя выставка на Биржевой',
-    text: 'За два года в Б-12 состоялось 17 экспозиций. Последняя выставка на Биржевой линии прошла осенью 2023 года.'
+    text: 'За два года в Б-12 прошло 17 выставок. Среди проектов 2023 года была «ВИРА» объединения Autonomous Matter. Последняя выставка на Биржевой прошла осенью. К идее независимой площадки вернулись уже по другому адресу.'
   },
   {
     year: '2025', label: 'Начало «Поляны»', event: 'zemlyanichnaya-polyana',
-    text: '6 марта новый этап открыла выставка «Земляничная поляна» под кураторством Антона Шульгина.',
-    continuation: 'Художники с разными практиками снова собрались вместе, теперь под именем «Поляна».'
+    text: '6 марта в мастерской Ильи Шалашова в переулке Каховского открылась групповая выставка «Земляничная поляна». Куратор Антон Шульгин предложил смотреть не только на готовые работы, но и на то, как художники взаимодействуют друг с другом, со зрителями и с пространством.',
+    continuation: 'Выставка шла до 6 апреля. Свои работы показали двенадцать художников, среди них Иван Мач, Катерина Веселовская и Полина Уварова. В проекте участвовало и объединение Autonomous Matter, которое уже выставлялось на Биржевой.'
   }
 ]
 
 export const ABOUT_TEAM = [
-  { name: 'Илья Шалашов', artist: 'ilya-shalashov', role: 'Основатель, художник', project: 'Инициировал Б-12. Работает с металлом и графикой.' },
-  { name: 'Антон Шульгин', artist: 'anton-shulgin', role: 'Сооснователь, художник, куратор', project: 'Курировал выставку «Земляничная поляна».' },
-  { name: 'Александра Степанова', role: 'Соосновательница, главный редактор, художница', project: 'Участвует в редакционной работе объединения.' },
-  { name: 'Александра Зайцева', role: 'Соосновательница, куратор, менеджер проектов', project: 'Курировала «Альбом», CATHARSIS и NON-PLACES.' },
-  { name: 'Анастасия Степанова', role: 'Соосновательница, организатор киноклуба, редактор', project: 'Занимается кинопрограммой и показами.' },
-  { name: 'Николай Бакулев', artist: 'nikolai-bakulev', role: 'Сооснователь, художник, поэт', project: 'В художественной практике соединяет слово и образ.' },
-  { name: 'Владимир Горбунов', artist: 'vladimir-gorbunov', role: 'Художник, сооснователь киноклуба', project: 'Вёл показы и представил персональную выставку «Редактура».' }
+  { name: 'Илья Шалашов', portrait: ilyaShalashov, artist: 'ilya-shalashov', role: 'Основатель, художник', project: 'Инициировал Б-12. Работает с металлом и графикой.' },
+  { name: 'Антон Шульгин', portrait: antonShulgin, artist: 'anton-shulgin', role: 'Сооснователь, художник, куратор', project: 'Курировал выставку «Земляничная поляна».' },
+  { name: 'Александра Степанова', portrait: alexandraStepanova, role: 'Соосновательница, главный редактор, художница', project: 'Участвует в редакционной работе объединения.' },
+  { name: 'Александра Зайцева', portrait: alexandraZaitseva, role: 'Соосновательница, куратор, менеджер проектов', project: 'Курировала «Альбом», CATHARSIS и NON-PLACES.' },
+  { name: 'Анастасия Степанова', portrait: anastasiaStepanova, role: 'Соосновательница, организатор киноклуба, редактор', project: 'Занимается кинопрограммой и показами.' },
+  { name: 'Николай Бакулев', portrait: nikolaiBakulev, artist: 'nikolai-bakulev', role: 'Сооснователь, художник, поэт', project: 'В художественной практике соединяет слово и образ.' },
+  { name: 'Владимир Горбунов', portrait: vladimirGorbunov, artist: 'vladimir-gorbunov', role: 'Художник, сооснователь киноклуба', project: 'Вёл показы и представил персональную выставку «Редактура».' }
 ]
 
 export const ABOUT_FILMS = [
