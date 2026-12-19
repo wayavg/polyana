@@ -50,7 +50,6 @@ function WorkPlate({ work, alt }) {
   return <figure className="work-edition__plate">
     <button className="work-edition__enlarge" type="button" aria-label={'Увеличить изображение: ' + work.title} onClick={open}>
       <img className="work-edition__original" src={work.image} alt={alt} fetchPriority="high" decoding="async" />
-      <span className="work-edition__enlarge-label">рассмотреть работу <span aria-hidden="true">＋</span></span>
     </button>
     <dialog ref={dialog} className="work-zoom" aria-label={'Изображение: ' + work.title}
       onClick={event => { if (event.target === event.currentTarget) dialog.current.close() }}>
@@ -71,7 +70,6 @@ function WorkLabel({ work, onPurchase }) {
     <dl>{rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
     <div className="work-edition__purchase">
       <A_CTAButton onClick={() => onPurchase(work)}>уточнить приобретение</A_CTAButton>
-      {work.availability && <p>{work.availability}</p>}
     </div>
   </div>
 }
