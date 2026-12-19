@@ -204,13 +204,34 @@ with sync_playwright() as pw:
     expect(events.locator(".event-leaf--upcoming")).to_have_count(1)
     expect(events.locator(".catalog-toolbar, .mobile-catalog-filters, .folio-topline, .folio-index")).to_have_count(0)
     archive = events.locator(".event-archive")
-    expect(archive.get_by_role("heading", name="Архив")).to_be_visible()
+    expect(archive.get_by_role("heading", name="Склад")).to_be_visible()
     expect(archive.locator(".archive-crate")).to_have_count(7)
     expect(archive.locator(".event-archive__shelf").first).to_have_css("filter", "grayscale(1)")
     expect(events.locator(".event-card__image").first).to_have_css("filter", "none")
     for width,height in [(1440,800),(390,844)]:
         page.set_viewport_size({"width":width,"height":height})
         goto("/events")
+        posters = events.locator(".event-leaf .event-card")
+        heights = posters.evaluate_all("cards => cards.map(card => card.getBoundingClientRect().height)")
+        check(len(heights) == 2 and all(abs(value - height) < 2 for value in heights),
+              ("featured posters fill one screen each", width, height, heights))
+        if width >= 1240:
+            check(abs(posters.first.bounding_box()["y"]) < 2, "first poster starts at top of desktop screen")
+        events.get_by_role("button", name="Дальше по странице").click()
+        selector = ".event-leaf--upcoming" if width >= 1240 else ".event-leaf--current"
+        page.wait_for_function(
+            "selector => Math.abs(document.querySelector(selector).getBoundingClientRect().top) < 2",
+            arg=selector,
+        )
+        goto("/events?status=past")
+        page.wait_for_function("() => Math.abs(document.querySelector('#events-stock').getBoundingClientRect().top) < 2")
+        footer = events.locator("footer.home-footer-screen")
+        expect(footer.locator('a[href="tel:+79959827711"]')).to_have_count(1)
+        check(events.locator("main footer").count() == 0, "site footer is outside main")
+        if width >= 1240:
+            check(footer.bounding_box()["y"] >= height - 2, "stockroom occupies its own screen")
+            check(events.locator(".event-leaf--upcoming").evaluate("el => el.getBoundingClientRect().bottom") <= 1,
+                  "previous poster stays out of the stockroom screen")
         archive.locator('a[href="#/events/zemlyanichnaya-polyana"]').click()
         expect(page).to_have_url(base+"#/events/zemlyanichnaya-polyana")
         expect(page.get_by_role("heading", level=1)).to_contain_text("Земляничная поляна", ignore_case=True)

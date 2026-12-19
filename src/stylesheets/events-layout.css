@@ -10,7 +10,7 @@
   gap: var(--programme-space) var(--programme-gap);
   width: min(100%, 1740px);
   margin-inline: auto;
-  padding: clamp(140px, 15vh, 220px) var(--gutter) clamp(90px, 10vw, 160px);
+  padding: 0 var(--gutter) clamp(90px, 10vw, 160px);
 }
 
 .folio--events .folio-document > .folio-intro {
@@ -28,7 +28,15 @@
   height: auto;
   min-width: 0;
   padding: 0;
-  scroll-margin-block-start: 124px;
+  scroll-margin-block-start: 0;
+}
+
+/* Match the home poster's full-screen height, including its captions.
+   A minimum lets the card grow on short screens if the text needs it. */
+.folio--events .folio-document > .event-leaf .event-card {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .folio--events .event-leaf--current { grid-column: 3 / span 2; grid-row: 1; }
@@ -54,11 +62,15 @@
 
 @media (min-width: 701px) {
   .folio--events .event-leaf .event-card {
-    height: auto;
-    min-height: clamp(460px, 62svh, 660px);
-    aspect-ratio: 1.08;
-    gap: clamp(52px, 8vh, 112px);
-    padding: clamp(12px, 1.4vw, 20px);
+    --programme-card-inset: clamp(12px, 1.4vw, 20px);
+    gap: clamp(52px, 8svh, 112px);
+    padding: var(--programme-card-inset);
+  }
+
+  /* The left-aligned poster can run under the closed desktop menu.
+     Inset its date panel, not the photograph or the row itself. */
+  .folio--events .event-leaf--upcoming .event-card {
+    padding-block-start: calc(var(--menu-icon-size) + 2 * var(--menu-padding) + 12px);
   }
 
   /* A short viewport no longer makes the posters shrink or lose captions. */
@@ -110,6 +122,12 @@
   .folio--events .event-leaf--upcoming { grid-column: 1 / span 3; grid-row: auto; }
 }
 
+@media (min-width: 701px) and (max-width: 920px) {
+  .folio--events .event-leaf--current .event-card {
+    padding-block-start: calc(var(--menu-icon-size) + 2 * var(--menu-padding) + 12px);
+  }
+}
+
 @media (max-width: 700px) {
   .folio--events .folio-document {
     grid-template-columns: minmax(0, 1fr);
@@ -127,7 +145,11 @@
     grid-row: auto;
     justify-content: flex-start;
     gap: 16px;
-    scroll-margin-block-start: 64px;
+  }
+  .folio--events .folio-document > .event-leaf .event-card {
+    gap: clamp(32px, 16svh, 150px);
+    /* 32px icon + 12px bottom padding + 12px poster inset. */
+    padding-block-start: calc(max(12px, env(safe-area-inset-top, 0px)) + 56px);
   }
   .folio--events .event-archive { scroll-margin-block-start: 76px; }
   .folio--events .event-archive__rack { padding-inline: var(--mobile-inset, 16px); }

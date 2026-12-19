@@ -1,0 +1,32 @@
+/* The stockroom is a pause between the programme and its contact page.
+   Keep the top inset inside the rack, not in scroll-margin: an incoming
+   link should frame the boxes, never the trailing edge of the poster. */
+.folio--events .folio-document > .event-archive {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  scroll-margin-block-start: 0;
+}
+.folio--events .event-archive > .event-archive__rack {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  padding-block: clamp(88px, 17svh, 200px) clamp(36px, 9svh, 110px);
+}
+/* On short landscape displays, keep the shelf legible without trapping
+   movement. Where boxes wrap, the rack can grow taller than a screen. */
+@media (max-height: 520px) {
+  .folio--events .event-archive > .event-archive__rack {
+    padding-block: 104px 20px;
+  }
+}
+.folio.folio--events > .folio-document { padding-block-end: 0; }
+
+@media (max-width: 700px) {
+  .folio--events > .home-footer-screen.horizontal-screen {
+    grid-template-columns: var(--mobile-grid);
+    padding: 0 var(--mobile-inset, 16px) 32px;
+    row-gap: 32px;
+  }
+  .folio--events .home-footer__identity { gap: 20px; }
+  .folio--events .home-footer__social { justify-self: start; align-items: flex-start; text-align: left; }
+  .folio--events .home-footer__heading { overflow-wrap: break-word; }
+}

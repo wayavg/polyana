@@ -22,7 +22,7 @@ export function Intro({ kicker, title, lead, children }) {
 }
 export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
 
-export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false, showTopline = true }) {
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false, showTopline = true, footer = null }) {
   const { ref, layoutRef } = useHorizontalWheel({ enabled: horizontal, acrossLayout: wheelAcrossLayout })
   useNoteParallax(ref, {
     horizontal, refreshKey: resetKey, catalogue: catalogHandwriting
@@ -61,6 +61,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
     {horizontal ? <main id="folio-main" ref={ref} className="folio-rail" tabIndex={0} aria-label={title} onKeyDown={keyboard}>{children}</main>
       : <main id="folio-main" ref={ref} className="folio-document" tabIndex={-1}>{children}</main>}
     {horizontal && <div ref={bar} className="folio-position" hidden={!canScroll} aria-hidden="true"><span>листайте вбок</span><i /></div>}
+    {footer}
     <PaperTexture />
   </div>
 }

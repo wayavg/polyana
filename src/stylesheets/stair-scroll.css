@@ -1,0 +1,37 @@
+.stair-scroll {
+  --stair-beat: 1.12s;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  color: #0a0a0a;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  align-self: start;
+  justify-self: start;
+}
+.stair-scroll > svg { inline-size: 42px; block-size: 42px; display: block; }
+.stair-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.stair-scroll__pose { visibility: hidden; }
+.stair-scroll__pose--0 { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stair-scroll__stairs { animation: stair-treads var(--stair-beat) linear infinite; }
+  .stair-scroll__figure { animation: stair-weight var(--stair-beat) ease-in-out infinite; }
+  .stair-scroll__pose { animation: stair-stride var(--stair-beat) step-end infinite; }
+  .stair-scroll__pose--1 { animation-delay: calc(var(--stair-beat) * -.75); }
+  .stair-scroll__pose--2 { animation-delay: calc(var(--stair-beat) * -.5); }
+  .stair-scroll__pose--3 { animation-delay: calc(var(--stair-beat) * -.25); }
+}
+@keyframes stair-treads { to { transform: translate(-12px,-6px); } }
+@keyframes stair-weight {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-.55px); }
+}
+@keyframes stair-stride {
+  0% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}

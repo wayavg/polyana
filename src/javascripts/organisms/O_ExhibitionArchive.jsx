@@ -43,9 +43,9 @@ export default function O_ExhibitionArchive({ events, sectionRef }) {
     }
     racks.push(rack)
   }
-  return <section className="event-archive" aria-labelledby="event-archive-title" ref={sectionRef}>
+  return <section id="events-stock" className="event-archive" aria-labelledby="event-archive-title" ref={sectionRef}>
     {racks.map((rack, index) => <div className="event-archive__rack" key={index}>
-      {index === 0 && <h2 id="event-archive-title" className="event-archive__heading">Архив</h2>}
+      {index === 0 && <h2 id="event-archive-title" className="event-archive__heading">Склад</h2>}
       <div className="event-archive__shelf">{rack}</div>
     </div>)}
   </section>
