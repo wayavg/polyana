@@ -1,5 +1,6 @@
 import React, { useCallback, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import exitPictogram from '../../assets/images/cta-exit.svg'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_CTAButton from '../atoms/A_CTAButton.jsx'
@@ -59,7 +60,9 @@ function WorkPlate({ work, alt }) {
     </button>
     <dialog ref={dialog} className="work-zoom" aria-label={'Изображение: ' + work.title}
       onClick={event => { if (event.target === event.currentTarget) dialog.current.close() }}>
-      <button type="button" onClick={() => dialog.current.close()}>закрыть ×</button>
+      <button type="button" className="work-zoom__close" aria-label="Закрыть просмотр" onClick={() => dialog.current.close()}>
+        <img src={exitPictogram} alt="" width={82} height={42} />
+      </button>
       <div className="work-zoom__image"><img src={work.image} alt={alt} loading="lazy" decoding="async" /></div>
     </dialog>
   </figure>

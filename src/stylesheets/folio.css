@@ -108,7 +108,9 @@
 .work-zoom[open] {display:grid;place-items:center}
 .work-zoom__image {max-width:100%;min-width:0}
 .work-zoom img {display:block;max-height:calc(100dvh - 82px);max-width:100%;object-fit:contain}
-.work-zoom button {position:absolute;top:16px;right:20px;padding:8px 12px;color:#fff;background:#151515;border:1px solid #999;font:400 16px var(--font-body)}
+.work-zoom__close {position:absolute;top:12px;right:20px;display:grid;place-items:center;min-height:44px;padding:0;border:0;background:#111;cursor:pointer}
+.work-zoom__close img {width:82px;height:42px}
+.work-zoom__close:focus-visible {outline:2px solid #fff;outline-offset:4px}
 .folio-document {outline:0}
 @media (max-width:760px) {
   .folio {--gutter:16px}

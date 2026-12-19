@@ -173,48 +173,39 @@
   .folio--work-edition > .home-footer-screen.horizontal-screen { min-height: 0; height: auto; padding-inline: 16px; grid-template-columns: var(--mobile-grid); }
 }
 
-/* On desktop the reproduction opens the page, then the facing information
-   starts on the lower-right half of the same four-column grid. */
+/* The plate fills three tracks. The title and label share the fourth. */
 @media (min-width: 701px) {
   .work-edition__front:not(.work-edition__front--text) {
     padding-block-start: 0;
     min-block-size: 0;
     align-content: start;
-    row-gap: clamp(24px, 4svh, 42px);
+    row-gap: 22px;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__plate {
     grid-column: 1 / span 3;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     align-self: start;
-  }
-  .work-edition__front:not(.work-edition__front--text) .work-edition__enlarge {
-    width: fit-content;
-    max-width: 100%;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__original {
-    width: auto;
-    max-width: 100%;
-    max-height: 73svh;
+    max-height: none;
+  }
+  .work-edition__front:not(.work-edition__front--text) :is(.work-edition__masthead, .work-edition__label) {
+    grid-column: 4;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__masthead {
-    grid-column: 3;
-    grid-row: 2;
-    align-self: start;
+    container-type: inline-size;
+    padding-block-start: 24px;
   }
-  .work-edition__front:not(.work-edition__front--text) .work-edition__label {
-    grid-column: 4;
-    grid-row: 2;
+  .folio--work-edition .work-edition__front:not(.work-edition__front--text) h1.work-edition__heading {
+    font-size: clamp(42px, 39cqi, 150px);
+  }
+  .work-edition__front:not(.work-edition__front--text) .work-edition__author {
+    font-size: clamp(20px, 11cqi, 40px);
+    text-wrap: balance;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__purchase {
     margin-block-start: 20px;
   }
-}
-@media (min-width: 701px) and (max-width: 1000px) {
-  .work-edition__front:not(.work-edition__front--text) .work-edition__masthead,
-  .work-edition__front:not(.work-edition__front--text) .work-edition__label {
-    grid-column: 3 / span 2;
-  }
-  .work-edition__front:not(.work-edition__front--text) .work-edition__label {
-    grid-row: 3;
-  }
+  .work-edition__purchase .a-cta { max-inline-size: 100%; }
+  .work-edition__purchase .a-cta__label { min-inline-size: 0; white-space: normal; }
 }
