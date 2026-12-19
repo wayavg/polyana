@@ -5,7 +5,8 @@
 .folio h1 {font-size:clamp(50px,5.56vw,92px);line-height:.83;letter-spacing:-.08em;text-transform:lowercase; -webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
 .folio h2 {font-size:clamp(36px,4.3vw,70px);line-height:.88;letter-spacing:-.076em; -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
 .folio .proper-name,.folio .work-name {text-transform:none}
-.folio a {color:inherit}
+/* Link CTAs own their foreground color, including their inverted pressed state. */
+.folio a:not(:where(.a-cta)) {color:inherit}
 .folio button {cursor:pointer}
 .folio button:focus-visible,.folio a:focus-visible,.folio select:focus-visible,.home-scroll a:focus-visible,.home-scroll button:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .folio-skip {position:fixed;left:8px;top:-100px;z-index:250;background:white;padding:10px}
