@@ -37,6 +37,39 @@
   grid-column: 1 / -1;
   justify-self: start;
 }
+/* A place-name sign, in the same black-on-paper palette as the menu pictogram. */
+.home-scroll > .home-hero.horizontal-screen > p.home-hero__city-sign {
+  grid-column: 3;
+  grid-row: 1;
+  place-self: start end;
+  position: relative;
+  z-index: 3;
+  margin: clamp(8px, 1.4dvh, 18px) 0 0;
+  padding: .5em .7em .46em;
+  color: #080808;
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  font: 700 clamp(12px, 1.34vw, 21px)/1 var(--font-body);
+  letter-spacing: .052em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  filter: none;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .home-scroll > .home-hero.horizontal-screen > p.home-hero__city-sign {
+    /* Anchor the plate to the top left of the full-bleed picture, without
+       adding a row or changing the gap after the purchase button. */
+    position: absolute;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    inset-block-start: 12px;
+    inset-inline-start: var(--mobile-inset, 16px);
+    margin: 0;
+    font-size: 13px;
+  }
+}
 .home-artwork {
   grid-column: 4;
   grid-row: 1 / -1;

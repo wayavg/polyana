@@ -22,7 +22,6 @@ export default function O_HomeHero() {
             создаём работы, собираем выставки<br />и встречаемся вокруг искусства
           </A_Typography>
           <div className="home-hero__labels">
-            <A_Typography system="v2" variant="accent-caption" tone="ink">санкт-петербург</A_Typography>
             <A_Typography system="v2" variant="accent-caption" tone="ink">независимое объединение художников</A_Typography>
           </div>
         </div>
@@ -30,6 +29,7 @@ export default function O_HomeHero() {
           приобрести работу
         </A_CTAButton>
       </section>
+      <p className="home-hero__city-sign">Петербург</p>
       {HERO_ARTWORK && (
         <M_HomeArtwork
           artwork={HERO_ARTWORK}
