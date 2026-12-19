@@ -164,8 +164,10 @@ export default function P_AboutPage() {
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">
         <AboutHeading id="about-team" title="Кто делает Поляну" />
         <div className="about-team__band about-team__band--front">
-          <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
-          <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
+          <div className="about-team__lead">
+            <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
+            <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
+          </div>
           {ABOUT_TEAM.slice(0, 3).map((member, index) => <TeamStory key={member.name} member={member} feature={index === 0} />)}
         </div>
         <div className="about-team__band about-team__band--staff">
