@@ -112,7 +112,7 @@
 .work-edition__exhibition { --ed-note-column: 1; --ed-note-top: 65%; }
 .work-edition__practice { row-gap: calc(var(--ed-row) * .45); padding-block: calc(var(--ed-row) * .35) calc(var(--ed-row) * .65); }
 .work-edition__practice-title { grid-column: 1 / span 2; }
-.work-edition__bio { max-inline-size: 43ch; margin-block-start: 24px; }
+.work-edition__bio { margin-block-start: 24px; }
 .work-edition .work-edition__portrait { grid-column: 4; margin: 0; }
 .work-edition__portrait img { display: block; width: 100%; height: auto; }
 .work-edition__related { --ed-note-column: 2; --ed-note-top: 44%; }
