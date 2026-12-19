@@ -224,7 +224,7 @@
   grid-column: 1 / -1;
   border-block-end: 4px double var(--ink);
   padding-block-end: clamp(12px, 2vw, 28px);
-  font-size: clamp(52px, 8.15vw, 126px);
+  font-size: var(--type-h2-size);
   letter-spacing: -.083em;
   text-align: center;
   text-transform: none;
@@ -354,7 +354,7 @@
     grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr)));
     row-gap: 24px;
   }
-  .folio--about .about-team__masthead > .about-spread__title { font-size: clamp(36px, 9.5vw, 60px); }
+  .folio--about .about-team__masthead > .about-spread__title { font-size: min(var(--type-h2-size), clamp(42px, 11.6vw, 70px)); }
   .about-team__masthead :is(.about-team__intro, .about-team__more) { grid-column: 1 / -1; justify-self: start; }
   .about-team__band--staff { border: 0; padding-block-start: 0; }
   .about-team .about-team__story {
