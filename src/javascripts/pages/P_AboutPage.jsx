@@ -18,7 +18,7 @@ import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_PROJECTS } from '../data/about.js'
 import formatRussianText from '../utils/formatRussianText.js'
 import '../../stylesheets/about-editorial.css'
 
-const ANCHORS = ['about-history', 'about-practices', 'about-team', 'about-projects']
+const ANCHORS = ['about-history', 'about-practices', 'about-team', 'about-projects', 'about-contact']
 const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
 const completedEvents = PROGRAMME.filter(event => event.state === 'past')
 const featuredProjectIds = new Set(ABOUT_PROJECTS.map(project => project.id))
@@ -74,18 +74,27 @@ function AboutHeading({ title, id }) {
 }
 
 function TeamStory({ member, feature = false }) {
-  const { name, artist, role, project, portrait } = member
+  const { name, artist, role, project, continuation, portrait } = member
   const author = artist && ARTISTS.some(person => person.id === artist)
     ? <Link to={paths.artist(artist)}>{name}</Link>
     : name
+  const byline = <header className="about-team__byline">
+    <h3>{author}</h3>
+    <p className="about-label">{formatRussianText(role)}</p>
+  </header>
+  const image = portrait && <img className="about-team__portrait" src={portrait} width={164} height={205}
+    alt="" loading="lazy" decoding="async" />
+  const bio = <AboutBody className="about-team__story-copy">{project}</AboutBody>
+
   return <article className={feature ? 'about-team__story about-team__story--feature' : 'about-team__story'}>
-    <header className="about-team__byline">
-      <h3>{author}</h3>
-      <p className="about-label">{formatRussianText(role)}</p>
-    </header>
-    {portrait && <img className="about-team__portrait" src={portrait} width={164} height={205}
-      alt="" loading="lazy" decoding="async" />}
-    <AboutBody className="about-team__story-copy">{project}</AboutBody>
+    {feature ? <>
+      {byline}
+      <div className="about-team__feature-copy">
+        {bio}
+        {continuation && <AboutBody className="about-team__story-copy">{continuation}</AboutBody>}
+      </div>
+      {image}
+    </> : <>{byline}{image}{bio}</>}
   </article>
 }
 
@@ -184,15 +193,15 @@ export default function P_AboutPage() {
         <div className="about-contact__work">
           <h3>Сотрудничество</h3>
           <AboutBody>Расскажите, что вы хотите сделать вместе с «Поляной», для кого этот проект и в какие сроки вы его задумываете.</AboutBody>
+          <AboutLink href={'mailto:' + SPACE.collaborationEmail}>{SPACE.collaborationEmail}</AboutLink>
         </div>
         <div className="about-contact__visit">
           <h3>Планируете визит?</h3>
           <AboutBody>Адрес, время и условия посещения смотрите в карточке конкретного события.</AboutBody>
-          <AboutLink to={paths.events}>к событиям</AboutLink>
-        </div>
-        <div className="about-contact__links">
-          <AboutLink href={'mailto:' + SPACE.collaborationEmail}>{SPACE.collaborationEmail}</AboutLink>
-          <AboutLink href={SPACE.telegramUrl}>анонсы в Telegram</AboutLink>
+          <div className="about-contact__visit-links">
+            <AboutLink to={paths.events}>к событиям</AboutLink>
+            <AboutLink href={SPACE.telegramUrl}>анонсы в Telegram</AboutLink>
+          </div>
         </div>
         <Ink placement="about-ink--contact">{['место для разговора', 'почерк к почерку']}</Ink>
       </section>
