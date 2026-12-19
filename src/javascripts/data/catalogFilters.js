@@ -31,7 +31,11 @@ const editorialKinds = new Map([
   ['poliana-gorbunov-fabrika-winter', 'Живопись'],
   ['poliana-kak-lidka', 'Графика'],
   ['poliana-krasnaya', 'Коллаж'],
-  ['poliana-anima', 'Скульптура']
+  ['poliana-anima', 'Скульптура'],
+  ['poliana-shalashov-futuroarkhaika', 'Скульптура'],
+  ['poliana-gorbunov-poberezhye', 'Объект'],
+  ['poliana-bakulev-veter-gazeta', 'Графика'],
+  ['poliana-shulgin-tsvety-v-slovakh', 'Коллаж']
 ])
 
 export function getArtworkKind(artwork) {
