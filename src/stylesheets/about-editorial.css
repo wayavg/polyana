@@ -262,6 +262,7 @@
 .about-team__story--feature .about-team__portrait { grid-column: 1; }
 .about-team__story--feature .about-team__story-copy { grid-column: 2; }
 .about-team__byline { display: grid; gap: 7px; }
+.about-editorial .about-team__byline .about-label { font-size: var(--type-body-small-size); }
 .about-team .about-team__byline h3:not(.about-label) {
   font-size: clamp(23px, 2.2vw, 39px);
   overflow-wrap: anywhere;
