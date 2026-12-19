@@ -78,7 +78,7 @@
 
 /* Marginalia stays behind the sheet and travels with the common parallax.
    The two hands occupy the width of two tracks, without a rotated baseline. */
-.work-edition .work-edition__ink { inset-inline: calc(-1 * var(--ed-edge)); overflow: clip; }
+.work-edition .work-edition__ink { display: block; inset-inline: calc(-1 * var(--ed-edge)); overflow: clip; }
 .work-edition .work-edition__ink > p {
   left: auto; right: 0; top: 60%; width: calc(50% - var(--ed-gap) / 2);
   margin: 0; color: #777; opacity: .43; filter: none;
