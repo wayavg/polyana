@@ -4,21 +4,23 @@ import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import { ExhibitionArchiveRacks } from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 import { ARTISTS } from '../data/artists.js'
 import { ARTWORKS } from '../data/artworks.js'
-import { EVENTS } from '../data/events.js'
+import { PROGRAMME } from '../data/programme.js'
 import { SPACE } from '../data/space.js'
 import { ABOUT_TIMELINE, ABOUT_TEAM, ABOUT_PROJECTS } from '../data/about.js'
 import formatRussianText from '../utils/formatRussianText.js'
 import '../../stylesheets/about-editorial.css'
 
-const ANCHORS = ['about-history', 'about-practices', 'about-team']
+const ANCHORS = ['about-history', 'about-practices', 'about-team', 'about-projects']
 const practices = ['transition', 'vase-left'].flatMap(id => ARTWORKS.filter(work => work.id === id && work.image))
-const nonPlaces = EVENTS.find(event => event.id === 'non-places')
+const completedEvents = PROGRAMME.filter(event => event.state === 'past')
+const featuredProjectIds = new Set(ABOUT_PROJECTS.map(project => project.id))
 
 function AboutLink({ to, href, children, ...props }) {
   const content = <>{children} <A_WalkingPictogram /></>
@@ -68,6 +70,22 @@ function AboutBody({ children, className = '' }) {
 
 function AboutHeading({ title, id }) {
   return <h2 className="about-spread__title" id={id} tabIndex={ANCHORS.includes(id) ? -1 : undefined}>{title}</h2>
+}
+
+function TeamStory({ member, feature = false }) {
+  const { name, artist, role, project, portrait } = member
+  const author = artist && ARTISTS.some(person => person.id === artist)
+    ? <Link to={paths.artist(artist)}>{name}</Link>
+    : name
+  return <article className={feature ? 'about-team__story about-team__story--feature' : 'about-team__story'}>
+    <header className="about-team__byline">
+      <h3>{author}</h3>
+      <p className="about-label">{formatRussianText(role)}</p>
+    </header>
+    {portrait && <img className="about-team__portrait" src={portrait} width={164} height={205}
+      alt="" loading="lazy" decoding="async" />}
+    <AboutBody className="about-team__story-copy">{project}</AboutBody>
+  </article>
 }
 
 export default function P_AboutPage() {
@@ -133,40 +151,24 @@ export default function P_AboutPage() {
       </section>
 
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">
-        <AboutHeading id="about-team" title="Кто делает Поляну" />
-        <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
-        <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
-        <ul className="about-team__roster">
-          {ABOUT_TEAM.map(({ name, artist, role, project, portrait }) => <li key={name}>
-            {portrait && <img className="about-team__portrait" src={portrait} width={164} height={205}
-              alt="" loading="lazy" decoding="async" />}
-            <div className="about-team__profile">
-              <h3>{artist && ARTISTS.some(person => person.id === artist) ? <Link to={paths.artist(artist)}>{name}</Link> : name}</h3>
-              <p className="about-label">{formatRussianText(role)}</p>
-              <AboutBody>{project}</AboutBody>
-            </div>
-          </li>)}
-        </ul>
+        <header className="about-team__masthead">
+          <AboutHeading id="about-team" title="Кто делает Поляну" />
+          <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
+          <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
+        </header>
+        <div className="about-team__band about-team__band--front">
+          {ABOUT_TEAM.slice(0, 3).map((member, index) => <TeamStory key={member.name} member={member} feature={index === 0} />)}
+        </div>
+        <div className="about-team__band about-team__band--staff">
+          {ABOUT_TEAM.slice(3).map(member => <TeamStory key={member.name} member={member} />)}
+        </div>
         <Ink placement="about-ink--team">{['здесь встретились', 'место для разговора']}</Ink>
       </section>
 
       <section className="about-grid about-spread about-projects" aria-labelledby="about-projects">
         <AboutHeading id="about-projects" title="Что мы уже сделали" />
-        {nonPlaces?.image && <article className="about-projects__feature about-grid">
-          <div className="about-projects__feature-copy">
-            <p className="about-label">Персональная выставка · 2026</p>
-            <h3>NON-PLACES</h3>
-            <AboutBody>Анна Гончарова исследует состояние перехода и неопределённости через живопись, инсталляции и видеоарт. Выставку курировала Александра Зайцева.</AboutBody>
-            <AboutLink to={paths.event(nonPlaces.id)}>смотреть выставку</AboutLink>
-          </div>
-          <AboutPhoto src={nonPlaces.image} width={1365} height={2048} alt={nonPlaces.imageAlt} caption="NON-PLACES · вид экспозиции, 2026" to={paths.event(nonPlaces.id)} />
-        </article>}
         <div className="about-projects__archive">
-          {ABOUT_PROJECTS.map(({ id, title, label, copy }) => <article key={id}>
-            <p className="about-label">{formatRussianText(label)}</p>
-            <h3><Link to={paths.event(id)}>{title}</Link></h3>
-            <AboutBody>{copy}</AboutBody>
-          </article>)}
+          <ExhibitionArchiveRacks events={completedEvents} visibleEventIds={featuredProjectIds} />
         </div>
         <div className="about-projects__more"><AboutLink to={paths.events + '?status=past'}>смотреть склад</AboutLink></div>
         <Ink placement="about-ink--projects">{['оставить след', 'посмотри сбоку']}</Ink>

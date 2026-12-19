@@ -28,7 +28,9 @@ function ArchiveCrate({ event, shape }) {
   </Link>
 }
 
-export default function O_ExhibitionArchive({ events, sectionRef }) {
+// A curated shelf keeps each case variant from the full catalogue. Choosing
+// fewer events should not turn, for example, a framed crate into a parcel.
+export function ExhibitionArchiveRacks({ events, heading, visibleEventIds }) {
   const racks = []
   for (let cursor = 0; cursor < events.length;) {
     const rack = []
@@ -37,16 +39,23 @@ export default function O_ExhibitionArchive({ events, sectionRef }) {
       const group = events.slice(start, start + capacity)
       if (!group.length) break
       cursor += group.length
-      rack.push(<div className="event-archive__bay" key={group[0].id}>
-        {group.map((event, i) => <ArchiveCrate key={event.id} event={event} shape={cases[(start + i) % cases.length]} />)}
-      </div>)
+      const crates = group.map((event, i) => (!visibleEventIds || visibleEventIds.has(event.id))
+        ? <ArchiveCrate key={event.id} event={event} shape={cases[(start + i) % cases.length]} />
+        : null
+      ).filter(Boolean)
+      if (crates.length) rack.push(<div className="event-archive__bay" key={group[0].id}>{crates}</div>)
     }
-    racks.push(rack)
+    if (rack.length) racks.push(rack)
   }
+  return racks.map((rack, index) => <div className="event-archive__rack" key={index}>
+    {index === 0 && heading}
+    <div className="event-archive__shelf">{rack}</div>
+  </div>)
+}
+
+export default function O_ExhibitionArchive({ events, sectionRef }) {
+  const heading = <h2 id="event-archive-title" className="event-archive__heading" tabIndex={-1}>Склад</h2>
   return <section id="events-stock" className="event-archive" aria-labelledby="event-archive-title" ref={sectionRef}>
-    {racks.map((rack, index) => <div className="event-archive__rack" key={index}>
-      {index === 0 && <h2 id="event-archive-title" className="event-archive__heading" tabIndex={-1}>Склад</h2>}
-      <div className="event-archive__shelf">{rack}</div>
-    </div>)}
+    <ExhibitionArchiveRacks events={events} heading={heading} />
   </section>
 }
