@@ -85,7 +85,7 @@
   text-transform: lowercase;
   text-wrap: balance;
 }
-.folio--about :is(.about-spread__title, .about-history__label) {
+.folio--about .about-spread__title {
   scroll-margin-block-start: 108px;
   outline: none;
 }
@@ -97,15 +97,14 @@
 /* The chronology continues the opening on the same four editorial columns. */
 .about-history {
   border-block-start: 1px solid var(--about-rule);
-  padding-block: clamp(14px, 2vw, 26px) var(--about-section);
+  /* One row of the four-row site grid, inclusive of the hairline. */
+  --about-history-row: calc((100svh - 2 * var(--grid-margin-y) - (var(--grid-rows) - 1) * var(--grid-row-gap)) / var(--grid-rows));
+  padding-block: calc(var(--about-history-row) - 1px) var(--about-section);
   row-gap: clamp(16px, 2.5vw, 36px);
 }
-.folio--about .about-history__label {
+.folio--about .about-history > .about-spread__title {
   grid-column: 1 / -1;
-  font-size: clamp(21px, 2vw, 30px);
-  line-height: 1.05;
-  letter-spacing: -.045em;
-  -webkit-text-stroke-width: 0;
+  text-align: center;
 }
 .about-history__timeline {
   grid-column: 1 / -1;
@@ -116,46 +115,30 @@
   padding: 0 0 clamp(12px, 2.2vw, 32px);
   border-block-end: 1px solid var(--about-rule);
 }
-.about-history__entry {
+.about-history__entry { min-inline-size: 0; overflow-wrap: break-word; }
+.about-history__story, .about-history__continuation {
   min-inline-size: 0;
   display: grid;
   align-content: start;
-  row-gap: 12px;
-  overflow-wrap: break-word;
+  gap: 12px;
 }
-.about-year, .about-big-number {
+.about-history__entry--continued { display: grid; gap: 12px var(--about-gap); }
+.about-big-number {
   display: block;
   color: var(--ink);
   font: 400 clamp(64px, 10vw, 168px)/.76 var(--font-heading-next);
   letter-spacing: -.095em;
   white-space: nowrap;
 }
-.about-history__entry .about-year { font-size: clamp(52px, 6.6vw, 112px); }
-.about-history__continuation { min-inline-size: 0; display: grid; align-content: start; gap: 12px; }
 @media (min-width: 701px) {
-  .about-history__timeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: max-content max-content auto;
-    row-gap: 13px;
-  }
-  .about-history__entry {
-    grid-row: 1 / 4;
-    grid-template-rows: max-content minmax(33px, max-content) auto;
-    grid-template-rows: subgrid;
-    grid-template-columns: minmax(0, 1fr);
-    position: relative;
-  }
+  .about-history__timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-history__entry, .about-history__continuation { position: relative; }
   .about-history__entry:nth-child(1) { grid-column: 1; }
   .about-history__entry:nth-child(2) { grid-column: 2; }
   .about-history__entry--continued {
     grid-column: 3 / span 2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--about-gap);
   }
-  .about-history__entry .about-year { grid-area: 1 / 1; }
-  .about-history__entry h3 { grid-area: 2 / 1; align-self: end; }
-  .about-history__copy { grid-area: 3 / 1; }
-  .about-history__continuation { grid-area: 3 / 2; position: relative; }
   .about-history__entry:not(:first-child)::before, .about-history__continuation::before {
     content: '';
     position: absolute;
@@ -287,12 +270,12 @@
   .about-hero__photo { inline-size: min(100%, 375px); }
   .about-spread { row-gap: 27px; }
   .folio--about .about-spread__title { grid-column: 1 / -1; font-size: clamp(43px, 9.5vw, 60px); }
-  .folio--about :is(.about-spread__title, .about-history__label) { scroll-margin-block-start: 83px; }
+  .folio--about .about-spread__title { scroll-margin-block-start: 83px; }
+  .about-history { padding-block-start: calc(clamp(88px, 20svh, 150px) - 1px); }
   .about-history__timeline { row-gap: 0; }
   .about-history__entry { padding-block: 20px; }
   .about-history__entry:first-child { padding-block-start: 4px; }
   .about-history__entry + .about-history__entry { border-block-start: 1px solid var(--about-rule); }
-  .about-history__entry .about-year { font-size: clamp(56px, 14vw, 85px); }
   .about-justified { text-align: start; text-align-last: auto; }
   .about-practices__copy { grid-column: 1 / -1; }
   .about-practices__diptych { grid-column: 1 / -1; }

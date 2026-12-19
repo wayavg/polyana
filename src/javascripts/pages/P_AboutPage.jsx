@@ -75,13 +75,15 @@ export default function P_AboutPage() {
         </header>
 
         <section className="about-grid about-history" aria-labelledby="about-history">
-          <h2 className="about-history__label" id="about-history" tabIndex={-1}>Как всё началось</h2>
+          <AboutHeading id="about-history" title="Как всё началось" />
           <ol className="about-history__timeline">
             {ABOUT_TIMELINE.map(({ year, label, text, continuation, event }) => <li
               className={continuation ? 'about-history__entry about-history__entry--continued' : 'about-history__entry'} key={year}>
-              <time className="about-year" dateTime={year}>{year}</time>
-              <h3 className="about-label">{label}</h3>
-              <AboutBody className="about-history__copy">{text}</AboutBody>
+              <div className="about-history__story">
+                <h3>{label}</h3>
+                <AboutBody className="about-history__copy">{text}</AboutBody>
+                <time className="about-label" dateTime={year}>{year}</time>
+              </div>
               {continuation && <div className="about-history__continuation">
                 <AboutBody>{continuation}</AboutBody>
                 {event && <AboutLink to={paths.event(event)}>о «Земляничной поляне»</AboutLink>}
