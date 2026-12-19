@@ -86,7 +86,11 @@
   .event-edition__work--1 {
     grid-area: 3 / 1 / 5 / 3;
     align-self: end;
-    --work-limit: min(42svh, max(80px, calc(2 * var(--edition-row) + var(--grid-row-gap) - 96px)));
+    --work-limit: min(42svh, max(56px, calc(2 * var(--edition-row) + var(--grid-row-gap) - 126px)));
+  }
+  .folio--event-edition .event-edition__spread--works .event-edition__work--1 .artwork-card__image {
+    max-block-size: var(--work-limit);
+    object-position: left center;
   }
   .event-edition__work--2 { grid-area: 2 / 4 / 5 / 5; align-self: start; }
   .event-edition__work--3 { grid-area: 1 / 2 / 4 / 4; align-self: center; --work-limit: 49svh; }
