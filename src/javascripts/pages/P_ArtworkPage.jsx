@@ -1,4 +1,4 @@
-import React, { useCallback, useId, useRef, useState } from 'react'
+import React, { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import exitPictogram from '../../assets/images/cta-exit.svg'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
@@ -69,11 +69,90 @@ function footerSuggestion(artwork, related) {
   return choices.find(item => item?.image && !visible.has(item.id))
 }
 
-function titleScale(title) {
-  const words = title.match(/[\p{L}\p{N}]+/gu) || []
-  const longest = Math.max(1, ...words.map(word => word.length))
-  const maxScale = title.length > 27 ? 22 : 39
-  return Math.min(maxScale, 216 / longest) + 'cqi'
+// Semantically plain text. The inline runs preserve internal punctuation and
+// make the browser's real word widths available without guessing a font.
+function WholeWords({ text }) {
+  return text.split(/([ \t\r\n]+)/).map((part, index) =>
+    part && (index % 2 ? part : <span className="work-edition__word" key={index}>{part}</span>))
+}
+
+function fitCopy(copy, lineLimit, floor) {
+  copy.style.removeProperty('--ed-fit-size')
+  copy.removeAttribute('data-emergency-wrap')
+  const style = getComputedStyle(copy)
+  const preferred = parseFloat(style.fontSize)
+  const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+  // The text stroke paints just beyond the glyph box. Reserve its space too.
+  const limit = copy.clientWidth - Math.max(2, Math.ceil(parseFloat(style.webkitTextStrokeWidth) || 0))
+  if (limit <= 0) return
+
+  const runs = [...copy.querySelectorAll('.work-edition__word')]
+  const widest = () => runs.reduce((max, run) => Math.max(max, run.getBoundingClientRect().width), 0)
+  const fits = () => widest() <= limit &&
+    Math.round((copy.clientHeight - padding) / parseFloat(getComputedStyle(copy).lineHeight)) <= lineLimit
+
+  if (fits()) return
+  const setSize = size => copy.style.setProperty('--ed-fit-size', size + 'px')
+  let low = Math.min(floor, preferred)
+  let high = Math.min(preferred, Math.max(low, Math.floor(preferred * limit / Math.max(1, widest()))))
+  setSize(high)
+  if (fits()) return
+
+  setSize(low)
+  if (!fits()) {
+    // At extreme zoom or for a future, unusually long single token, prefer
+    // readable type and no clipping over a forced one-token line.
+    if (widest() > limit) copy.setAttribute('data-emergency-wrap', '')
+    return
+  }
+
+  while (high - low > 1) {
+    const size = Math.floor((high + low) / 2)
+    setSize(size)
+    if (fits()) low = size
+    else high = size
+  }
+  setSize(low)
+}
+
+function WorkMasthead({ work, author, heading }) {
+  const ref = useRef(null)
+  const name = author?.name || work.artist
+  const titleLength = [...work.title].length
+  const volume = titleLength > 27 ? 'long' : titleLength > 16 ? 'medium' : 'short'
+
+  useLayoutEffect(() => {
+    const masthead = ref.current
+    const authorLine = masthead.querySelector('.work-edition__author')
+    const title = masthead.querySelector('h1')
+    let active = true
+    let width
+    const fit = () => {
+      if (!active) return
+      width = masthead.getBoundingClientRect().width
+      if (authorLine) fitCopy(authorLine, 2, 18)
+      fitCopy(title, volume === 'long' ? 4 : 3, 24)
+    }
+    const observer = new ResizeObserver(() => {
+      if (masthead.getBoundingClientRect().width !== width) fit()
+    })
+    observer.observe(masthead)
+    fit()
+    document.fonts?.ready.then(fit)
+    document.fonts?.addEventListener('loadingdone', fit)
+    return () => {
+      active = false
+      observer.disconnect()
+      document.fonts?.removeEventListener('loadingdone', fit)
+    }
+  }, [name, work.title, volume])
+
+  return <div ref={ref} className="work-edition__masthead" data-title-volume={volume}>
+    {name && <p className="work-edition__author">{author
+      ? <Link to={paths.artist(author.id)}><WholeWords text={name} /></Link>
+      : <WholeWords text={name} />}</p>}
+    <PaperHeading level="h1" id={heading}><WholeWords text={work.title} /></PaperHeading>
+  </div>
 }
 
 function WorkPlate({ work, alt }) {
@@ -147,11 +226,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
       <article className="work-edition" lang="ru" aria-labelledby={heading}>
         <header className={'work-edition__grid work-edition__front' + (artwork.image ? '' : ' work-edition__front--text')}>
           <div className="work-edition__sidebar">
-            <div className="work-edition__masthead" style={{ '--ed-title-fluid': titleScale(artwork.title) }}>
-              {artwork.artist && <p className="work-edition__author">{author
-                ? <Link to={paths.artist(author.id)}>{author.name}</Link> : artwork.artist}</p>}
-              <PaperHeading level="h1" id={heading}>{artwork.title}</PaperHeading>
-            </div>
+            <WorkMasthead work={artwork} author={author} heading={heading} />
             <WorkLabel work={artwork} onPurchase={setSelected} />
           </div>
           <WorkPlate work={artwork} alt={alt} />
