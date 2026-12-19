@@ -128,11 +128,6 @@ export default function P_AboutPage() {
               ? 'home-artwork about-practices__artwork--transition'
               : 'home-works__card about-practices__artwork--vase'} />)}
         </div>
-        <div className="about-practices__case about-grid">
-          <div className="about-practices__case-title"><p className="about-label">Выставка-диалог</p><h3>«Альбом»</h3></div>
-          <AboutBody className="about-practices__case-copy">Полина Уварова и Дарья Иукканен обратились к гербарию северной флоры. В керамике они воссоздали гербарные листы, а в металле передали формы засушенных растений. Выставку курировала Александра Зайцева.</AboutBody>
-          <div className="about-practices__case-link"><AboutLink to={paths.event('album')}>о выставке «Альбом»</AboutLink></div>
-        </div>
         <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
         {selectedArtwork && <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closePurchase} />}
       </section>
@@ -158,8 +153,6 @@ export default function P_AboutPage() {
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">
         <AboutHeading id="about-team" title="Кто делает Поляну" />
         <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
-        {HOME_MEDIA.greenPhoto && <AboutPhoto className="about-team__photo" src={HOME_MEDIA.greenPhoto} width={328} height={272}
-          alt="Участники объединения рядом с зелёной инсталляцией" caption="Из архива команды «Поляны»" />}
         <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
         <ul className="about-team__roster">
           {ABOUT_TEAM.map(({ name, artist, role, project, portrait }) => <li key={name}>
