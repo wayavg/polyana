@@ -4,12 +4,13 @@ import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import M_EventCard from '../molecules/M_EventCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
 import { ARTWORKS } from '../data/artworks.js'
 import { ABOUT_TEAM } from '../data/about.js'
-import { PROGRAMME } from '../data/programme.js'
+import { PROGRAMME, programmeLabel } from '../data/programme.js'
 import { paths } from '../router/paths.js'
 import { formatArtistDescription } from '../utils/formatRussianText.js'
 import P_NotFoundPage from './P_NotFoundPage.jsx'
@@ -28,22 +29,34 @@ function ReadingLink({ to, children }) {
   return <Link to={to} className="artist-edition__link">{children} <A_WalkingPictogram /></Link>
 }
 
+// Editorial notes based on the profile and project history, not quotes.
+const NOTES = {
+  hero: ['у каждого материала свой почерк.', 'цвет, фактура и линия меняют то, как мы видим привычную форму.'],
+  profile: ['в мастерской всё начинается с наблюдения.', 'стоит поменять материал или размер, и прежний замысел выглядит иначе.'],
+  works: ['если смотреть на работы рядом, начинают замечаться повторы и различия.', 'потом можно вернуться к первой и увидеть то, что ускользнуло.'],
+  connection: ['у общей выставки много почерков.', 'работы встречаются в одном пространстве, не становясь похожими друг на друга.']
+}
+const ILYA_NOTES = {
+  hero: ['природная форма не повторяется буквально.', 'в металле можно передать не только её очертания, но и то, как она складывается.'],
+  profile: ['у замысла и у материала свои условия.', 'в ковке часть формы задаёт художник, часть подсказывает металл. в графике ту же форму можно рассмотреть уже через линию.'],
+  works: ['от симметрии ранних объектов к «зёрнам».', 'рядом эти работы позволяют заметить, как один и тот же интерес к природным формам даёт разные результаты.'],
+  connection: ['сначала общая выставка в мастерской на биржевой линии.', 'потом новое пространство и новые работы. так история «поляны» продолжается в том, что художники сюда приносят.']
+}
+
 function Marginalia({ words, place = 'left' }) {
-  // Plain marginalia from the page itself, never a fabricated artist quotation.
-  if (!words?.length) return null
   return <div aria-hidden="true" className={'home-notes artist-ink artist-ink--' + place}>
-    <p>{words.filter(Boolean).map((word,i) => <span key={i}>{word}</span>)}</p>
+    <p>{words.map(word => <span key={word}>{word}</span>)}</p>
   </div>
 }
 
-function WorksSpread({ works, onSelect }) {
+function WorksSpread({ works, onSelect, note }) {
   if (!works.length) return null
   return <section className="artist-grid artist-edition__works">
     <Heading>избранные работы</Heading>
     <div className="artist-edition__plates">
       {works.map(work => <M_ArtworkCard key={work.id} artwork={work} artworkHref={paths.artwork(work.id)} onPurchase={onSelect} />)}
     </div>
-    <Marginalia words={works.slice(0, 3).map(w => w.title)} place="centre" />
+    <Marginalia words={note} place="centre" />
   </section>
 }
 
@@ -52,13 +65,9 @@ function ProjectsSpread({ events }) {
   return <section className="artist-grid artist-edition__projects">
     <Heading>выставки и проекты</Heading>
     <ul className="artist-edition__programme">
-      {events.map(e => <li key={e.id}>
-        <Link to={paths.event(e.id)}>
-          <span className="artist-edition__type">{e.type || 'выставка'}</span>
-          <A_Typography system="v2" variant="h3" tone="ink" as="span" className="artist-edition__event-name">{e.title}</A_Typography>
-          {e.dates && <span className="artist-edition__date">{e.dates}</span>}
-          <span className="artist-edition__see">к выставке <A_WalkingPictogram /></span>
-        </Link>
+      {events.map(event => <li key={event.id}>
+        <M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)}
+          statusLabel={programmeLabel(event)} />
       </li>)}
     </ul>
   </section>
@@ -68,6 +77,7 @@ function ArtistSheet({ artist }) {
   const [selected, setSelected] = useState(null)
   const close = useCallback(() => setSelected(null), [])
   const profile = artist.editorial || {}
+  const notes = artist.id === 'ilya-shalashov' ? ILYA_NOTES : NOTES
   const team = ABOUT_TEAM.find(person => person.artist === artist.id)
   const works = ARTWORKS.filter(w => w.artistId === artist.id && w.image)
   const plate = works.find(w => w.id === profile.selectedWorkId || w.slug === profile.selectedWorkId) || works[0]
@@ -93,7 +103,7 @@ function ArtistSheet({ artist }) {
             <M_ArtworkCard artwork={plate} artworkHref={paths.artwork(plate.id)} onPurchase={setSelected} />
             {profile.heroCaption && <div className="artist-edition__plate-note"><Copy value={profile.heroCaption} /></div>}
           </div>}
-          <Marginalia words={[...practices, artist.name]} />
+          <Marginalia words={notes.hero} />
         </header>
 
         {(bio || portrait || practice) && <section className="artist-grid artist-edition__profile">
@@ -102,17 +112,17 @@ function ArtistSheet({ artist }) {
             {bio && <div><Heading>об авторе</Heading><Copy value={bio} /></div>}
             {practice && <div><Heading>{profile.practiceTitle || 'о практике'}</Heading><Copy value={practice} /></div>}
           </div>
-          <Marginalia words={[artist.name, practices.join(', ')]} place="right" />
+          <Marginalia words={notes.profile} place="right" />
         </section>}
 
-        <WorksSpread works={selectedWorks} onSelect={setSelected} />
+        <WorksSpread works={selectedWorks} onSelect={setSelected} note={notes.works} />
         {profile.polyana && <section className="artist-grid artist-edition__connection">
           <Heading>связь с «поляной»</Heading>
           <div className="artist-edition__connection-copy">
             <Copy value={profile.polyana} />
             <ReadingLink to={paths.about}>история поляны</ReadingLink>
           </div>
-          <Marginalia words={['выставка в мастерской', 'история поляны']} place="centre" />
+          <Marginalia words={notes.connection} place="centre" />
         </section>}
         <ProjectsSpread events={events} />
         <nav className="artist-grid artist-edition__links" aria-label="Дальше по сайту">
