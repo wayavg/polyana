@@ -42,6 +42,10 @@
 .about-hero__intro { max-inline-size: 41ch; }
 .about-body {
   text-wrap: pretty;
+  text-align: justify;
+  text-align-last: start;
+  -webkit-hyphens: auto;
+  hyphens: auto;
   overflow-wrap: break-word;
 }
 .about-photo img { inline-size: 100%; block-size: auto; }
@@ -65,13 +69,6 @@
 }
 .about-link:hover { text-decoration: underline; text-underline-offset: .15em; }
 .about-link .walking-pictogram { margin-inline-start: 3px; }
-.about-justified {
-  text-align: justify;
-  text-align-last: start;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  overflow-wrap: break-word;
-}
 .about-spread {
   border-block-start: 1px solid var(--about-rule);
   padding-block: var(--about-section);
@@ -275,7 +272,6 @@
   .about-history__entry { padding-block: 20px; }
   .about-history__entry:first-child { padding-block-start: 4px; }
   .about-history__entry + .about-history__entry { border-block-start: 1px solid var(--about-rule); }
-  .about-justified { text-align: start; text-align-last: auto; }
   .about-practices__copy { grid-column: 1 / -1; }
   .about-practices__diptych { grid-column: 1 / -1; }
   .about-practices__case-title { grid-column: 1 / -1; }

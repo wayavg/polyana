@@ -39,9 +39,28 @@ function AboutPhoto({ src, alt, width, height, caption, to, eager = false, class
   </figure>
 }
 
+// Preferred Russian break points for the narrow editorial columns, including
+// browsers that do not ship a Russian hyphenation dictionary.
+const aboutHyphenation = Object.fromEntries([
+  'ху-дож-ни-ка', 'ху-дож-ни-ки', 'ху-дож-ни-ков', 'ку-ра-то-ров', 'не-за-ви-си-мое',
+  'объ-еди-не-ние', 'вы-став-ка', 'вы-став-ки', 'вы-став-ку', 'вы-ста-воч-ные',
+  'ус-тра-и-ва-ем', 'сов-ме-стные', 'про-ек-ты', 'встре-ча-ем-ся', 'ис-кус-ства',
+  'сен-тяб-ре', 'ини-ци-а-ти-ве', 'Бир-же-вой', 'по-я-ви-лось', 'про-стран-ство',
+  'по-ка-зы-вать', 'про-бо-вать', 'фор-ма-ты', 'со-сто-я-лось', 'экс-по-зи-ций',
+  'по-след-няя', 'Зем-ля-нич-ная', 'ку-ра-тор-ством', 'прак-ти-ка-ми',
+  'со-бра-лись', 'ку-ра-то-ры', 'ор-га-ни-за-то-ры', 'ки-но-по-ка-зы', 'пер-фор-ман-сы',
+  'по-э-ти-че-ские', 'сот-руд-ни-че-ство', 'ин-стал-ля-ции', 'не-опре-де-лён-но-сти',
+  'по-ка-зы-ва-ют', 'кол-ла-жах', 'жи-во-пи-си', 'ке-ра-ми-кой', 'ке-ра-ми-ке',
+  'про-из-ве-де-ния', 'ис-сле-ду-ет', 'вос-со-зда-ли', 'ор-га-ни-за-ции'
+].map(word => [word.replaceAll('-', '').toLowerCase(), word.toLowerCase().replaceAll('-', '\u00ad')]))
+
 function AboutBody({ children, className = '' }) {
+  const copy = formatRussianText(children).replace(/\p{L}+/gu, word => {
+    const marked = aboutHyphenation[word.toLowerCase()]
+    return marked ? word[0] + marked.slice(1) : word
+  })
   return <A_Typography system="v2" variant="body" className={['about-body', className].filter(Boolean).join(' ')}>
-    {formatRussianText(children)}
+    {copy}
   </A_Typography>
 }
 
@@ -98,7 +117,7 @@ export default function P_AboutPage() {
         <AboutHeading id="about-practices" title="Как мы работаем" />
         <div className="about-practices__copy">
           <h3>Свой способ работать</h3>
-          <AboutBody className="about-justified">Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.</AboutBody>
+          <AboutBody>Илья Шалашов работает с металлом и графикой, Полина Уварова — с керамикой и рисунком. Антон Шульгин использует растения и их фрагменты в коллажах и живописи. На общей выставке эти практики соседствуют, но не становятся единым стилем.</AboutBody>
           <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
         </div>
         <div className="about-practices__diptych">
@@ -108,7 +127,7 @@ export default function P_AboutPage() {
         </div>
         <div className="about-practices__case about-grid">
           <div className="about-practices__case-title"><p className="about-label">Выставка-диалог</p><h3>«Альбом»</h3></div>
-          <AboutBody className="about-justified about-practices__case-copy">Полина Уварова и Дарья Иукканен обратились к гербарию северной флоры. В керамике они воссоздали гербарные листы, а в металле передали формы засушенных растений. Выставку курировала Александра Зайцева.</AboutBody>
+          <AboutBody className="about-practices__case-copy">Полина Уварова и Дарья Иукканен обратились к гербарию северной флоры. В керамике они воссоздали гербарные листы, а в металле передали формы засушенных растений. Выставку курировала Александра Зайцева.</AboutBody>
           <div className="about-practices__case-link"><AboutLink to={paths.event('album')}>о выставке «Альбом»</AboutLink></div>
         </div>
         <Ink placement="about-ink--practices">{['посмотри сбоку', 'почерк к почерку']}</Ink>
@@ -121,7 +140,7 @@ export default function P_AboutPage() {
           <p>события за первый год «Поляны»</p>
         </div>
         <div className="about-formats__copy">
-          <AboutBody className="about-justified">Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.</AboutBody>
+          <AboutBody>Помимо выставок, «Поляна» проводила перформансы, концерты, кинопоказы и поэтические вечера. Среди таких встреч — «Третья сторона бумаги», поэтический вечер Альберта Зинатуллина.</AboutBody>
           <AboutBody>Кинопрограмму вели Анастасия Степанова и Владимир Горбунов.</AboutBody>
         </div>
         <div className="about-formats__programme">
@@ -154,7 +173,7 @@ export default function P_AboutPage() {
           <div className="about-projects__feature-copy">
             <p className="about-label">Персональная выставка · 2026</p>
             <h3>NON-PLACES</h3>
-            <AboutBody className="about-justified">Анна Гончарова исследует состояние перехода и неопределённости через живопись, инсталляции и видеоарт. Выставку курировала Александра Зайцева.</AboutBody>
+            <AboutBody>Анна Гончарова исследует состояние перехода и неопределённости через живопись, инсталляции и видеоарт. Выставку курировала Александра Зайцева.</AboutBody>
             <AboutLink to={paths.event(nonPlaces.id)}>смотреть выставку</AboutLink>
           </div>
           <AboutPhoto src={nonPlaces.image} width={1365} height={2048} alt={nonPlaces.imageAlt} caption="NON-PLACES · вид экспозиции, 2026" to={paths.event(nonPlaces.id)} />
@@ -163,7 +182,7 @@ export default function P_AboutPage() {
           {ABOUT_PROJECTS.map(({ id, title, label, copy }) => <article key={id}>
             <p className="about-label">{formatRussianText(label)}</p>
             <h3><Link to={paths.event(id)}>{title}</Link></h3>
-            <AboutBody className="about-justified">{copy}</AboutBody>
+            <AboutBody>{copy}</AboutBody>
           </article>)}
         </div>
         <div className="about-projects__more"><AboutLink to={paths.events + '?status=past'}>смотреть склад</AboutLink></div>
