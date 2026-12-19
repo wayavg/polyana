@@ -117,49 +117,19 @@
 .work-edition__portrait img { display: block; width: 100%; height: auto; }
 .work-edition__related { --ed-note-column: 2; --ed-note-top: 44%; }
 .work-edition__reading { --ed-note-top: 32%; }
-.folio--work-edition > .home-footer-screen.horizontal-screen {
+/* Keep the shared footer geometry. Only contain the decorative layer;
+   the artwork occupies the existing event-footer feature slot. */
+.folio--work-edition > .home-footer-screen {
   --ed-note-column: 2;
   --ed-note-top: 36%;
+  position: relative;
   isolation: isolate;
-  height: auto;
-  min-height: 0;
-  padding-block-end: clamp(32px, 5svh, 64px);
 }
 .folio--work-edition > .home-footer-screen > .work-edition__ink {
   column-gap: var(--grid-column-gap);
   inset-inline: var(--grid-margin-x);
 }
 .folio--work-edition > .home-footer-screen > .event-footer-artwork { position: relative; z-index: 1; }
-@media (min-width: 701px) {
-  .folio--work-edition > .home-footer-screen.horizontal-screen {
-    grid-template-rows: auto auto;
-    row-gap: clamp(24px, 4svh, 48px);
-  }
-  .folio--work-edition > .home-footer-screen > .home-footer__heading {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-    align-self: center;
-    width: 100%;
-  }
-  .folio--work-edition > .home-footer-screen > .home-footer__identity {
-    grid-row: 2;
-  }
-  .folio--work-edition > .home-footer-screen > .home-footer__social {
-    grid-column: 4;
-    grid-row: 2;
-  }
-  .folio--work-edition > .home-footer-screen > .event-footer-artwork {
-    grid-column: 3 / -1;
-    grid-row: 1;
-    inline-size: 100%;
-    grid-template-rows: auto;
-    align-self: start;
-  }
-  .folio--work-edition > .home-footer-screen .event-footer-artwork :is(.artwork-card,.artwork-card__image) {
-    max-inline-size: none;
-    max-block-size: none;
-  }
-}
 .work-edition__related { padding-block-start: var(--ed-row); row-gap: calc(var(--ed-row) * .65); }
 .work-edition__related > h2 { grid-column: 2 / span 2; text-align: center; }
 .work-edition__works { grid-column: 1 / -1; align-items: start; row-gap: calc(var(--ed-row) * .85); }
