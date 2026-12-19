@@ -120,7 +120,7 @@ export default function P_AboutPage() {
           <h1 className="about-hero__masthead" id="about-title">История Поляны</h1>
           <AboutBody className="about-hero__lead">«Поляна» — независимое объединение художников и кураторов из Санкт-Петербурга. Мы устраиваем выставки, делаем совместные проекты и встречаемся вокруг искусства.</AboutBody>
           <AboutBody className="about-hero__intro">У каждого художника свой почерк. Выставка даёт этим почеркам место встретиться. Так началась и «Поляна»: с общей выставки в мастерской на Васильевском острове.</AboutBody>
-          {HOME_MEDIA.brightPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.brightPhoto} width={328} height={387}
+          {HOME_MEDIA.historyPhoto && <AboutPhoto className="about-hero__photo" src={HOME_MEDIA.historyPhoto} width={854} height={1007}
             alt="Группа участников «Поляны» в зале с яркой инсталляцией" eager />}
           <Ink placement="about-ink--hero">{['здесь встретились', 'почерк к почерку', 'касается другого']}</Ink>
         </header>
@@ -161,12 +161,10 @@ export default function P_AboutPage() {
       </section>
 
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">
-        <header className="about-team__masthead">
-          <AboutHeading id="about-team" title="Кто делает Поляну" />
+        <AboutHeading id="about-team" title="Кто делает Поляну" />
+        <div className="about-team__band about-team__band--front">
           <AboutBody className="about-team__intro">Выставки, тексты и программу делают художники, кураторы и организаторы. В одних проектах они выставляют свои работы, в других — собирают выставку, редактируют тексты или ведут показы.</AboutBody>
           <p className="about-team__more"><AboutLink to={paths.artists}>авторы и их работы</AboutLink></p>
-        </header>
-        <div className="about-team__band about-team__band--front">
           {ABOUT_TEAM.slice(0, 3).map((member, index) => <TeamStory key={member.name} member={member} feature={index === 0} />)}
         </div>
         <div className="about-team__band about-team__band--staff">
