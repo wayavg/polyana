@@ -6,6 +6,7 @@ import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import { ArtistPractices } from '../molecules/M_ArtistCard.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
+import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
@@ -48,6 +49,24 @@ function Marginalia({ words, place = 'left' }) {
   return <div aria-hidden="true" className={'home-notes artist-ink artist-ink--' + place}>
     <p>{words.map(word => <span key={word}>{word}</span>)}</p>
   </div>
+}
+
+function ArtistCv({ groups }) {
+  if (!groups?.length) return null
+  return <section className="artist-grid artist-edition__cv" aria-label="CV">
+    <Heading>cv</Heading>
+    <div className="artist-edition__cv-columns">
+      {groups.map(group => <div key={group.title}>
+        <Heading level="h3">{group.title}</Heading>
+        <dl className="artist-edition__cv-entries">
+          {group.entries.map(({ date, text }) => <div key={date + text}>
+            <A_Typography as="dt" system="v2" variant="body-small">{date}</A_Typography>
+            <A_Typography as="dd" system="v2" variant="body">{formatArtistDescription(text)}</A_Typography>
+          </div>)}
+        </dl>
+      </div>)}
+    </div>
+  </section>
 }
 
 function WorksSpread({ works, onSelect, note }) {
@@ -99,6 +118,13 @@ function useOpeningPlateEdge(heroRef, enabled) {
   }, [enabled, heroRef])
 }
 
+// The footer invites a next discovery rather than repeating the artist's own work.
+const FOOTER_WORK_BY_ARTIST = {
+  'anna-goncharova': 'krasnaya',
+  'ilya-shalashov': 'the-room',
+  'polina-uvarova': 'gorbunov-fabrika-road'
+}
+
 function ArtistSheet({ artist }) {
   const [selected, setSelected] = useState(null)
   const heroRef = useRef(null)
@@ -119,7 +145,8 @@ function ArtistSheet({ artist }) {
 
   return <>
     <T_ExhibitionLayout title={artist.name} section="Художники" className="folio--artist-edition"
-      showTopline={false} resetKey={artist.id} footer={<O_HomeFooter />}>
+      showTopline={false} resetKey={artist.id}
+      footer={<O_HomeFooter feature={<M_EventFooterArtwork artworkId={FOOTER_WORK_BY_ARTIST[artist.id]} />} />}>
       <article className="artist-edition" lang="ru" aria-label={artist.name}>
         <header ref={heroRef} className="artist-grid artist-edition__hero">
           <div className="artist-edition__masthead">
@@ -143,6 +170,7 @@ function ArtistSheet({ artist }) {
           <Marginalia words={notes.profile} place="right" />
         </section>}
 
+        <ArtistCv groups={profile.cv} />
         <WorksSpread works={selectedWorks} onSelect={setSelected} note={notes.works} />
         {profile.polyana && <section className="artist-grid artist-edition__connection">
           <Heading>связь с «поляной»</Heading>
