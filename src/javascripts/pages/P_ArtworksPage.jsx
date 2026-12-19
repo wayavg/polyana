@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router'
 import T_ExhibitionLayout, { Intro } from '../templates/T_ExhibitionLayout.jsx'
 import A_FilterResetButton from '../atoms/A_FilterResetButton.jsx'
 import { CatalogChipGroup, revealCatalogChipOnFocus } from '../molecules/M_FilterChipGroups.jsx'
+import M_EmptyState from '../molecules/M_EmptyState.jsx'
+import { paths } from '../router/paths.js'
 import M_EditorialArt from '../molecules/M_EditorialArt.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import O_MobileCatalogFilters from '../organisms/O_MobileCatalogFilters.jsx'
@@ -120,19 +122,18 @@ export default function P_ArtworksPage() {
     </div>
   </div>
   return <>
-    <T_ExhibitionLayout horizontal wheelAcrossLayout catalogHandwriting title="Работы" className="folio--catalog" resetKey={params.toString()}
+    <T_ExhibitionLayout horizontal wheelAcrossLayout catalogHandwriting title="Работы" className={results.length ? 'folio--catalog' : 'folio--catalog folio--catalog-empty'} resetKey={params.toString()}
       style={{ '--catalog-track-count': trackCount }} toolbar={toolbar}>
-      <Intro kicker="Каталог произведений" title="работы" lead="Живопись, графика и объекты художников «Поляны». Выберите, с чего начать.">
+      {results.length > 0 && <Intro kicker="Каталог произведений" title="работы" lead="Живопись, графика и объекты художников «Поляны». Выберите, с чего начать.">
         <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span></div>
-      </Intro>
+      </Intro>}
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}
         onPurchase={setSelected} style={placements[index]} catalogNote={mobileNotes[index]}
         captionFollowsImage={!mobile && Boolean(placements[index]['--catalog-image-align'])} />)}
       <O_CatalogInk columns={inkColumns} />
-      {!results.length && <section className="folio-leaf folio-empty"><h2>Работ не найдено</h2>
-        <p><span className="catalog-empty__mobile">Попробуйте другой год, вид работы или художника.</span>
-          <span className="catalog-empty__desktop">Попробуйте выбрать другой вид работы или художника.</span></p>
-        <button className="folio-link" onClick={reset}>Показать все работы ↗</button></section>}
+      {!results.length && <M_EmptyState title="Работ не найдено" to={paths.works} action="Показать все работы">
+        Попробуйте выбрать другой вид работы или художника.
+      </M_EmptyState>}
     </T_ExhibitionLayout>
     <O_PurchaseDialog artwork={selected} isOpen={Boolean(selected)} onClose={close} />
   </>

@@ -1,6 +1,6 @@
 /* Desktop catalogue: four columns per viewport and an uninterrupted, finite
    exhibition track. The mobile catalogue retains its existing introduction. */
-.catalog-empty__desktop, .catalog-toolbar { display: none; }
+.catalog-toolbar { display: none; }
 
 @media (min-width: 701px) {
   .folio--catalog .folio-rail {
@@ -146,9 +146,7 @@
     object-position: left top;
   }
   .folio--catalog .folio-art .artwork-card__placeholder { display: grid; width: 100%; }
-  .folio--catalog .folio-rail > .folio-empty { grid-area: 2 / 1 / -1 / 4; width: auto; height: auto; padding: 0; }
-  .catalog-empty__mobile { display: none; }
-  .catalog-empty__desktop { display: inline; }
+  .folio--catalog .folio-rail > .empty-state { grid-area: 2 / 1 / -1 / -1; }
 }
 
 /* Keep both filters visible on a smaller desktop. The two rows still share
