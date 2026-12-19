@@ -22,9 +22,9 @@ export function Intro({ kicker, title, lead, children }) {
 }
 export function IndexNumber({ index, total }) { return <span className="folio-index">{String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}</span> }
 
-export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false, showTopline = true, footer = null }) {
+export default function T_ExhibitionLayout({ title, horizontal = false, children, section, resetKey = '', className = '', style, toolbar, wheelAcrossLayout = false, catalogHandwriting = false, showTopline = true, footer = null, parallaxInFooter = false }) {
   const { ref, layoutRef } = useHorizontalWheel({ enabled: horizontal, acrossLayout: wheelAcrossLayout })
-  useNoteParallax(ref, {
+  useNoteParallax(parallaxInFooter && !horizontal ? layoutRef : ref, {
     horizontal, refreshKey: resetKey, catalogue: catalogHandwriting
   })
   const bar = useRef(null)

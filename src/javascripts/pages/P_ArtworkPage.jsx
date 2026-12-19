@@ -6,10 +6,12 @@ import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
+import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import { formatArtworkPrice } from '../molecules/M_PriceDisplay.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
+import { ABOUT_TEAM } from '../data/about.js'
 import { PROGRAMME, programmeLabel } from '../data/programme.js'
 import { paths } from '../router/paths.js'
 import { formatArtistDescription } from '../utils/formatRussianText.js'
@@ -36,7 +38,10 @@ function PageLink({ to, children }) {
 // T_ExhibitionLayout runs one shared vertical parallax clock for all ink layers.
 const MARGINS = [
   ['сначала посмотреть на работу целиком.', 'подойти ближе, отступить на шаг.'],
-  ['у каждого свой почерк.', 'вместе они складываются в общий автограф.']
+  ['у каждого свой почерк.', 'вместе они складываются в общий автограф.'],
+  ['ближе видны следы кисти.', 'на расстоянии линии складываются в целое.', 'а если задержаться, обнаружится то, что сначала ускользнуло.'],
+  ['одна работа ещё перед глазами, а рядом уже другая.', 'соседство меняет то, что замечаешь в каждой.'],
+  ['выставка заканчивается, разговор продолжается.', 'можно вернуться к работе через день или через год. и увидеть другое.']
 ]
 function MarginNote({ spread = 0 }) {
   return <div className="home-notes work-edition__ink" aria-hidden="true">
@@ -94,6 +99,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
   const close = useCallback(() => setSelected(null), [])
   const heading = useId()
   const author = ARTISTS.find(item => item.id === artwork.artistId)
+  const portrait = author && (author.editorial?.portrait || ABOUT_TEAM.find(person => person.artist === author.id)?.portrait)
   const event = PROGRAMME.find(item => item.id === artwork.eventId)
   const description = artwork.editorial?.description || artwork.description
   const alt = artwork.editorial?.alt || [artwork.title, artwork.artist].filter(Boolean).join(', ')
@@ -101,7 +107,10 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
 
   return <>
     <T_ExhibitionLayout title={[artwork.title, artwork.artist].filter(Boolean).join(' · ')} className="folio--work-edition"
-      showTopline={false} resetKey={artwork.id} footer={<O_HomeFooter />}>
+      showTopline={false} resetKey={artwork.id} parallaxInFooter footer={<O_HomeFooter feature={<>
+        <MarginNote spread={4} />
+        <M_EventFooterArtwork artworkId={artwork.id === 'krasnaya' ? 'gorbunov-fabrika-winter' : 'krasnaya'} />
+      </>} />}>
       <article className="work-edition" lang="ru" aria-labelledby={heading}>
         <header className={'work-edition__grid work-edition__front' + (artwork.image ? '' : ' work-edition__front--text')}>
           <div className="work-edition__masthead">
@@ -117,19 +126,23 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
         {description && <section className="work-edition__grid work-edition__reading">
           <PaperHeading>о работе</PaperHeading>
           <div className="work-edition__text"><Paragraphs text={description} /></div>
+          <MarginNote spread={2} />
         </section>}
 
         {event && <ExhibitionSpread event={event} copy={artwork.editorial?.exhibitionText} workTitle={artwork.title} />}
 
         {author && <section className="work-edition__grid work-edition__practice">
-          <header className="work-edition__practice-title">
-            <p className="work-edition__rubric">об авторе</p>
+          <div className="work-edition__practice-title">
             <PaperHeading className="work-edition__proper">{author.name}</PaperHeading>
-          </header>
-          <div className="work-edition__bio">
-            <Paragraphs text={author.description} />
-            <PageLink to={paths.artist(author.id)}>к художнику</PageLink>
+            <div className="work-edition__bio">
+              <Paragraphs text={author.description} />
+              <PageLink to={paths.artist(author.id)}>к художнику</PageLink>
+            </div>
           </div>
+          {portrait && <figure className="work-edition__portrait">
+            <img src={portrait} alt={'Портрет: ' + author.name} loading="lazy" decoding="async" />
+          </figure>}
+          <MarginNote spread={1} />
         </section>}
 
         {nearby.length > 0 && <section className="work-edition__grid work-edition__related">
@@ -138,6 +151,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
             {nearby.map(item => <M_ArtworkCard key={item.id} artwork={item}
               artworkHref={paths.artwork(item.id)} onPurchase={setSelected} />)}
           </div>
+          <MarginNote spread={3} />
         </section>}
         <nav className="work-edition__grid work-edition__exit" aria-label="Дальше по каталогу">
           <PageLink to={paths.works}>все работы</PageLink>
