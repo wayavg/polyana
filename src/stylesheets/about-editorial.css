@@ -122,13 +122,12 @@
   line-height: 1.06;
 }
 
-.about-history__story, .about-history__continuation {
+.about-history__story {
   min-inline-size: 0;
   display: grid;
   align-content: start;
   gap: 12px;
 }
-.about-history__entry--continued { display: grid; gap: 12px var(--about-gap); }
 .about-big-number {
   display: block;
   color: var(--ink);
@@ -140,10 +139,7 @@
   .about-history__timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .about-history__entry:nth-child(1) { grid-column: 1; }
   .about-history__entry:nth-child(2) { grid-column: 2; }
-  .about-history__entry--continued {
-    grid-column: 3 / span 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .about-history__entry:nth-child(3) { grid-column: 3; }
 }
 /* Keep the composition on the homepage's shared spatial grid. The
    regular periodical grid resumes with the sections after practices. */
@@ -151,7 +147,7 @@
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   column-gap: var(--grid-column-gap);
 }
-.about-practices__composition {
+.folio--about .about-practices__composition {
   grid-column: 1 / -1;
   block-size: max(45rem, calc(100svh - 2 * var(--grid-margin-y)));
   padding: 0;
@@ -269,7 +265,7 @@
 }
 
 @media (min-width: 701px) and (max-width: 840px) {
-  .about-practices__composition { block-size: max(50rem, calc(100svh - 2 * var(--grid-margin-y))); }
+  .folio--about .about-practices__composition { block-size: max(50rem, calc(100svh - 2 * var(--grid-margin-y))); }
 }
 @media (min-width: 701px) and (max-width: 980px) {
   .about-formats__copy { grid-column: 4 / span 4; }
@@ -292,11 +288,11 @@
   .about-history__timeline { row-gap: 0; }
   .about-history__entry { padding-block: 20px; }
   .about-history__entry:first-child { padding-block-start: 0; }
-  .about-practices, .about-practices__composition {
+  .folio--about .about-practices, .folio--about .about-practices__composition {
     grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr)));
     column-gap: var(--about-gap);
   }
-  .about-practices__composition {
+  .folio--about .about-practices__composition {
     block-size: auto;
     grid-template-rows: none;
     row-gap: clamp(20px, 6vw, 38px);
