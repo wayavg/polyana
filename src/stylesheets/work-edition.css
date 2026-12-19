@@ -191,6 +191,8 @@
     padding-block-start: 0;
     min-block-size: 0;
     align-content: start;
+    /* Keep the title and label together along the bottom of the plate. */
+    grid-template-rows: minmax(auto, 1fr) auto;
     row-gap: 22px;
   }
   .work-edition__front:not(.work-edition__front--text) .work-edition__plate {
