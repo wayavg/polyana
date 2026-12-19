@@ -127,9 +127,10 @@ export default function P_NonPlacesPage({ exhibition }) {
 
       <Spread name="photos" label="non-places-photos" index={3}>
         <Title id="non-places-photos">экспозиция</Title>
-        <Photo className="event-edition__hall" src={hall} alt="Зал с экраном и свисающими полосами ткани" label="Вид выставочного зала" />
-        <Photo className="event-edition__fragment" src={fragment} alt="Работы на стене за полосами ткани" label="Фрагмент экспозиции" />
-        <Photo className="event-edition__passage" src={passage} alt="Проём со светом в пространстве выставки" label="Пространство выставки. Фото: tiktinerr" />
+        {/* Exhibition photographs: tiktinerr. */}
+        <Photo className="event-edition__hall" src={hall} alt="Зал с экраном и свисающими полосами ткани" />
+        <Photo className="event-edition__fragment" src={fragment} alt="Работы на стене за полосами ткани" />
+        <Photo className="event-edition__passage" src={passage} alt="Проём со светом в пространстве выставки" />
       </Spread>
 
       <Spread name="people" label="non-places-people" index={4}>
