@@ -112,11 +112,17 @@ export default function P_NonPlacesPage({ exhibition }) {
       </Spread>
 
       <Spread name="about" label="non-places-about" index={2}>
-        <Title id="non-places-about">о выставке</Title>
-        <Copy className="event-edition__lead">NON-PLACES посвящена переходу и неопределённости. Экспозиция ведёт зрителя от созерцания к вовлечению, а затем к замедлению и вниманию к настоящему моменту.</Copy>
-        {stages.map(([title, description], i) => <div key={title} className={'event-edition__stage event-edition__stage--' + (i + 1)}>
-          <Head level="h3">{title}</Head><Copy>{description}</Copy>
-        </div>)}
+        <div className="event-edition__about-content">
+          <div className="event-edition__about-intro">
+            <Title id="non-places-about">о выставке</Title>
+            <Copy className="event-edition__lead">NON-PLACES посвящена переходу и неопределённости. Экспозиция ведёт зрителя от созерцания к вовлечению, а затем к замедлению и вниманию к настоящему моменту.</Copy>
+          </div>
+          <div className="event-edition__about-stages">
+            {stages.map(([title, description]) => <div key={title} className="event-edition__stage">
+              <Head level="h3">{title}</Head><Copy>{description}</Copy>
+            </div>)}
+          </div>
+        </div>
       </Spread>
 
       <Spread name="photos" label="non-places-photos" index={3}>

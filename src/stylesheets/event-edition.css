@@ -55,6 +55,11 @@
 .event-edition__programme h3 { margin-block-end: 6px; }
 .event-edition__programme > li > p { font-variant-numeric: tabular-nums; }
 .event-edition__section-title:focus { outline: none; }
+.event-edition__about-content, .event-edition__about-intro, .event-edition__about-stages { display: grid; }
+.event-edition__about-content { row-gap: clamp(24px, 5svh, 48px); }
+.event-edition__about-intro { row-gap: 16px; }
+.event-edition__about-stages { gap: 24px; }
+.event-edition__about-stages .event-edition__stage { gap: 8px; align-content: start; min-inline-size: 0; }
 
 @media (min-width: 701px) {
   .folio--event-edition .folio-rail { align-items: stretch; }
@@ -86,10 +91,14 @@
   .event-edition__work--2 { grid-area: 2 / 4 / 5 / 5; align-self: start; }
   .event-edition__work--3 { grid-area: 1 / 2 / 4 / 4; align-self: center; --work-limit: 49svh; }
   .event-edition__work--4 { grid-area: 2 / 4 / 5 / 5; align-self: end; }
-  .event-edition__lead { grid-area: 2 / 2 / 3 / 4; align-self: start; }
-  .event-edition__stage--1 { grid-area: 3 / 1 / 5 / 2; align-self: end; }
-  .event-edition__stage--2 { grid-area: 3 / 2 / 5 / 4; align-self: center; }
-  .event-edition__stage--3 { grid-area: 3 / 4 / 5 / 5; align-self: end; }
+  .event-edition__about-content {
+    grid-area: 2 / 1 / 5 / 4;
+    grid-template-columns: subgrid;
+  }
+  .event-edition__about-intro { grid-column: 1 / span 2; }
+  .event-edition__about-intro .event-edition__section-title { grid-area: auto; padding-block-start: 0; }
+  .event-edition__about-stages { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--grid-column-gap); }
+  .folio--event-edition .event-edition__about-stages h3 { font-size: clamp(22px, min(2.4vw, 5svh), var(--type-h3-size)); }
   .event-edition__hall { grid-area: 2 / 1 / 5 / 3; align-self: end; --edition-image-limit: 45svh; }
   .event-edition__fragment { grid-area: 2 / 3 / 4 / 4; --edition-image-limit: 48svh; }
   .event-edition__passage { grid-area: 2 / 4 / 5 / 5; align-self: end; --edition-image-limit: 55svh; }
