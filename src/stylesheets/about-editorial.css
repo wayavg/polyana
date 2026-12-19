@@ -413,6 +413,13 @@
 .folio--about > .home-footer-screen .event-footer-artwork .artwork-card__image { max-block-size: none; }
 
 @media (min-width: 701px) {
+  .folio--about {
+    --about-footer-row: calc((100svh - 2 * var(--grid-margin-y) - (var(--grid-rows) - 1) * var(--grid-row-gap)) / var(--grid-rows));
+  }
+  /* Leave a clear band below the contacts for the artwork's raised grid track. */
+  .folio--about .about-contact {
+    padding-block-end: max(var(--about-section), calc(var(--about-footer-row) + var(--grid-row-gap)));
+  }
   .folio--about > .home-footer-screen.horizontal-screen {
     grid-template-rows: repeat(var(--grid-rows), minmax(min-content, 1fr));
   }
@@ -422,10 +429,12 @@
     align-self: center;
     width: 100%;
   }
-  .folio--about > .home-footer-screen.horizontal-screen > .home-footer__identity { grid-column: 1 / span 2; }
   .folio--about > .home-footer-screen.horizontal-screen > .event-footer-artwork {
     grid-column: 3 / -1;
     align-self: start;
+    margin-block-start: calc(-1 * (var(--about-footer-row) + var(--grid-row-gap)));
+    position: relative;
+    z-index: 1;
   }
 }
 @media (max-width: 700px) {
