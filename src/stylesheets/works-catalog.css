@@ -63,7 +63,6 @@
     background: transparent;
     color: var(--ink);
     font: 500 clamp(13px, .875vw, 14px)/1.15 var(--font-body);
-    letter-spacing: -.04em;
     white-space: nowrap;
     transition: border-color 140ms ease;
   }
@@ -162,4 +161,25 @@
   .folio--catalog .catalog-chip-group { grid-column: 1; justify-self: start; }
   .folio--catalog .catalog-chip { min-block-size: 30px; padding-block: 4px; }
   .folio--catalog .catalog-chip--reset { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+}
+
+@media (max-width: 700px) {
+  .folio--catalog :is(.folio-topline, .folio-intro > .folio-kicker, .folio-art > .folio-index) { display: none; }
+  .folio--catalog .folio-intro h1 {
+    font-size: clamp(42px, 11.6vw, 70px);
+  }
+  .folio--catalog .folio-intro__body > p:first-child {
+    font-size: 17px;
+    line-height: 1.18;
+  }
+  .folio--catalog .folio-count {
+    /* Keep result counts available to assistive technology without adding
+       a second visual caption to the short catalogue introduction. */
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

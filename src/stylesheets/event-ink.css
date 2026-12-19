@@ -92,7 +92,12 @@
     font-size: clamp(17px, 4.65vw, 23px);
   }
   /* Extra shelf rows lengthen the parallax aperture on compact screens. */
-  .folio--events .event-ink--transition p { --transition-ink-clearance: clamp(66px, 8%, 140px); }
+  .folio--events .event-ink--transition p {
+    --transition-ink-clearance: clamp(66px, 8%, 140px);
+    inset-inline: 0 auto;
+    margin-inline: 0;
+    text-align: start;
+  }
   .folio--events .event-ink--opening [data-note-slot='1'],
   .folio--events .event-ink--upcoming [data-note-slot='1'],
   .folio--events .event-ink--stock [data-note-slot='1'] { inset-inline: auto 0; }

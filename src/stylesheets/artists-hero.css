@@ -75,7 +75,6 @@
   display: block;
   margin-block-start: var(--artists-name-gap);
   font: 400 var(--artists-name-size)/.96 var(--font-heading-next);
-  letter-spacing: -.075em;
   text-transform: lowercase;
   clip-path: inset(0 -3px 100%);
   opacity: 0;
@@ -165,16 +164,37 @@
     grid-template-columns: var(--mobile-grid);
     grid-template-rows: none;
     padding: 0;
-    gap: clamp(56px, 15svh, 120px) 0;
+    gap: var(--mobile-space) 0;
   }
   .folio--artists .artists-hero__heading {
     grid-column: 1 / -1;
     padding-inline: var(--mobile-inset);
-    font-size: clamp(44px, 11vw, 70px);
+    font-size: clamp(42px, 11.6vw, 70px);
   }
-  .folio--artists .artists-hero__note-layer { display: none; }
+  .folio--artists .artists-hero__note-layer { display: block; overflow: clip; }
+  .folio--artists .artists-hero__note-layer > p {
+    inset-inline: 0 auto;
+    inline-size: calc(100% * 2 / 3);
+    font-size: clamp(17px, 5vw, 25px);
+    line-height: 1.25;
+    text-align: left;
+    color: #777;
+    opacity: .43;
+    filter: blur(1.45px);
+  }
+  .folio--artists .artists-hero__note-layer > [data-mobile-edge='right'] {
+    inset-inline: auto 0;
+    text-align: right;
+  }
+  .folio--artists .artists-hero__note-layer > [data-note-voice='secondary'] { filter: blur(1.8px); }
+  .folio--artists .artists-hero__note-layer > .artists-hero__note { inset-block-start: 4%; }
+  .folio--artists .artists-hero__name { text-align: center; line-height: 1.05; overflow-wrap: break-word; }
   .folio--artists .artists-hero__work--anima { grid-column: 1 / -1; }
   .folio--artists :is(.artists-hero__work--circles,.artists-hero__work--boots) { grid-column: 2 / span 2; }
   .folio--artists :is(.artists-hero__work--tender-age,.artists-hero__work--creature) { grid-column: 1 / span 2; }
   .folio--artists .artists-hero__name { padding-inline: var(--mobile-inset); font-size: clamp(25px, 6.4vw, 36px); }
+}
+
+@media (min-width: 701px) {
+  .folio--artists .artists-hero__mobile-note { display: none; }
 }

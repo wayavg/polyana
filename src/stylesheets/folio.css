@@ -2,8 +2,8 @@
 .folio { --paper: #f1f1f1; --ink: #0e0e0e; --muted: #585858; --gutter: clamp(16px,2.2vw,40px); color:var(--ink); background:var(--paper); min-height:100dvh; font:500 18px/1.26 var(--font-body); }
 .folio :where(h1,h2,h3,p,figure,dl,dd) {margin:0}
 .folio :where(h1,h2) { font-family:var(--font-heading-next);font-weight:400;text-wrap:balance; }
-.folio h1 {font-size:clamp(50px,5.56vw,92px);line-height:.83;letter-spacing:-.08em;text-transform:lowercase; -webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
-.folio h2 {font-size:clamp(36px,4.3vw,70px);line-height:.88;letter-spacing:-.076em; -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+.folio h1 {font-size:clamp(50px,5.56vw,92px);line-height:.83;text-transform:lowercase; -webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
+.folio h2 {font-size:clamp(36px,4.3vw,70px);line-height:.88; -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
 .folio .proper-name,.folio .work-name {text-transform:none}
 /* Link CTAs own their foreground color, including their inverted pressed state. */
 .folio a:not(:where(.a-cta)) {color:inherit}
@@ -20,12 +20,12 @@
 .folio-rail > * {min-width:0;flex-shrink:0}
 .folio-intro {width:clamp(360px,43vw,750px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:clamp(80px,11vh,116px) var(--gutter) clamp(38px,7vh,72px);position:relative}
 .folio-intro::after {content:"";position:absolute;z-index:0;inset:auto 0 15% 58%;height:1px;background:#a6a199;filter:blur(.7px);opacity:.6;pointer-events:none}
-.folio-kicker,.folio-index,.poster-meta,.folio-small,.folio-count,figcaption,.folio-position {font:400 15px/1.2 var(--font-body);letter-spacing:-.035em;color:var(--muted)}
+.folio-kicker,.folio-index,.poster-meta,.folio-small,.folio-count,figcaption,.folio-position {font:400 15px/1.2 var(--font-body);color:var(--muted)}
 .folio-kicker {display:inline-flex;align-items:center;gap:10px;text-transform:lowercase}
 .folio-kicker::before {content:"";display:inline-block;width:25px;height:1px;background:currentColor}
 .folio-intro__body {padding-left:clamp(12px,4.44vw,64px);max-width:485px;display:grid;justify-items:start;gap:18px}
-.folio-intro__body>p:first-child,.doc-lead,.doc-prose>p,.history-lines p,.dossier-leaf>p {font:500 clamp(18px,1.42vw,24px)/1.16 var(--font-body);letter-spacing:-.055em;max-width:39ch;text-wrap:pretty}
-.folio-link,.plain-button {display:inline-block;border:0;background:none;color:inherit;padding:0;text-decoration:none;text-align:left;font:400 19px/1.18 var(--font-heading-next);letter-spacing:-.026em}
+.folio-intro__body>p:first-child,.doc-lead,.doc-prose>p,.history-lines p,.dossier-leaf>p {font:500 clamp(18px,1.42vw,24px)/1.16 var(--font-body);max-width:39ch;text-wrap:pretty}
+.folio-link,.plain-button {display:inline-block;border:0;background:none;color:inherit;padding:0;text-decoration:none;text-align:left;font:400 19px/1.18 var(--font-heading-next);}
 .folio-link span,.poster-base span {display:inline-block;transition:transform 150ms ease}
 .folio-link:hover span,.type-poster:hover .poster-base span {transform:translate(3px,-3px)}
 .folio-link:hover,.plain-button:hover {text-decoration:underline;text-underline-offset:3px}
@@ -36,8 +36,8 @@
 .folio-position i {--track:86px;width:var(--track);height:1px;background:#b5b1aa;position:relative}
 .folio-position i::before {content:"";display:block;width:24px;height:2px;position:absolute;left:calc((var(--track) - 24px) * var(--position,0));top:-.5px;background:#151515}
 .folio-filters {display:grid;gap:0;min-width:210px;width:100%;max-width:360px}
-.folio-filters label {display:grid;grid-template-columns:1fr minmax(0,1.8fr);align-items:center;gap:16px;border-top:1px solid #b1b1b1;padding:7px 0;font-size:14px;letter-spacing:-.02em;color:#484848}
-.folio-filters select {min-width:0;color:var(--ink);background:transparent;border:0;width:100%;font-size:15px;letter-spacing:-.02em;padding:3px 0;cursor:pointer}
+.folio-filters label {display:grid;grid-template-columns:1fr minmax(0,1.8fr);align-items:center;gap:16px;border-top:1px solid #b1b1b1;padding:7px 0;font-size:14px;color:#484848}
+.folio-filters select {min-width:0;color:var(--ink);background:transparent;border:0;width:100%;font-size:15px;padding:3px 0;cursor:pointer}
 .folio-count {display:flex;align-items:center;gap:20px;font-size:13px}
 .folio-count button,.folio-tabs button {color:var(--ink);border:0;background:transparent}
 .folio-count button {text-decoration:underline;padding:4px 0;font-size:14px}
@@ -74,7 +74,7 @@
 .event-image {width:clamp(360px,52vw,850px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
 .event-image img {width:100%;height:60dvh;object-fit:contain;object-position:left center}
 .dossier-leaf--end {background:#e2e1d9;margin-left:var(--gutter)}
-.folio-facts {width:100%;max-width:440px;font:400 16px/1.18 var(--font-body);letter-spacing:-.03em}
+.folio-facts {width:100%;max-width:440px;font:400 16px/1.18 var(--font-body);}
 .folio-facts>div {display:grid;grid-template-columns:minmax(76px,.7fr) minmax(0,1.5fr);gap:10px;padding:9px 0;border-top:1px solid #bab8b2}
 .folio-facts dt {color:var(--muted)}
 .doc-hero,.doc-section,.doc-end {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);padding-inline:var(--gutter)}
@@ -95,7 +95,7 @@
 .doc-prose small {font-size:14px;color:var(--muted)}
 .history-lines,.team-list,.doc-list {display:grid;align-content:start}
 .history-lines article,.team-list>div,.doc-list>a {display:grid;grid-template-columns:1fr 2fr;gap:12px;border-top:1px solid #c9c7c1;padding:18px 0}
-.history-lines time,.team-list dt,.doc-list>a {font:400 clamp(23px,2.2vw,35px)/1 var(--font-heading-next);letter-spacing:-.05em}
+.history-lines time,.team-list dt,.doc-list>a {font:400 clamp(23px,2.2vw,35px)/1 var(--font-heading-next);}
 .team-list>div {grid-template-columns:1.15fr 1fr}
 .team-list dd,.doc-list span {font:400 16px/1.24 var(--font-body);color:var(--muted)}
 .doc-list>a {text-decoration:none;grid-template-columns:1.2fr 1fr}

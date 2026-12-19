@@ -145,25 +145,30 @@
 
 @media (max-width: 700px) {
   .folio--events .folio-document {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: var(--mobile-grid);
     --programme-space: var(--mobile-space, 33.333svh);
     column-gap: 0;
     padding: 96px 0 var(--mobile-space, 33.333svh);
   }
   .folio--events .folio-document > .folio-intro {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: auto;
     padding: 0 var(--mobile-inset, 16px);
     gap: 16px;
   }
+  .folio--events .folio-intro > h1 {
+    font-size: clamp(42px, 11.6vw, 70px);
+    -webkit-text-stroke: calc(var(--type-h1-outline) * 2) currentColor;
+  }
   .folio--events .folio-document > .event-leaf {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: auto;
     justify-content: flex-start;
     gap: 16px;
   }
   .folio--events .folio-document > .event-leaf .event-card {
     gap: clamp(32px, 16svh, 150px);
+    padding-inline: var(--mobile-inset);
     /* 32px icon + 12px bottom padding + 12px poster inset. */
     padding-block-start: calc(max(12px, env(safe-area-inset-top, 0px)) + 56px);
   }

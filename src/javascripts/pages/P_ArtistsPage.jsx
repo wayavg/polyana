@@ -43,7 +43,9 @@ export default function P_ArtistsPage() {
   return <T_ExhibitionLayout horizontal wheelAcrossLayout title="Художники" className="folio--artists">
     <section className="artists-hero spatial-grid" aria-labelledby="artists-title">
       <div className="home-notes artists-hero__note-layer" aria-hidden="true">
-        <p className="artists-hero__note">Каждый художник приходит со своим материалом, опытом и способом видеть. Встречаясь, эти практики не становятся одинаковыми.</p>
+        <p className="artists-hero__note" data-mobile-edge="right">Каждый художник приходит со своим материалом, опытом и способом видеть. Встречаясь, эти практики не становятся одинаковыми.</p>
+        <p className="artists-hero__mobile-note" data-note-voice="secondary" style={{ top: '36%' }}>за каждой работой остаётся свой способ видеть.</p>
+        <p className="artists-hero__mobile-note" data-mobile-edge="right" style={{ top: '69%' }}>свой почерк не стирать.</p>
       </div>
       <h1 id="artists-title" className="artists-hero__heading">художники</h1>
       {ARTIST_CATALOGUE.map(work => {

@@ -7,22 +7,23 @@ import { ARTWORKS } from '../data/artworks.js'
 import { PROGRAMME, programmeLabel } from '../data/programme.js'
 import { paths } from '../router/paths.js'
 import P_NotFoundPage from './P_NotFoundPage.jsx'
+import P_NonPlacesPage from './P_NonPlacesPage.jsx'
 export default function P_EventPage() {
   const {slug} = useParams()
   const e = PROGRAMME.find(p => p.id === slug)
   if (!e) return <P_NotFoundPage />
+  if (e.id === 'non-places') return <P_NonPlacesPage exhibition={e} />
   const artist = ARTISTS.find(a => a.id === e.artistId)
   const works = ARTWORKS.filter(w => w.eventId === slug)
   const people = [e.artistId, ...(e.participantIds || [])].map(id => ARTISTS.find(a => a.id === id)).filter(Boolean)
   const index = PROGRAMME.indexOf(e)
   const next = PROGRAMME[(index+1)%PROGRAMME.length]
-  return <T_ExhibitionLayout horizontal title={e.title} section="События" resetKey={e.id}>
+  return <T_ExhibitionLayout horizontal title={e.title} section="События" resetKey={e.id} className="folio--event-legacy">
     <Intro kicker={e.type} title={e.title} lead={e.description}><p className="folio-small">{programmeLabel(e)}<br/>{e.dates}</p>
       <Signpost to={paths.events}>все события</Signpost></Intro>
     {e.image && <figure className="folio-leaf event-image"><img src={e.image} alt={e.imageAlt || e.title}/><figcaption>{e.title} · вид экспозиции</figcaption></figure>}
     <section className="folio-leaf dossier-leaf"><SectionName>О проекте</SectionName>
-      <h2>{slug==='non-places' ? 'между местами' : 'о выставке'}</h2>
-      {slug==='non-places' && <p>Анна Гончарова обращается к пространствам перехода. В живописи, инсталляции и видеоарте привычная архитектура превращается в место неопределённости.</p>}
+      <h2>о выставке</h2>
       <dl className="folio-facts"><div><dt>Формат</dt><dd>{e.type}</dd></div><div><dt>Даты</dt><dd>{e.dates}</dd></div>
         {(artist || e.artistName) && <div><dt>Участники</dt><dd>{artist ? <Link to={paths.artist(artist.id)}>{artist.name}</Link> : e.artistName}</dd></div>}
         {e.curator && <div><dt>Куратор</dt><dd>{e.curator}</dd></div>}</dl>

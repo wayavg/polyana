@@ -63,7 +63,7 @@
     padding-bottom: 32px;
     row-gap: 32px;
   }
-  .home-footer__heading { grid-column: 1 / -1; grid-row: 1; width: 100%; font-size: clamp(36px, 8vw, 62px); letter-spacing: -3px; }
+  .home-footer__heading { grid-column: 1 / -1; grid-row: 1; width: 100%; font-size: clamp(36px, 8vw, 62px);  }
   .home-footer__identity { grid-column: 1 / -1; grid-row: 2; }
   .home-footer__brand { font-size: clamp(76px, 18vw, 130px); }
   .home-footer__social { grid-column: 1 / -1; grid-row: 3; }

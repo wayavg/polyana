@@ -51,7 +51,7 @@
   --color-artwork-details: rgb(86 86 86 / 90%);
   --type-artwork-author-size: 24px;
   --type-artwork-author-line: 22px;
-  --type-artwork-author-tracking: -1.2px;
+  --type-artwork-author-tracking: 0px;
   --type-artwork-author-outline: 0.4px;
   --weight-artwork-title: 600;
   --grid-columns: 4;
@@ -63,7 +63,7 @@
   --menu-cta-padding-y: calc(var(--space-unit) * 6);
   --type-menu-link-size: 18px;
   --type-menu-link-line: 26px;
-  --type-menu-link-tracking: -1.26px;
+  --type-menu-link-tracking: 0px;
   --grid-margin-x: 16px;
   --grid-margin-y: 20px;
   --grid-column-gap: 32px;
@@ -79,13 +79,13 @@
 
   --type-h1-size: 80px;
   --type-h1-line: 0.8;
-  --type-h1-tracking: -7px;
+  --type-h1-tracking: 0px;
   --type-h2-size: 62px;
   --type-h2-line: 0.8;
-  --type-h2-tracking: -7px;
+  --type-h2-tracking: 0px;
   --type-h3-size: 48px;
   --type-h3-line: 0.8;
-  --type-h3-tracking: -3px;
+  --type-h3-tracking: 0px;
   --type-accent-caption-size: 16px;
   --type-accent-caption-line: 22px;
   --type-accent-caption-tracking: 0px;
@@ -94,10 +94,10 @@
   --type-button-tracking: 0px;
   --type-body-next-size: 20px;
   --type-body-next-line: 23px;
-  --type-body-next-tracking: -1.4px;
+  --type-body-next-tracking: 0px;
   --type-body-small-size: 16px;
   --type-body-small-line: 1;
-  --type-body-small-tracking: -1.12px;
+  --type-body-small-tracking: 0px;
 
   /* Figma outside stroke widths; CSS centered stroke needs 2x
      width with paint-order: stroke fill for an outside approximation. */

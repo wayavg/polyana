@@ -32,7 +32,7 @@ export default function useMobileMenuVisibility(rootRef, isOpen, routeKey) {
         surface = el
         previous = turn = direction = 0
       }
-      if (y <= 12 || rootRef.current?.contains(document.activeElement)) {
+      if (y <= 12 || rootRef.current?.querySelector(':focus-visible')) {
         previous = turn = y
         direction = 0
         setHidden(false)

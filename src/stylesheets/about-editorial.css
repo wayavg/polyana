@@ -18,7 +18,6 @@
   color: var(--ink);
   /* Keep the display furniture unchanged; prose uses A_Typography. */
   font: 400 clamp(16px, 1.28vw, 20px)/1.34 var(--font-body);
-  letter-spacing: -.025em;
 }
 .about-grid {
   position: relative;
@@ -41,7 +40,6 @@
   border-block-end: 4px double var(--ink);
   font-size: clamp(52px, 8.6vw, 144px);
   line-height: .94;
-  letter-spacing: -.08em;
   text-align: center;
 }
 /* Use the home page's heading outline instead of the folio defaults. */
@@ -63,7 +61,6 @@
 .about-editorial .about-label {
   color: var(--muted);
   font: 500 13px/1.26 var(--font-body);
-  letter-spacing: -.025em;
   text-wrap: pretty;
 }
 .about-editorial .about-link {
@@ -81,7 +78,6 @@
   grid-column: 1 / 11;
   font-size: clamp(46px, 5.7vw, 94px);
   line-height: .89;
-  letter-spacing: -.075em;
   text-transform: lowercase;
   text-wrap: balance;
 }
@@ -91,7 +87,6 @@
 }
 .about-editorial h3:not(.about-label) {
   font: 400 clamp(25px, 2.75vw, 46px)/.99 var(--font-heading-next);
-  letter-spacing: -.05em;
   text-wrap: balance;
 }
 /* The chronology continues the opening on the same four editorial columns. */
@@ -212,7 +207,6 @@
 .folio--about .about-team > .about-spread__title {
   grid-column: 1 / -1;
   font-size: var(--type-h2-size);
-  letter-spacing: -.083em;
   text-align: center;
 }
 .about-team__lead {
@@ -300,7 +294,6 @@
 .folio--about .about-contact > .about-spread__title {
   grid-column: 1 / -1;
   font-size: var(--type-h2-size);
-  letter-spacing: -.083em;
   text-align: center;
 }
 .about-contact :is(.about-contact__press, .about-contact__work, .about-contact__visit) {
@@ -337,18 +330,19 @@
 
 @media (max-width: 700px) {
   .about-editorial {
-    --about-edge: 16px; --about-gap: 12px; --about-section: clamp(54px, 11vw, 80px);
+    --about-edge: var(--mobile-inset); --about-gap: 12px; --about-section: clamp(54px, 16.666svh, 148px);
     --about-viewport-row: clamp(88px, 20svh, 150px);
   }
-  .about-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .about-hero { padding-block-start: max(90px, calc(env(safe-area-inset-top, 0px) + 72px)); row-gap: 18px; }
+  .about-grid { grid-template-columns: var(--mobile-grid); }
+  .about-hero { padding-block-start: max(90px, calc(env(safe-area-inset-top, 0px) + 72px)); row-gap: 24px; }
   .folio--about .about-hero__masthead { font-size: clamp(37px, 11vw, 74px); }
   .about-hero :is(.about-hero__lead, .about-hero__intro, .about-hero__photo) { grid-column: 1 / -1; }
   .about-hero__lead { max-inline-size: 28ch; }
-  .about-hero__photo { inline-size: min(100%, 375px); }
+  .about-hero__photo { inline-size: min(100%, 375px); justify-self: center; }
   .about-spread { row-gap: 27px; }
   .folio--about .about-spread__title { grid-column: 1 / -1; font-size: clamp(43px, 9.5vw, 60px); }
   .folio--about .about-spread__title { scroll-margin-block-start: 83px; }
+  .about-history { padding-block-start: var(--mobile-space); }
   .about-history__timeline { row-gap: 0; }
   .about-history__entry { padding-block: 20px; }
   .about-history__entry:first-child { padding-block-start: 0; }
@@ -357,7 +351,8 @@
     column-gap: var(--about-gap);
   }
   .folio--about .about-practices__composition {
-    --practice-row-gutter: clamp(20px, 6vw, 38px);
+    --practice-image-bleed: var(--about-edge);
+    --practice-row-gutter: clamp(24px, 6vw, 38px);
     grid-template-rows: none;
   }
   .folio--about .about-practices__composition > .about-spread__title,
@@ -366,11 +361,11 @@
     grid-row: auto;
   }
   .folio--about .about-practices__composition > .about-spread__title { font-size: clamp(29px, 8.3vw, 58px); overflow-wrap: anywhere; }
-  .about-practices__composition > .about-practices__artwork--vase { grid-column: 2 / -1; grid-row: auto; }
+  .about-practices__composition > .about-practices__artwork--vase { grid-column: 2 / -1; grid-row: auto; margin-block-start: clamp(28px, 13svh, 116px); }
   .about-practices__artwork--transition > .artwork-card__image-link {
     margin-inline-end: calc(-1 * var(--practice-image-bleed));
   }
-  .folio--about .about-practices__artwork--transition .artwork-card__image {
+  .folio--about .about-practices__composition .artwork-card__image {
     display: block;
     inline-size: 100%;
     max-inline-size: none;
@@ -392,7 +387,7 @@
     grid-template-columns: subgrid;
     row-gap: 13px;
     padding-block-start: 18px;
-    border-block-start: 1px solid var(--about-rule);
+    border-block-start: 0;
   }
   .about-team__band--front > .about-team__story--feature { border: 0; padding-block-start: 0; }
   .about-team__story :is(.about-team__byline, .about-team__story-copy) { grid-column: 1 / -1; }

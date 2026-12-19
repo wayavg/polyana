@@ -24,7 +24,6 @@ figure {
 }
 .type--display {
   font: 500 100px/117px var(--font-heading);
-  letter-spacing: -2px;
 }
 .type--h1 {
   font: 500 64px/80px var(--font-heading);
@@ -57,7 +56,6 @@ figure {
 }
 .type--nav {
   font: 500 104px/128px var(--font-heading);
-  letter-spacing: -3px;
 }
 .type--footerbrand {
   font: 500 204px/255px var(--font-heading);

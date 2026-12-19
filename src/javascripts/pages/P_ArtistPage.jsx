@@ -117,6 +117,14 @@ function useOpeningPlateEdge(heroRef, enabled) {
     if (!feature) return
     const align = () => hero.style.setProperty('--artist-opening-lift',
       (hero.getBoundingClientRect().top - feature.getBoundingClientRect().top) + 'px')
+    const image = feature.querySelector('img.artwork-card__image')
+    const measureImage = () => {
+      if (image?.naturalWidth && image.naturalHeight) {
+        feature.style.setProperty('--artist-opening-ratio', String(image.naturalWidth / image.naturalHeight))
+      }
+    }
+    image?.addEventListener('load', measureImage)
+    measureImage()
     align()
     const observer = new ResizeObserver(align)
     observer.observe(hero)
@@ -125,6 +133,8 @@ function useOpeningPlateEdge(heroRef, enabled) {
     window.addEventListener('resize', align, { passive: true })
     return () => {
       observer.disconnect()
+      image?.removeEventListener('load', measureImage)
+      feature.style.removeProperty('--artist-opening-ratio')
       window.removeEventListener('resize', align)
       hero.style.removeProperty('--artist-opening-lift')
     }

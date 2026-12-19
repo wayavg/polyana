@@ -4,7 +4,7 @@ import A_FilterResetButton from '../atoms/A_FilterResetButton.jsx'
 import '../../stylesheets/mobile-catalog-filters.css'
 
 const formatKind = kind => kind === 'Живопись' ? 'Картины' : kind
-const firstResult = toolbar => toolbar?.closest('.folio--catalog')?.querySelector('.folio-art, .folio-empty')
+const firstResult = toolbar => toolbar?.closest('.folio--catalog')?.querySelector('.folio-art, .empty-state')
 
 export default function O_MobileCatalogFilters({ kind, author, year, kinds, authors, years, hasFilters, onChange, onReset }) {
   const toolbarRef = useRef(null)

@@ -163,7 +163,7 @@
     overscroll-behavior: contain;
     transition: transform 180ms ease-out;
   }
-  .home-fixed-menu > .compact-menu[data-scroll-hidden='true']:not(:focus-within):not([data-open='true']) {
+  .home-fixed-menu > .compact-menu[data-scroll-hidden='true']:not(:has(:focus-visible)):not([data-open='true']) {
     transform: translateY(calc(-100% - 1px));
     pointer-events: none;
   }

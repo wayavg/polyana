@@ -106,14 +106,12 @@
 }
 .archive-crate__title {
   font: 400 var(--label-size)/.98 var(--font-heading-next);
-  letter-spacing: -.055em;
   overflow-wrap: anywhere;
 }
 .archive-crate__dates {
   border-top: 1px solid #b1aa9b;
   padding-top: 5px;
   font: 400 clamp(11px, .88vw, 15px)/1.17 var(--font-body);
-  letter-spacing: -.025em;
   text-wrap: pretty;
 }
 .archive-crate--parcel { margin-inline-end: 8%; --stock: #c6ad88; }
