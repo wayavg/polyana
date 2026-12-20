@@ -8,12 +8,14 @@ import P_ArtistPage from '../pages/P_ArtistPage.jsx'
 import P_EventsPage from '../pages/P_EventsPage.jsx'
 import P_EventPage from '../pages/P_EventPage.jsx'
 import P_AboutPage from '../pages/P_AboutPage.jsx'
+import P_DataPage from '../pages/P_DataPage.jsx'
 import P_TypographyPage from '../pages/P_TypographyPage.jsx'
 import P_GridPage from '../pages/P_GridPage.jsx'
 import P_ComponentsPage from '../pages/P_ComponentsPage.jsx'
 import P_NotFoundPage from '../pages/P_NotFoundPage.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { useRecordPageReturn } from './usePageReturn.js'
+import { paths } from './paths.js'
 
 function ArtworkRoute() {
   const { slug } = useParams()
@@ -48,6 +50,7 @@ export default function AppRouter() {
         <Route path="/events" element={<P_EventsPage />} />
         <Route path="/events/:slug" element={<P_EventPage />} />
         <Route path="/about" element={<P_AboutPage />} />
+        <Route path={paths.data} element={<P_DataPage />} />
         <Route path="/typography" element={<P_TypographyPage />} />
         <Route path="/grid" element={<P_GridPage />} />
         <Route path="/components" element={<P_ComponentsPage />} />

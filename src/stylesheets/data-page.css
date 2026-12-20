@@ -1,0 +1,22 @@
+.spatial-grid.data-page {
+  grid-template-rows: auto;
+  align-content: start;
+  min-block-size: min(100svh, 760px);
+  padding-block: clamp(120px, 17svh, 180px) clamp(56px, 12svh, 128px);
+  row-gap: clamp(28px, 5svh, 52px);
+}
+.data-page > * { grid-column: 2 / span 2; min-width: 0; }
+.data-page .data-page__title { font-size: clamp(54px, 6.6vw, var(--type-h1-size)); }
+.data-page .data-page__section { display: grid; gap: 12px; }
+.data-page .data-page__section-title { font-size: clamp(32px, 4.2vw, var(--type-h3-size)); line-height: .98; }
+.data-page__copy { max-inline-size: 58ch; }
+.data-page__link { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .spatial-grid.data-page {
+    grid-template-columns: var(--mobile-grid, repeat(3, minmax(0, 1fr)));
+    min-block-size: 0;
+    padding-inline: var(--mobile-inset, 16px);
+    padding-block-start: 104px;
+  }
+  .data-page > * { grid-column: 1 / -1; }
+}

@@ -5,7 +5,7 @@ import A_Typography from '../atoms/A_Typography.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { SPACE } from '../data/space.js'
-import { SECTION_LINKS } from '../router/paths.js'
+import { paths, SECTION_LINKS } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
 export default function O_HomeFooter({ feature = null }) {
@@ -44,6 +44,9 @@ export default function O_HomeFooter({ feature = null }) {
               </li>
             ))}
           </ul>
+          <A_Typography system="v2" variant="body-small" as={NavLink} to={paths.data} end className="home-footer__data-link">
+            о данных
+          </A_Typography>
         </nav>
       </div>
       <div className="home-footer__social">

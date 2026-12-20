@@ -53,6 +53,14 @@
   list-style: none;
 }
 .home-footer__nav a { display: inline-block; }
+.home-footer-screen .home-footer__data-link {
+  display: block;
+  inline-size: fit-content;
+  margin-block-start: 12px;
+  color: var(--color-text-muted-next);
+  text-decoration: none;
+}
+.home-footer-screen .home-footer__data-link:is(:hover, :focus-visible) { color: var(--color-body); }
 .home-footer__phone .walking-pictogram { block-size: 1em; }
 @media (min-width: 701px) and (max-width: 960px) {
   /* A narrow middle column leaves room for the number, not a trailing mark. */

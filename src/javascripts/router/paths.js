@@ -6,7 +6,8 @@ export const paths = {
   artist: (slug) => '/artists/' + encodeURIComponent(slug),
   events: '/events',
   event: (slug) => '/events/' + encodeURIComponent(slug),
-  about: '/about'
+  about: '/about',
+  data: '/data'
 }
 
 export const SECTION_LINKS = [
