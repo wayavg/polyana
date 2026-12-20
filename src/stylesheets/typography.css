@@ -102,6 +102,23 @@
 .editorial-link:hover { text-decoration: none; }
 .editorial-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
+/* Only the printed label changes; the pictogram keeps its own ink and motion. */
+:where(.editorial-link, .home-footer__social a) > .imprint-label {
+  text-decoration-thickness: max(1px, .06em);
+  text-underline-offset: .15em;
+}
+:is(.editorial-link, .home-footer__social a):is(:focus-visible, :active) > .imprint-label {
+  color: color-mix(in srgb, currentColor 77%, #777);
+  text-decoration-line: underline;
+}
+@media (hover: hover) {
+  :is(.editorial-link, .home-footer__social a):hover > .imprint-label {
+    color: color-mix(in srgb, currentColor 77%, #777);
+    text-decoration-line: underline;
+  }
+}
+
+
 .type-v2--body {
   font-size: var(--type-body-next-size);
   line-height: var(--type-body-next-line);
