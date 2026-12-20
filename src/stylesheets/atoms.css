@@ -164,9 +164,9 @@ textarea.a-input {
   font-weight: 700;
 }
 
-/* Keep the compact price label and use the shared ENTER reveal. */
+/* Keep the compact price label and shared CTA reveal, with a bare arrow. */
 .a-cta.a-button--price {
-  --cta-gap: calc(var(--space-unit) * 4);
+  --cta-gap: calc(var(--space-unit) * 8);
   padding: var(--artwork-price-padding-y) var(--artwork-price-padding-x);
   font: 400 16px/1 var(--font-body);
   text-transform: none;

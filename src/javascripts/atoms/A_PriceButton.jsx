@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router'
 import A_Typography from './A_Typography.jsx'
-import enterPictogram from '../../assets/images/cta-enter.svg'
+import priceArrow from '../../assets/images/price-arrow.svg'
 
 export default function A_PriceButton({ children, to, ...props }) {
   return (
@@ -12,7 +12,7 @@ export default function A_PriceButton({ children, to, ...props }) {
         </A_Typography>
       </span>
       <span className="a-cta__icon" aria-hidden="true">
-        <img src={enterPictogram} alt="" width={57} height={32} />
+        <img src={priceArrow} alt="" width={57} height={32} />
       </span>
     </Link>
   )
