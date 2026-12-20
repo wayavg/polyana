@@ -168,10 +168,10 @@
   .folio--catalog .folio-intro h1 {
     font-size: clamp(42px, 11.6vw, 70px);
   }
-  .folio--catalog .folio-intro__body > p:first-child {
-    font-size: 17px;
-    line-height: 1.18;
-  }
+  .folio--catalog .folio-rail { row-gap: 0; }
+  .folio--catalog.folio .folio-rail > .folio-art { margin-block-start: var(--mobile-space); }
+  .folio--catalog.folio .folio-rail > .folio-intro + .folio-art { margin-block-start: 40px; }
+  .folio--catalog.folio .folio-rail > .folio-intro { gap: 0; }
   .folio--catalog .folio-count {
     /* Keep result counts available to assistive technology without adding
        a second visual caption to the short catalogue introduction. */

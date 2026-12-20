@@ -84,12 +84,16 @@ export default function P_ArtworksPage() {
   const mobile = useSyncExternalStore(listenForMobile, isMobileCatalog)
   const [selected, setSelected] = useState(null)
   const close = useCallback(() => setSelected(null), [])
-  const results = filterCatalogArtworks(ARTWORKS, params)
+  // The public catalogue filters by kind and artist only. Old year links
+  // still open, without applying an invisible restriction.
+  const activeParams = new URLSearchParams(params)
+  activeParams.delete('year')
+  const results = filterCatalogArtworks(ARTWORKS, activeParams)
   const { placements, mobileNotes, trackCount, inkColumns } = buildCatalogTrack(results)
-  const hasFilters = fields.some(key => params.get(key))
+  const hasFilters = ['author', 'kind'].some(key => activeParams.get(key))
   const set = (key, value) => {
     if ((params.get(key) || '') === value) return
-    const p = new URLSearchParams(params)
+    const p = new URLSearchParams(activeParams)
     if (value) p.set(key, value)
     else p.delete(key)
     setParams(p, { replace: true })
@@ -102,12 +106,10 @@ export default function P_ArtworksPage() {
   const kind = params.get('kind') || ''
   const author = params.get('author') || ''
   const mobileKind = kind ? (kind.toLocaleLowerCase('ru').trim() === 'металл' ? 'Металл' : getArtworkKind({ category: kind })) : ''
-  const year = params.get('year') || ''
   const toolbar = mobile ? <O_MobileCatalogFilters
-    kind={mobileKind} author={author} year={year}
+    kind={mobileKind} author={author}
     kinds={includeActiveOption('kind', mobileKindOptions, mobileKind)}
     authors={includeActiveOption('author', options.author, author)}
-    years={includeActiveOption('year', options.year, year)}
     hasFilters={hasFilters} onChange={set} onReset={reset} />
     : <div className="catalog-toolbar" onFocus={revealCatalogChipOnFocus}>
     <div className="catalog-filters-desktop">
@@ -122,9 +124,9 @@ export default function P_ArtworksPage() {
     </div>
   </div>
   return <>
-    <T_ExhibitionLayout horizontal wheelAcrossLayout catalogHandwriting title="Работы" className={results.length ? 'folio--catalog' : 'folio--catalog folio--catalog-empty'} resetKey={params.toString()}
+    <T_ExhibitionLayout mobileFooter horizontal wheelAcrossLayout catalogHandwriting title="Работы" className={results.length ? 'folio--catalog' : 'folio--catalog folio--catalog-empty'} resetKey={params.toString()}
       style={{ '--catalog-track-count': trackCount }} toolbar={toolbar}>
-      {results.length > 0 && <Intro kicker="Каталог произведений" title="работы" lead="Живопись, графика и объекты художников «Поляны». Выберите, с чего начать.">
+      {results.length > 0 && <Intro kicker="Каталог произведений" title="работы">
         <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span></div>
       </Intro>}
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}

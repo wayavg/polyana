@@ -40,7 +40,7 @@ function ArtistWork({ work, artist, revealed, onReveal, onDismiss }) {
 
 export default function P_ArtistsPage() {
   const [revealed, setRevealed] = useState(null)
-  return <T_ExhibitionLayout horizontal wheelAcrossLayout title="Художники" className="folio--artists">
+  return <T_ExhibitionLayout mobileFooter horizontal wheelAcrossLayout title="Художники" className="folio--artists">
     <section className="artists-hero spatial-grid" aria-labelledby="artists-title">
       <div className="home-notes artists-hero__note-layer" aria-hidden="true">
         <p className="artists-hero__note" data-mobile-edge="right">Каждый художник приходит со своим материалом, опытом и способом видеть. Встречаясь, эти практики не становятся одинаковыми.</p>

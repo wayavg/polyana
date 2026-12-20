@@ -6,7 +6,7 @@ import '../../stylesheets/mobile-catalog-filters.css'
 const formatKind = kind => kind === 'Живопись' ? 'Картины' : kind
 const firstResult = toolbar => toolbar?.closest('.folio--catalog')?.querySelector('.folio-art, .empty-state')
 
-export default function O_MobileCatalogFilters({ kind, author, year, kinds, authors, years, hasFilters, onChange, onReset }) {
+export default function O_MobileCatalogFilters({ kind, author, kinds, authors, hasFilters, onChange, onReset }) {
   const toolbarRef = useRef(null)
   const returnToResults = useRef(false)
 
@@ -37,21 +37,13 @@ export default function O_MobileCatalogFilters({ kind, author, year, kinds, auth
     // the catalogue, bring the new first result below the fixed toolbar.
     const dest = window.scrollY + leading.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom - 16
     window.scrollTo(0, Math.max(0, dest))
-  }, [kind, author, year])
+  }, [kind, author])
 
   return <div ref={toolbarRef} className="mobile-catalog-filters" role="group" aria-label="Фильтры каталога">
     <SwipeChips label="Вид работы и материал" allLabel="Все виды" items={kinds} value={kind}
       onChange={value => change('kind', kind, value)} format={formatKind} />
     <SwipeChips label="Художник" allLabel="Все художники" items={authors} value={author}
       onChange={value => change('author', author, value)} />
-    <div className="mobile-catalog-filters__meta">
-      <label className="mobile-catalog-filters__year">Год
-        <select aria-label="Год" value={year} onChange={event => change('year', year, event.target.value)}>
-          <option value="">Все</option>
-          {years.map(value => <option key={value} value={value}>{value}</option>)}
-        </select>
-      </label>
-      {hasFilters && <A_FilterResetButton className="mobile-catalog-filters__reset" onClick={reset} />}
-    </div>
+    {hasFilters && <A_FilterResetButton className="mobile-catalog-filters__reset" onClick={reset} />}
   </div>
 }

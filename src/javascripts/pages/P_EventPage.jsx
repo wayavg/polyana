@@ -18,7 +18,7 @@ export default function P_EventPage() {
   const people = [e.artistId, ...(e.participantIds || [])].map(id => ARTISTS.find(a => a.id === id)).filter(Boolean)
   const index = PROGRAMME.indexOf(e)
   const next = PROGRAMME[(index+1)%PROGRAMME.length]
-  return <T_ExhibitionLayout horizontal title={e.title} section="События" resetKey={e.id} className="folio--event-legacy">
+  return <T_ExhibitionLayout mobileFooter horizontal title={e.title} section="События" resetKey={e.id} className="folio--event-legacy">
     <Intro kicker={e.type} title={e.title} lead={e.description}><p className="folio-small">{programmeLabel(e)}<br/>{e.dates}</p>
       <Signpost to={paths.events}>все события</Signpost></Intro>
     {e.image && <figure className="folio-leaf event-image"><img src={e.image} alt={e.imageAlt || e.title}/><figcaption>{e.title} · вид экспозиции</figcaption></figure>}

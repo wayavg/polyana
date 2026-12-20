@@ -194,3 +194,9 @@
     padding-inline: 16px;
   }
 }
+
+.folio-mobile-footer { display: none; }
+@media (max-width: 700px) {
+  .folio-mobile-footer { display: block; padding-block-start: clamp(64px, 14svh, 120px); }
+  .folio-mobile-footer > .home-footer-screen { padding-inline: var(--mobile-inset, 16px); }
+}

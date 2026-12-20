@@ -37,7 +37,7 @@
 .folio--event-edition h3.event-edition__heading { font-size: clamp(23px, min(3vw, 5svh), var(--type-h3-size)); }
 .folio--event-edition .event-edition__person h3 { text-transform: none; }
 .event-edition__copy { max-inline-size: 42ch; }
-.folio--event-edition h2.event-edition__heading { --type-outline: var(--text-outline-strong); }
+.folio--event-edition h2.event-edition__heading { -webkit-text-stroke: calc(var(--type-h2-outline) * 2) var(--type-outline-color, currentColor); }
 .folio--event-edition .event-edition__person .event-edition__copy { font-size: 16px; }
 :is(.event-edition__lead, .event-edition__essay-text > .event-edition__copy) {
   text-align: justify;
@@ -93,7 +93,7 @@
     object-position: left center;
   }
   .event-edition__work--2 { grid-area: 2 / 4 / 5 / 5; align-self: start; }
-  .event-edition__work--3 { grid-area: 1 / 2 / 4 / 4; align-self: start; margin-block-start: calc(-1 * var(--grid-margin-y)); --work-limit: 49svh; }
+  .event-edition__work--3 { grid-area: 1 / 2 / 4 / 4; align-self: start; transform: translateY(calc(-1 * var(--grid-margin-y))); --work-limit: 49svh; }
   .event-edition__work--4 { grid-area: 2 / 4 / 5 / 5; align-self: end; }
   .event-edition__about-content {
     grid-area: 2 / 2 / 5 / 5;

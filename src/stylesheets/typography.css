@@ -38,6 +38,16 @@
     filter: url(#polyana-heading-imprint);
     text-shadow: .35px .45px .65px rgba(14, 14, 14, .44);
   }
+  /* A lighter impression for small print; don't roughen pictograms, controls or decorative layers. */
+  :where(p, dt, dd, figcaption, .type-v2--body, .type-v2--body-small, .type-v2--accent-caption,
+    .type-v2--artwork-title, .type-v2--artwork-author, .type-v2--menu-link):not(:where(
+    .home-notes *, .home-footer__brand, .type-v2--h1, .type-v2--h2, .type-v2--h3, :has(p, svg, img, input, button, select))) {
+    filter: url(#polyana-type-imprint);
+    text-shadow: .12px .17px .26px color-mix(in srgb, currentColor 28%, transparent);
+  }
+  :where(.editorial-link, .a-cta__label, .type-v2--footer-link) {
+    text-shadow: .16px .2px .3px color-mix(in srgb, currentColor 36%, transparent);
+  }
 }
 
 /* All headings in the new visual system are lowercase. */

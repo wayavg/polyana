@@ -6,6 +6,7 @@ import M_EventCard from '../molecules/M_EventCard.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
+import { programmeLabel } from '../data/programme.js'
 import { SPACE } from '../data/space.js'
 import formatRussianText from '../utils/formatRussianText.js'
 import { ARTWORKS } from '../data/artworks.js'
@@ -95,7 +96,7 @@ export default function P_NonPlacesPage({ exhibition }) {
     <T_ExhibitionLayout title={exhibition.title} horizontal wheelAcrossLayout showTopline={false} className="folio--event-edition">
       <Spread name="hero" label="non-places-title" index={0}>
         <M_EventCard event={exhibition} artist={{ name: 'Анна Гончарова' }}
-          className="event-edition__hero-card" statusLabel={null} headingAs="h1" headingId="non-places-title"
+          className="event-edition__hero-card" statusLabel={programmeLabel(exhibition)} headingAs="h1" headingId="non-places-title"
           linkLabel="NON-PLACES: перейти к разделу «о выставке»" onClick={event => jumpToSpread(event, 'non-places-about')} />
         <header className="event-edition__intro">
           <Head>посещение</Head>

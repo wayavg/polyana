@@ -6,18 +6,21 @@
     --mobile-catalog-filter-row: 44px;
     --mobile-catalog-filter-gap: 4px;
     --mobile-catalog-filter-pad: 6px;
-    --mobile-catalog-filter-height: calc(var(--mobile-catalog-filter-rows, 3) * var(--mobile-catalog-filter-row) +
-      (var(--mobile-catalog-filter-rows, 3) - 1) * var(--mobile-catalog-filter-gap) + 2 * var(--mobile-catalog-filter-pad) + 1px);
+    --mobile-catalog-filter-height: calc(2 * var(--mobile-catalog-filter-row) +
+      (2 - 1) * var(--mobile-catalog-filter-gap) + 2 * var(--mobile-catalog-filter-pad) + 1px);
   }
 
   .folio--catalog .home-fixed-menu > .mobile-catalog-filters {
     position: absolute;
-    inset: var(--mobile-catalog-menu-slot) 0 auto;
+    inset-inline: 0;
+    inset-block-start: 100%;
     /* O_Menu has z-index 4 and still covers this toolbar when expanded. */
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--mobile-catalog-filter-gap);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(2, var(--mobile-catalog-filter-row));
+    transition: inset-block-start 180ms ease-out;
+    row-gap: var(--mobile-catalog-filter-gap);
     padding-block: var(--mobile-catalog-filter-pad);
     border-block-end: 1px solid #d5d4ce;
     background: var(--paper);
@@ -25,11 +28,21 @@
     pointer-events: auto;
   }
 
+  /* Menu and filters share a fixed wrapper. Reclaim its first row on
+     downward scroll; keep it available while the menu is open or focused. */
+  .folio--catalog .home-fixed-menu > .compact-menu[data-scroll-hidden='true']:not([data-open='true']):not(:has(:focus-visible)) ~ .mobile-catalog-filters {
+    inset-block-start: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .folio--catalog .home-fixed-menu > .mobile-catalog-filters { transition: none; }
+  }
+
   .folio--catalog .folio-rail {
     padding-block-start: calc(var(--mobile-catalog-menu-slot) + var(--mobile-catalog-filter-height) + 24px);
   }
 
   .mobile-catalog-filters__rail {
+    grid-column: 1;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -71,32 +84,10 @@
     outline-color: #fff;
   }
 
-  .mobile-catalog-filters__meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-block-size: var(--mobile-catalog-filter-row);
-    padding-inline: var(--mobile-inset, 16px);
-    font: 500 16px/1.1 var(--font-body);
-  }
-
-  .mobile-catalog-filters__year {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .folio--catalog .mobile-catalog-filters__year select {
-    min-block-size: 44px;
-    border: 1px solid #8e8d88;
-    border-radius: 0;
-    padding: 4px;
-    background: var(--paper);
-    color: inherit;
-  }
-
   .folio--catalog .mobile-catalog-filters__reset {
+    grid-area: 1 / 2 / span 2 / 3;
+    align-self: center;
+    margin-inline-end: var(--mobile-inset, 16px);
     display: inline-grid;
     place-items: center;
     inline-size: 44px;
