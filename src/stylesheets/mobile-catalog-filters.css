@@ -17,15 +17,20 @@
     /* O_Menu has z-index 4 and still covers this toolbar when expanded. */
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(2, var(--mobile-catalog-filter-row));
     transition: inset-block-start 180ms ease-out;
-    row-gap: var(--mobile-catalog-filter-gap);
+    gap: var(--mobile-catalog-filter-gap) 8px;
     padding-block: var(--mobile-catalog-filter-pad);
+    padding-inline: var(--mobile-inset, 16px);
     border-block-end: 1px solid #d5d4ce;
     background: var(--paper);
     color: var(--ink);
     pointer-events: auto;
+  }
+
+  .folio--catalog .home-fixed-menu > .mobile-catalog-filters:has(> .mobile-catalog-filters__reset) {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   /* Menu and filters share a fixed wrapper. Reclaim its first row on
@@ -41,53 +46,43 @@
     padding-block-start: calc(var(--mobile-catalog-menu-slot) + var(--mobile-catalog-filter-height) + 24px);
   }
 
-  .mobile-catalog-filters__rail {
+  .mobile-catalog-filters__field {
     grid-column: 1;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    block-size: var(--mobile-catalog-filter-row);
+    position: relative;
     min-inline-size: 0;
-    padding-inline: var(--mobile-inset, 16px);
-    overflow: auto hidden;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
   }
 
-  .mobile-catalog-filters__rail::-webkit-scrollbar { display: none; }
-
-  .folio--catalog .mobile-catalog-filters__chip {
-    flex: none;
-    min-block-size: 44px;
+  .mobile-catalog-filters__field select {
+    display: block;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 100%;
     border: 1px solid #8e8d88;
     border-radius: 0;
-    padding: 5px 12px;
+    padding-inline: 12px 40px;
     background: transparent;
     color: inherit;
-    white-space: nowrap;
     font: 500 16px/1.1 var(--font-body);
+    text-overflow: ellipsis;
     cursor: pointer;
   }
 
-  .folio--catalog .mobile-catalog-filters__chip[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: #fff;
+  .mobile-catalog-filters__chevron {
+    position: absolute;
+    inset-inline-end: 12px;
+    inset-block: 0;
+    margin-block: auto;
+    pointer-events: none;
   }
 
-  .folio--catalog .mobile-catalog-filters__chip:focus-visible {
+  .mobile-catalog-filters__field select:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: -2px;
-  }
-
-  .folio--catalog .mobile-catalog-filters__chip[aria-pressed='true']:focus-visible {
-    outline-color: #fff;
   }
 
   .folio--catalog .mobile-catalog-filters__reset {
     grid-area: 1 / 2 / span 2 / 3;
     align-self: center;
-    margin-inline-end: var(--mobile-inset, 16px);
     display: inline-grid;
     place-items: center;
     inline-size: 44px;

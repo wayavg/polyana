@@ -1,12 +1,13 @@
-import React, { useSyncExternalStore } from 'react'
+import React, { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router'
 import T_ExhibitionLayout, { Intro } from '../templates/T_ExhibitionLayout.jsx'
 import A_FilterResetButton from '../atoms/A_FilterResetButton.jsx'
-import { CatalogChipGroup, revealCatalogChipOnFocus } from '../molecules/M_FilterChipGroups.jsx'
+import { CatalogChipGroup } from '../molecules/M_FilterChipGroups.jsx'
 import M_EmptyState from '../molecules/M_EmptyState.jsx'
 import { paths } from '../router/paths.js'
 import M_EditorialArt from '../molecules/M_EditorialArt.jsx'
 import O_MobileCatalogFilters from '../organisms/O_MobileCatalogFilters.jsx'
+import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_CatalogInk, { findCatalogInkColumns } from '../organisms/O_CatalogInk.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { filterCatalogArtworks, getCatalogFilterOptions, getDesktopCatalogKindOptions, getArtworkKind } from '../data/catalogFilters.js'
@@ -81,6 +82,26 @@ function buildCatalogTrack(works) {
 export default function P_ArtworksPage() {
   const [params, setParams] = useSearchParams()
   const mobile = useSyncExternalStore(listenForMobile, isMobileCatalog)
+  const desktopToolbarRef = useRef(null)
+  useLayoutEffect(() => {
+    const toolbar = desktopToolbarRef.current
+    const layout = toolbar?.closest('.folio--catalog')
+    if (!toolbar || !layout) return
+    const property = '--catalog-toolbar-block-size'
+    const reserveToolbar = () => {
+      const bottom = toolbar.getBoundingClientRect().bottom
+      layout.style.setProperty(property, Math.ceil(bottom) + 'px')
+    }
+    reserveToolbar()
+    const observer = new ResizeObserver(reserveToolbar)
+    observer.observe(toolbar)
+    window.addEventListener('resize', reserveToolbar)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', reserveToolbar)
+      layout.style.removeProperty(property)
+    }
+  }, [mobile])
   // The public catalogue filters by kind and artist only. Old year links
   // still open, without applying an invisible restriction.
   const activeParams = new URLSearchParams(params)
@@ -108,7 +129,7 @@ export default function P_ArtworksPage() {
     kinds={includeActiveOption('kind', mobileKindOptions, mobileKind)}
     authors={includeActiveOption('author', options.author, author)}
     hasFilters={hasFilters} onChange={set} onReset={reset} />
-    : <div className="catalog-toolbar" onFocus={revealCatalogChipOnFocus}>
+    : <div ref={desktopToolbarRef} className="catalog-toolbar">
     <div className="catalog-filters-desktop">
       <CatalogChipGroup label="Вид работы" allLabel="Все"
         items={includeActiveOption('kind', desktopKindOptions, kind)} value={kind}
@@ -121,8 +142,8 @@ export default function P_ArtworksPage() {
     </div>
   </div>
   return <>
-    <T_ExhibitionLayout mobileFooter horizontal wheelAcrossLayout catalogHandwriting title="Работы" className={results.length ? 'folio--catalog' : 'folio--catalog folio--catalog-empty'} resetKey={params.toString()}
-      style={{ '--catalog-track-count': trackCount }} toolbar={toolbar}>
+    <T_ExhibitionLayout mobileFooter={mobile} horizontal wheelAcrossLayout catalogHandwriting title="Работы" className={results.length ? 'folio--catalog' : 'folio--catalog folio--catalog-empty'} resetKey={params.toString()}
+      style={{ '--catalog-content-tracks': trackCount }} toolbar={toolbar}>
       {results.length > 0 && <Intro kicker="Каталог произведений" title="работы">
         <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span></div>
       </Intro>}
@@ -133,6 +154,7 @@ export default function P_ArtworksPage() {
       {!results.length && <M_EmptyState title="Работ не найдено" to={paths.works} action="Показать все работы">
         Попробуйте выбрать другой вид работы или художника.
       </M_EmptyState>}
+      {!mobile && <O_HomeFooter />}
     </T_ExhibitionLayout>
 
   </>

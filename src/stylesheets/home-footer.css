@@ -61,10 +61,10 @@
   text-decoration: none;
 }
 .home-footer-screen .home-footer__data-link:is(:hover, :focus-visible) { color: var(--color-body); }
-.home-footer__phone .walking-pictogram { block-size: 1em; }
+.home-footer__contact-link .walking-pictogram { block-size: 1em; }
 @media (min-width: 701px) and (max-width: 960px) {
-  /* A narrow middle column leaves room for the number, not a trailing mark. */
-  .home-footer__phone .walking-pictogram { display: none; }
+  /* A narrow middle column leaves room for the contact text, not a trailing mark. */
+  .home-footer__contact-link .walking-pictogram { display: none; }
 }
 .home-footer__social {
   grid-column: 3 / -1;
