@@ -13,11 +13,23 @@ export default function useHomeLoop() {
     const viewport = ref.current
     if (!viewport) return
     const media = window.matchMedia('(min-width: 701px)')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     let screens = []
     let width = 0
     let start = 0
     let enabled = false
     let rebasing = false
+    let returnMotion = null
+    const scrollKeys = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab', 'Escape'])
+    const stopReturn = () => {
+      if (!returnMotion) return
+      cancelAnimationFrame(returnMotion.frame)
+      returnMotion = null
+    }
+    const onPointerIntent = event => {
+      if (!event.target.closest?.('.compact-menu__brand')) stopReturn()
+    }
+    const onScrollKey = event => { if (scrollKeys.has(event.key)) stopReturn() }
     const anchor = () => Math.floor((screens.length - 1) / 2)
     const hasDialog = () => Boolean(document.querySelector('.purchase-overlay'))
     const collect = () => Array.from(viewport.children).filter(node => node.classList.contains('horizontal-screen'))
@@ -49,6 +61,8 @@ export default function useHomeLoop() {
     function resize() {
       const next = collect()
       const nextWidth = viewport.clientWidth
+      if (returnMotion && (returnMotion.viewportWidth !== nextWidth || returnMotion.desktop !== media.matches ||
+          next.length !== screens.length || next.some((screen, index) => screen !== screens[index]))) stopReturn()
       if (!media.matches || next.length < 3 || !nextWidth) {
         screens.forEach(screen => screen.style.removeProperty('order'))
         next.forEach(screen => screen.style.removeProperty('order'))
@@ -96,9 +110,7 @@ export default function useHomeLoop() {
       position(viewport.scrollLeft + delta * unit)
     }
 
-    resetRef.current = (focusHeading) => {
-      resize()
-      const heroIndex = screens.findIndex(screen => screen.classList.contains('home-hero'))
+    function alignHero(heroIndex, focusHeading) {
       if (enabled && heroIndex !== -1) {
         // scrollLeft=0 is an arbitrary screen in the loop. Recenter the
         // real hero in the same frame so a wheel event can't see a stale order.
@@ -118,6 +130,56 @@ export default function useHomeLoop() {
       if (focusHeading) screens[heroIndex]?.querySelector('#home-hero-title')?.focus({ preventScroll: true })
     }
 
+    resetRef.current = focusHeading => {
+      resize()
+      if (hasDialog()) return
+      if (returnMotion) {
+        returnMotion.focusHeading ||= focusHeading
+        return
+      }
+      const heroIndex = screens.findIndex(screen => screen.classList.contains('home-hero'))
+      const count = screens.length
+      const horizontal = enabled && heroIndex >= 0
+      const from = horizontal ? start + viewport.scrollLeft / width : 0
+      // The shortest distance lives in logical screens, independent of CSS order.
+      const turns = horizontal ? mod(heroIndex - from + count / 2, count) - count / 2 : 0
+      const pageTop = window.scrollY
+      const railTop = horizontal ? viewport.scrollTop : 0
+      if (reduced.matches || Math.max(Math.abs(turns * width), pageTop, railTop) < 1) {
+        alignHero(heroIndex, focusHeading)
+        return
+      }
+      const duration = horizontal ? Math.min(720, 300 + Math.abs(turns) * 85) : Math.min(760, 340 + pageTop * .075)
+      const started = performance.now()
+      const motion = { frame: 0, heroIndex, focusHeading, viewportWidth: viewport.clientWidth, desktop: media.matches }
+      returnMotion = motion
+      const tick = now => {
+        if (returnMotion !== motion) return
+        if (hasDialog()) { stopReturn(); return }
+        const t = Math.max(0, Math.min(1, (now - started) / duration))
+        if (t >= 1) {
+          returnMotion = null
+          alignHero(heroIndex, motion.focusHeading)
+          return
+        }
+        const ease = t * t * (3 - 2 * t)
+        if (horizontal) {
+          position(mod(from + turns * ease - start, count) * width)
+          if (railTop) viewport.scrollTop = railTop * (1 - ease)
+        }
+        if (pageTop) window.scrollTo({ left: 0, top: pageTop * (1 - ease), behavior: 'instant' })
+        motion.frame = requestAnimationFrame(tick)
+      }
+      motion.frame = requestAnimationFrame(tick)
+    }
+
+    const onMotionChange = () => {
+      if (!returnMotion || !reduced.matches) return
+      const { heroIndex, focusHeading } = returnMotion
+      stopReturn()
+      alignHero(heroIndex, focusHeading)
+    }
+
     resize()
     const observer = new ResizeObserver(resize)
     observer.observe(viewport)
@@ -126,9 +188,18 @@ export default function useHomeLoop() {
     media.addEventListener('change', resize)
     viewport.addEventListener('scroll', onScroll, { passive: true })
     viewport.addEventListener('wheel', onWheel, { passive: false })
+    reduced.addEventListener('change', onMotionChange)
+    window.addEventListener('wheel', stopReturn, { passive: true, capture: true })
+    window.addEventListener('pointerdown', onPointerIntent, { passive: true, capture: true })
+    window.addEventListener('keydown', onScrollKey, true)
 
     return () => {
       resetRef.current = null
+      stopReturn()
+      reduced.removeEventListener('change', onMotionChange)
+      window.removeEventListener('wheel', stopReturn, true)
+      window.removeEventListener('pointerdown', onPointerIntent, true)
+      window.removeEventListener('keydown', onScrollKey, true)
       observer.disconnect()
       mutation.disconnect()
       media.removeEventListener('change', resize)
