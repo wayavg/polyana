@@ -104,3 +104,9 @@
     outline-offset: -2px;
   }
 }
+
+@media (max-width: 700px) {
+  .folio--catalog .home-fixed-menu:has(> .compact-menu__back:focus-visible) > .mobile-catalog-filters {
+    inset-block-start: 100%;
+  }
+}

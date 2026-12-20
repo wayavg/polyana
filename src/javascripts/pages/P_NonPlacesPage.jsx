@@ -1,11 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import M_EventCard from '../molecules/M_EventCard.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
-import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { programmeLabel } from '../data/programme.js'
 import { SPACE } from '../data/space.js'
 import formatRussianText from '../utils/formatRussianText.js'
@@ -86,11 +85,10 @@ function Photo({ src, alt, label, className = '' }) {
 }
 
 export default function P_NonPlacesPage({ exhibition }) {
-  const [selected, setSelected] = useState(null)
   const artistPath = paths.artist(exhibition.artistId)
   const artworkCards = (works, start) => works.map((work, i) =>
     <M_ArtworkCard key={work.id} className={'event-edition__work event-edition__work--' + (i + start)} artwork={work}
-      artworkHref={paths.artwork(work.id)} onPurchase={setSelected} />)
+      artworkHref={paths.artwork(work.id)} showPrice />)
 
   return <>
     <T_ExhibitionLayout title={exhibition.title} horizontal wheelAcrossLayout showTopline={false} className="folio--event-edition">
@@ -184,6 +182,6 @@ export default function P_NonPlacesPage({ exhibition }) {
       </Spread>
       <O_HomeFooter />
     </T_ExhibitionLayout>
-    <O_PurchaseDialog artwork={selected} isOpen={Boolean(selected)} onClose={() => setSelected(null)} />
+
   </>
 }

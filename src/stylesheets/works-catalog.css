@@ -183,3 +183,14 @@
     white-space: nowrap;
   }
 }
+
+@media (min-width: 701px) {
+  .folio--catalog .home-fixed-menu[data-has-back='true'] > .catalog-toolbar {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-inline-size: 0;
+    margin-block-start: calc(-1 * var(--grid-margin-y));
+    margin-inline-start: clamp(16px, 3.75vw, 64px);
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
@@ -7,7 +7,6 @@ import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import { ExhibitionArchiveRacks } from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
-import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 import { ARTISTS } from '../data/artists.js'
@@ -98,8 +97,6 @@ function TeamStory({ member, feature = false }) {
 
 export default function P_AboutPage() {
   const { hash } = useLocation()
-  const [selectedArtwork, setSelectedArtwork] = useState(null)
-  const closePurchase = useCallback(() => setSelectedArtwork(null), [])
   useEffect(() => {
     const id = hash.slice(1)
     if (!ANCHORS.includes(id)) return
@@ -149,13 +146,12 @@ export default function P_AboutPage() {
             <AboutLink to={paths.artists}>познакомиться с художниками</AboutLink>
           </div>
           {practices.map(work => <M_ArtworkCard key={work.id} artwork={work} artworkHref={paths.artwork(work.id)}
-            onPurchase={setSelectedArtwork}
+            showPrice
             className={work.id === 'transition'
               ? 'home-artwork about-practices__artwork--transition'
               : 'home-works__card about-practices__artwork--vase'} />)}
         </div>
         <Ink placement="about-ink--practices">{['приблизиться, чтобы увидеть материал. отойти, чтобы увидеть работу.', 'сбоку заметно то, чего не видно в упор.', 'металл, краска и керамика по-разному держат след руки.']}</Ink>
-        {selectedArtwork && <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closePurchase} />}
       </section>
 
       <section className="about-grid about-spread about-team" aria-labelledby="about-team">

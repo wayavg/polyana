@@ -13,6 +13,7 @@ import P_GridPage from '../pages/P_GridPage.jsx'
 import P_ComponentsPage from '../pages/P_ComponentsPage.jsx'
 import P_NotFoundPage from '../pages/P_NotFoundPage.jsx'
 import { ARTWORKS } from '../data/artworks.js'
+import { useRecordPageReturn } from './usePageReturn.js'
 
 function ArtworkRoute() {
   const { slug } = useParams()
@@ -24,7 +25,8 @@ function ArtworkRoute() {
   return <P_ArtworkPage key={slug} artwork={artwork} relatedArtworks={relatedArtworks} />
 }
 
-function ScrollToTop() {
+function RouteEffects() {
+  useRecordPageReturn()
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -36,7 +38,7 @@ export default function AppRouter() {
   return (
     <HashRouter>
       <div className="site-ruling" data-site-ruling aria-hidden="true" />
-      <ScrollToTop />
+      <RouteEffects />
       <Routes>
         <Route path="/" element={<P_HomePage />} />
         <Route path="/works" element={<P_ArtworksPage />} />

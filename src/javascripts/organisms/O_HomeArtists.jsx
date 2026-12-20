@@ -1,9 +1,8 @@
-import React, { useCallback, useState } from 'react'
+import React from 'react'
 import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_ArtistCard from '../molecules/M_ArtistCard.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
-import O_PurchaseDialog from './O_PurchaseDialog.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { ARTISTS } from '../data/artists.js'
 import { ARTWORKS } from '../data/artworks.js'
@@ -26,8 +25,6 @@ function findFeaturedArtwork(id, slug) {
 }
 
 export default function O_HomeArtists() {
-  const [selectedArtwork, setSelectedArtwork] = useState(null)
-  const closeDialog = useCallback(() => setSelectedArtwork(null), [])
 
   return SCREENS.map(({ id, slug, layout, neighbour }, index) => {
     const artist = ARTISTS.find(item => item.id === id)
@@ -40,7 +37,7 @@ export default function O_HomeArtists() {
         {artwork && (
           <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)}
             className={'home-artists__work home-artists__work--' + layout}
-            onPurchase={setSelectedArtwork} />
+            showPrice />
         )}
       </>
     )
@@ -62,11 +59,9 @@ export default function O_HomeArtists() {
         {adjacentArtwork && (
           <M_ArtworkCard artwork={adjacentArtwork} artworkHref={paths.artwork(adjacentArtwork.id)}
             className="home-artists__work home-artists__work--neighbour"
-            onPurchase={setSelectedArtwork} />
+            showPrice />
         )}
-        {selectedArtwork && (selectedArtwork === artwork || selectedArtwork === adjacentArtwork) && (
-          <O_PurchaseDialog artwork={selectedArtwork} isOpen onClose={closeDialog} />
-        )}
+
       </T_HorizontalLayout>
     )
   })

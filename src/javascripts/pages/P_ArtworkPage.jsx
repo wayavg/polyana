@@ -158,17 +158,18 @@ function WorkMasthead({ work, author, heading }) {
 function WorkPlate({ work, alt }) {
   const dialog = useRef(null)
   const open = () => { if (dialog.current && !dialog.current.open) dialog.current.showModal() }
-  if (!work.image) return null
+  const image = work.detailImage || work.image
+  if (!image) return null
   return <figure className="work-edition__plate">
     <button className="work-edition__enlarge" type="button" aria-label={'Увеличить изображение: ' + work.title} onClick={open}>
-      <img className="work-edition__original" src={work.image} alt={alt} fetchPriority="high" decoding="async" />
+      <img className="work-edition__original" src={image} alt={alt} fetchPriority="high" decoding="async" />
     </button>
     <dialog ref={dialog} className="work-zoom" aria-label={'Изображение: ' + work.title}
       onClick={event => { if (event.target === event.currentTarget) dialog.current.close() }}>
       <button type="button" className="work-zoom__close" aria-label="Закрыть просмотр" onClick={() => dialog.current.close()}>
         <img src={exitPictogram} alt="" width={82} height={42} />
       </button>
-      <div className="work-zoom__image"><img src={work.image} alt={alt} loading="lazy" decoding="async" /></div>
+      <div className="work-zoom__image"><img src={image} alt={alt} loading="lazy" decoding="async" /></div>
     </dialog>
   </figure>
 }
@@ -263,7 +264,7 @@ export default function P_ArtworkPage({ artwork, relatedArtworks = [] }) {
           <PaperHeading>другие работы</PaperHeading>
           <div className="work-edition__works">
             {nearby.map(item => <M_ArtworkCard key={item.id} artwork={item}
-              artworkHref={paths.artwork(item.id)} onPurchase={setSelected} />)}
+              artworkHref={paths.artwork(item.id)} showPrice />)}
           </div>
           <MarginNote spread={3} placement="related" extra={margins?.related} />
         </section>}

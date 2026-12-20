@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
@@ -9,7 +9,6 @@ import M_EventCard from '../molecules/M_EventCard.jsx'
 import M_EventFooterArtwork from '../molecules/M_EventFooterArtwork.jsx'
 import { ExhibitionArchiveRacks } from '../organisms/O_ExhibitionArchive.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
-import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { ARTISTS } from '../data/artists.js'
 import { getArtistPortfolioCover } from '../data/artistCatalogue.js'
 import { ARTWORKS } from '../data/artworks.js'
@@ -71,13 +70,13 @@ function ArtistCv({ groups }) {
   </section>
 }
 
-function WorksSpread({ works, onSelect, note }) {
+function WorksSpread({ works, note }) {
   if (!works.length) return null
   return <section className="artist-grid artist-edition__works">
     <Heading>избранные работы</Heading>
     <div className="artist-edition__plates">
       {works.map(work => <M_ArtworkCard key={work.id} artwork={work} artworkHref={paths.artwork(work.id)}
-        onPurchase={onSelect} className={work.id === 'ilya-portfolio' ? 'artist-edition__plate--grains' : undefined} />)}
+        showPrice className={work.id === 'ilya-portfolio' ? 'artist-edition__plate--grains' : undefined} />)}
     </div>
     <Marginalia words={note} place="centre" />
   </section>
@@ -152,9 +151,7 @@ const FOOTER_WORK_BY_ARTIST = {
 }
 
 function ArtistSheet({ artist }) {
-  const [selected, setSelected] = useState(null)
   const heroRef = useRef(null)
-  const close = useCallback(() => setSelected(null), [])
   const profile = artist.editorial || {}
   const notes = artist.id === 'ilya-shalashov' ? ILYA_NOTES : { ...NOTES, ...profile.notes }
   const team = ABOUT_TEAM.find(person => person.artist === artist.id)
@@ -184,7 +181,7 @@ function ArtistSheet({ artist }) {
           {plate && <div className="artist-edition__feature artist-edition__feature--opening">
             <M_ArtworkCard artwork={plate}
               artworkHref={portfolioCover ? undefined : paths.artwork(plate.id)}
-              onPurchase={portfolioCover ? undefined : setSelected} />
+              showPrice={!portfolioCover} />
             {profile.heroCaption && <div className="artist-edition__plate-note"><Copy value={profile.heroCaption} /></div>}
           </div>}
           <Marginalia words={notes.hero} />
@@ -200,7 +197,7 @@ function ArtistSheet({ artist }) {
         </section>}
 
         <ArtistCv groups={profile.cv} />
-        <WorksSpread works={selectedWorks} onSelect={setSelected} note={notes.works} />
+        <WorksSpread works={selectedWorks} note={notes.works} />
         {profile.polyana && <section className="artist-grid artist-edition__connection">
           <Heading>связь с «поляной»</Heading>
           <div className="artist-edition__connection-copy">
@@ -216,7 +213,7 @@ function ArtistSheet({ artist }) {
         </nav>
       </article>
     </T_ExhibitionLayout>
-    <O_PurchaseDialog artwork={selected} isOpen={Boolean(selected)} onClose={close} />
+
   </>
 }
 

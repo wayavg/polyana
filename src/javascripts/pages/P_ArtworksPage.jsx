@@ -1,4 +1,4 @@
-import React, { useCallback, useState, useSyncExternalStore } from 'react'
+import React, { useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router'
 import T_ExhibitionLayout, { Intro } from '../templates/T_ExhibitionLayout.jsx'
 import A_FilterResetButton from '../atoms/A_FilterResetButton.jsx'
@@ -6,7 +6,6 @@ import { CatalogChipGroup, revealCatalogChipOnFocus } from '../molecules/M_Filte
 import M_EmptyState from '../molecules/M_EmptyState.jsx'
 import { paths } from '../router/paths.js'
 import M_EditorialArt from '../molecules/M_EditorialArt.jsx'
-import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import O_MobileCatalogFilters from '../organisms/O_MobileCatalogFilters.jsx'
 import O_CatalogInk, { findCatalogInkColumns } from '../organisms/O_CatalogInk.jsx'
 import { ARTWORKS } from '../data/artworks.js'
@@ -82,8 +81,6 @@ function buildCatalogTrack(works) {
 export default function P_ArtworksPage() {
   const [params, setParams] = useSearchParams()
   const mobile = useSyncExternalStore(listenForMobile, isMobileCatalog)
-  const [selected, setSelected] = useState(null)
-  const close = useCallback(() => setSelected(null), [])
   // The public catalogue filters by kind and artist only. Old year links
   // still open, without applying an invisible restriction.
   const activeParams = new URLSearchParams(params)
@@ -130,13 +127,13 @@ export default function P_ArtworksPage() {
         <div className="folio-count"><span role="status">Работ: {results.length} из {ARTWORKS.length}</span></div>
       </Intro>}
       {results.map((w, index) => <M_EditorialArt key={w.slug} artwork={w} index={index} total={results.length}
-        onPurchase={setSelected} style={placements[index]} catalogNote={mobileNotes[index]}
+        showPrice style={placements[index]} catalogNote={mobileNotes[index]}
         captionFollowsImage={!mobile && Boolean(placements[index]['--catalog-image-align'])} />)}
       <O_CatalogInk columns={inkColumns} />
       {!results.length && <M_EmptyState title="Работ не найдено" to={paths.works} action="Показать все работы">
         Попробуйте выбрать другой вид работы или художника.
       </M_EmptyState>}
     </T_ExhibitionLayout>
-    <O_PurchaseDialog artwork={selected} isOpen={Boolean(selected)} onClose={close} />
+
   </>
 }

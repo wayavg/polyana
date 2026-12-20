@@ -3,7 +3,7 @@ import M_ArtworkCard from './M_ArtworkCard.jsx'
 import { CatalogHandwriting } from './M_HomeNotes.jsx'
 import { paths } from '../router/paths.js'
 import { IndexNumber } from '../templates/T_ExhibitionLayout.jsx'
-export default function M_EditorialArt({ artwork, index = 0, total = 1, onPurchase, inRail = true, style, captionFollowsImage = false, catalogNote }) {
+export default function M_EditorialArt({ artwork, index = 0, total = 1, showPrice, inRail = true, style, captionFollowsImage = false, catalogNote }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     if (!captionFollowsImage) return
@@ -36,6 +36,6 @@ export default function M_EditorialArt({ artwork, index = 0, total = 1, onPurcha
   return <div ref={ref} className={(inRail ? 'folio-leaf ' : '') + 'folio-art folio-art--' + (index % 3)} style={style}>
     {catalogNote && <CatalogHandwriting note={catalogNote} />}
     <IndexNumber index={index + 1} total={total} />
-    <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)} onPurchase={onPurchase} />
+    <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)} showPrice={showPrice} />
   </div>
 }

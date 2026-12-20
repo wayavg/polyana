@@ -1,13 +1,15 @@
 import React from 'react'
-import A_Button from './A_Button.jsx'
+import { Link } from 'react-router'
 import A_Typography from './A_Typography.jsx'
 
-export default function A_PriceButton({ children, ...props }) {
+export default function A_PriceButton({ children, to, ...props }) {
   return (
-    <A_Button {...props} variant="price">
-      <A_Typography system="v2" variant="body-small" as="span" tone="inverse" outline="soft">
-        {children}
-      </A_Typography>
-    </A_Button>
+    <Link to={to} className="a-button a-button--price" {...props}>
+      <span>
+        <A_Typography system="v2" variant="body-small" as="span" tone="inverse" outline="soft">
+          {children}
+        </A_Typography>
+      </span>
+    </Link>
   )
 }

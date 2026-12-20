@@ -58,7 +58,7 @@ export default function T_ExhibitionLayout({ title, horizontal = false, children
   }
   return <div ref={layoutRef} className={['folio', horizontal ? 'folio--rail' : 'folio--vertical', className].filter(Boolean).join(' ')} style={style}>
     <a className="folio-skip" href="#folio-main" onClick={e => { e.preventDefault(); document.getElementById('folio-main')?.focus() }}>К содержанию</a>
-    <div className="home-fixed-menu spatial-grid"><O_Menu />{toolbar}</div>
+    <div className="home-fixed-menu spatial-grid" data-has-back={pathname !== paths.home}><O_Menu />{toolbar}</div>
     {showTopline && <div className="folio-topline"><Link to={paths.home}>поляна</Link><span>/</span><span>{section || title}</span></div>}
     {horizontal ? <main id="folio-main" ref={ref} className="folio-rail" tabIndex={0} aria-label={title} onKeyDown={keyboard}>{children}</main>
       : <main id="folio-main" ref={ref} className="folio-document" tabIndex={-1}>{children}</main>}

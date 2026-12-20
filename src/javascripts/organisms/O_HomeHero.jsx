@@ -1,16 +1,13 @@
-import React, { useCallback, useState } from 'react'
+import React from 'react'
 import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
-import O_PurchaseDialog from './O_PurchaseDialog.jsx'
 import { paths } from '../router/paths.js'
 import { ARTWORKS } from '../data/artworks.js'
 
 const HERO_ARTWORK = ARTWORKS.find((artwork) => artwork.slug === 'poliana-transition') || ARTWORKS[0]
 
 export default function O_HomeHero() {
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const closeDialog = useCallback(() => setDialogOpen(false), [])
   return (
     <>
       <section className="home-hero__intro" aria-labelledby="home-hero-title">
@@ -34,10 +31,10 @@ export default function O_HomeHero() {
         <M_HomeArtwork
           artwork={HERO_ARTWORK}
           artworkHref={paths.artwork(HERO_ARTWORK.id)}
-          onPurchase={() => setDialogOpen(true)}
+          showPrice
         />
       )}
-      <O_PurchaseDialog artwork={HERO_ARTWORK} isOpen={dialogOpen} onClose={closeDialog} />
+
     </>
   )
 }

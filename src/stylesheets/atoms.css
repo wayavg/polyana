@@ -171,6 +171,7 @@ textarea.a-input {
   padding: var(--artwork-price-padding-y) var(--artwork-price-padding-x);
   font: 400 16px/1 var(--font-body);
   text-transform: none;
+  text-decoration: none;
   white-space: nowrap;
   gap: 0;
 }

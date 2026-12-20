@@ -1,12 +1,11 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import A_Button from '../atoms/A_Button.jsx'
-import A_Divider from '../atoms/A_Divider.jsx'
+import A_CTAButton from '../atoms/A_CTAButton.jsx'
+import exitPictogram from '../../assets/images/cta-exit.svg'
 import A_Typography from '../atoms/A_Typography.jsx'
-import M_PriceDisplay from '../molecules/M_PriceDisplay.jsx'
+import { formatArtworkPrice } from '../molecules/M_PriceDisplay.jsx'
 import M_FormField from '../molecules/M_FormField.jsx'
 import M_SelectableOption from '../molecules/M_SelectableOption.jsx'
-import M_ArtworkPreview from '../molecules/M_ArtworkPreview.jsx'
 
 const PURPOSES = [
   ['personal', 'Для себя'],
@@ -29,6 +28,9 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
   const closeRef = useRef(null)
   const titleId = useId()
   const dialogRef = useRef(null)
+  const successRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+  useEffect(() => { onCloseRef.current = onClose }, [onClose])
   useEffect(() => {
     if (!isOpen) return
     setForm(INITIAL)
@@ -37,9 +39,12 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     const previouslyFocused = document.activeElement
     const oldOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    requestAnimationFrame(() => closeRef.current?.focus())
+    const app = document.getElementById('root')
+    const wasInert = app?.inert
+    if (app) app.inert = true
+    const frame = requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }))
     function onKeyDown(event) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') { event.preventDefault(); onCloseRef.current() }
       if (event.key === 'Tab' && dialogRef.current) {
         const controls = [...dialogRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea, select, a[href]')].filter(el => el.getClientRects().length)
         const first=controls[0], last=controls[controls.length-1]
@@ -49,11 +54,15 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
+      cancelAnimationFrame(frame)
+      if (app) app.inert = wasInert
       document.body.style.overflow = oldOverflow
       document.removeEventListener('keydown', onKeyDown)
-      previouslyFocused?.focus?.()
+      if (previouslyFocused?.isConnected) previouslyFocused.focus?.({ preventScroll: true })
     }
-  }, [isOpen, onClose])
+  }, [isOpen])
+
+  useEffect(() => { if (submitted) successRef.current?.focus() }, [submitted])
   if (!isOpen || !artwork) return null
 
   const update = (name, value) => {
@@ -72,7 +81,9 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     if (!form.name.trim()) nextErrors.name = 'Укажите ваше имя'
     if (!form.contact.trim()) nextErrors.contact = 'Укажите контакт для ответа'
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length === 0) setSubmitted(true)
+    const firstInvalid = Object.keys(nextErrors)[0]
+    if (firstInvalid) event.currentTarget.elements.namedItem(firstInvalid)?.focus()
+    else setSubmitted(true)
   }
   function handleBackdrop(event) {
     if (event.target === event.currentTarget) onClose()
@@ -80,71 +91,58 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
 
   return createPortal(
     <div
-      className="purchase-overlay"
+      className="purchase-overlay inquiry-overlay"
       onMouseDown={handleBackdrop}
     >
       <div
-        className="purchase-dialog" ref={dialogRef}
+        className="purchase-dialog inquiry-sheet" ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="purchase-dialog__header">
-          <A_Typography
-            variant="eyebrow"
-            id={titleId}
-          >
-            ЗАПРОС О ПРОИЗВЕДЕНИИ
+        <header className="inquiry-sheet__header">
+          <A_Typography system="v2" variant="h3" as="h2" id={titleId} tone="ink">
+            запрос о работе
           </A_Typography>
-          <A_Button
-            className="purchase-dialog__close"
-            onClick={onClose}
-            ref={closeRef}
-          >
-            ЗАКРЫТЬ&nbsp; ×
-          </A_Button>
-        </div>
-        <A_Divider />
+          <button type="button" className="inquiry-sheet__close" onClick={onClose} ref={closeRef}
+            aria-label="Закрыть запрос" title="Закрыть запрос">
+            <img src={exitPictogram} alt="" width="82" height="42" />
+          </button>
+        </header>
         {submitted ? (
-          <div
-            className="purchase-success"
-            role="status"
-          >
-            <A_Typography variant="h2">Запрос подготовлен</A_Typography>
-            <A_Typography variant="body">
-              Спасибо, {form.name.trim()}. Это демонстрация формы: ваши данные не
-              отправлены. Мы показали итоговое состояние для учебного прототипа.
+          <section className="inquiry-sheet__success">
+            <h3 ref={successRef} tabIndex={-1} className="type-v2 type-v2--h3 inquiry-sheet__confirmation">
+              запрос подготовлен
+            </h3>
+            <A_Typography system="v2" variant="body">
+              Спасибо, {form.name.trim()}. Ваши данные не отправлены.
             </A_Typography>
-            <A_Typography variant="small">
-              Произведение: {artwork.title} · {artwork.artist}
+            <A_Typography system="v2" variant="body-small">
+              {artwork.title} · {artwork.artist}
             </A_Typography>
-            <A_Button
-              variant="solid"
-              onClick={onClose}
-            >
-              ЗАКРЫТЬ
-            </A_Button>
-          </div>
+            <A_CTAButton onClick={onClose}>вернуться к работе</A_CTAButton>
+          </section>
         ) : (
-          <form
-            noValidate
-            onSubmit={submit}
-          >
-            <M_ArtworkPreview artwork={artwork} />
-            <div className="purchase-dialog__price">
-              <M_PriceDisplay
-                price={artwork.price}
-                isDemo={artwork.isDemo}
-                compact
-              />
-              <A_Typography variant="small">
-                {artwork.availability || 'Наличие уточняется'}
-              </A_Typography>
+          <form className="inquiry-sheet__form" noValidate onSubmit={submit}>
+            <div className="inquiry-sheet__work">
+              {artwork.image && <img className="inquiry-sheet__image" src={artwork.image}
+                alt={'«' + artwork.title + '», ' + artwork.artist} />}
+              <div className="inquiry-sheet__caption">
+                <A_Typography system="v2" variant="artwork-author" as="p">{artwork.artist}</A_Typography>
+                <div className="inquiry-sheet__title-row">
+                  <A_Typography system="v2" variant="artwork-title" as="span">{artwork.title}</A_Typography>
+                  {artwork.year && <A_Typography system="v2" variant="body-small" as="span">{artwork.year}</A_Typography>}
+                </div>
+                {artwork.medium && <A_Typography system="v2" variant="body-small">{artwork.medium}</A_Typography>}
+              </div>
+              <dl className="inquiry-sheet__price">
+                <dt className="type-v2 type-v2--body-small">{artwork.isDemo && Number.isFinite(artwork.price) ? 'примерная стоимость' : 'стоимость'}</dt>
+                <dd className="type-v2 type-v2--accent-caption">{artwork.priceLabel || formatArtworkPrice(artwork.price)}</dd>
+              </dl>
             </div>
-            <A_Divider />
-            <fieldset className="purchase-dialog__choices">
-              <legend>Для чего вы рассматриваете работу?</legend>
-              <div className="purchase-dialog__options">
+            <fieldset className="inquiry-sheet__choices">
+              <legend className="type-v2 type-v2--body">Для чего вы выбираете работу?</legend>
+              <div className="inquiry-sheet__options">
                 {PURPOSES.map(([value, title]) => (
                   <M_SelectableOption
                     key={value}
@@ -158,16 +156,16 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
                 ))}
               </div>
               {form.purpose !== 'project' && (
-                <A_Typography variant="caption">
-                  Можно не выбирать — это поможет нам точнее ответить.
+                <A_Typography system="v2" variant="body-small" className="inquiry-sheet__hint">
+                  Можно не выбирать.
                 </A_Typography>
               )}
             </fieldset>
             {form.purpose === 'project' && (
-              <div className="purchase-dialog__conditional">
-                <fieldset className="purchase-dialog__space">
-                  <legend>КАКОЕ ПРОСТРАНСТВО? · НЕОБЯЗАТЕЛЬНО</legend>
-                  <div className="purchase-dialog__options">
+              <div className="inquiry-sheet__conditional">
+                <fieldset className="inquiry-sheet__space">
+                  <legend className="type-v2 type-v2--body-small">Какое пространство? (необязательно)</legend>
+                  <div className="inquiry-sheet__options">
                     {SPACES.map(([value, title]) => (
                       <M_SelectableOption
                         key={value}
@@ -183,7 +181,7 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
                 </fieldset>
                 <M_FormField
                   id="context"
-                  label="ЕСТЬ ПОЖЕЛАНИЯ ПО РАЗМЕЩЕНИЮ? · НЕОБЯЗАТЕЛЬНО"
+                  label="Пожелания по размещению (необязательно)"
                   placeholder="Площадь, сроки, особенности пространства"
                   value={form.context}
                   onChange={(e) => update('context', e.target.value)}
@@ -193,7 +191,7 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
             {form.purpose === 'gift' && (
               <M_FormField
                 id="context"
-                label="ЧТО ВАЖНО ПРИ ВЫБОРЕ ПОДАРКА? · НЕОБЯЗАТЕЛЬНО"
+                label="Что важно при выборе подарка? (необязательно)"
                 placeholder="Пожелания или сроки"
                 value={form.context}
                 onChange={(e) => update('context', e.target.value)}
@@ -202,23 +200,23 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
             {form.purpose === 'other' && (
               <M_FormField
                 id="context"
-                label="РАССКАЖИТЕ О ВАШЕМ ЗАПРОСЕ · НЕОБЯЗАТЕЛЬНО"
+                label="Комментарий к запросу (необязательно)"
                 placeholder="Ваш комментарий"
                 value={form.context}
                 onChange={(e) => update('context', e.target.value)}
               />
             )}
-            <div className="purchase-dialog__fields">
+            <div className="inquiry-sheet__fields">
               <M_FormField
                 id="city"
-                label="ВАШ ГОРОД · НЕОБЯЗАТЕЛЬНО"
+                label="Ваш город (необязательно)"
                 placeholder="Например, Санкт-Петербург"
                 value={form.city}
                 onChange={(e) => update('city', e.target.value)}
               />
               <M_FormField
                 id="name"
-                label="КАК К ВАМ ОБРАЩАТЬСЯ?"
+                label="Как к вам обращаться?"
                 required
                 placeholder="Ваше имя"
                 autoComplete="name"
@@ -228,7 +226,7 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
               />
               <M_FormField
                 id="contact"
-                label="КОНТАКТ ДЛЯ ОТВЕТА"
+                label="Контакт для ответа"
                 required
                 placeholder="Email или мессенджер"
                 autoComplete="email"
@@ -237,15 +235,11 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
                 onChange={(e) => update('contact', e.target.value)}
               />
             </div>
-            <p className="purchase-dialog__privacy">Учебная форма: введённые данные не отправляются.</p>
-            <div className="purchase-dialog__actions">
-              <A_Button
-                variant="solid"
-                arrow
-                type="submit"
-              >
-                ОТПРАВИТЬ ЗАПРОС
-              </A_Button>
+            <div className="inquiry-sheet__actions">
+              <A_CTAButton type="submit">подготовить запрос</A_CTAButton>
+              <A_Typography system="v2" variant="body-small" className="inquiry-sheet__hint">
+                Данные из этой формы не отправляются.
+              </A_Typography>
             </div>
           </form>
         )}

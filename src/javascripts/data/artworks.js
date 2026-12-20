@@ -1,4 +1,5 @@
 import exhibitionImage from '../../assets/images/non-places.jpg'
+import circlesPlate from '../../assets/plates/circles.jpg'
 import { ARTISTS } from './artists.js'
 import AIRTABLE_ARTWORKS from './artworks.json'
 
@@ -22,6 +23,8 @@ const NON_PLACES = {
 // Exhibition relationships and editorial categories remain in code.
 // The descriptive and purchase fields now come directly from Airtable.
 const DETAILS_BY_SLUG = {
+  // The same reproduction at higher resolution: https://teodorus.art/catalog/art/mixed_media/kruzhochki/
+  'poliana-circles': { detailImage: circlesPlate },
   // Works documented by «Поляна» in its public Telegram archive.
   'poliana-shalashov-futuroarkhaika': { source: 'https://t.me/b12b12b12b12b12/716?single', editorial: { alt: "Скульптурный объект с неровными фрагментами застывшей стали и шлака на стальном пруте" } },
   'poliana-gorbunov-poberezhye': { source: 'https://t.me/b12b12b12b12b12/727?single', editorial: { alt: "Панель с неровным краем и рисунком, закреплённая на выставочной стене" } },

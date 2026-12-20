@@ -7,7 +7,7 @@ import { paths } from '../router/paths.js'
 
 // Figma 686:3416 — shared caption with default and hover states.
 // The parent chooses the card's position in the spatial grid.
-export default function M_ArtworkCard({ artwork, className = '', artworkHref, onPurchase }) {
+export default function M_ArtworkCard({ artwork, className = '', artworkHref, showPrice = false }) {
   const price = artwork.priceLabel || formatArtworkPrice(artwork.price)
   const image = artwork.image ? (
     <img className="artwork-card__image" src={artwork.image} alt={artwork.title} />
@@ -41,10 +41,10 @@ export default function M_ArtworkCard({ artwork, className = '', artworkHref, on
             {artwork.medium && <A_Typography system="v2" variant="body-small">{artwork.medium}</A_Typography>}
           </div>
         </div>
-        {onPurchase && !artwork.catalogOnly && (
+        {showPrice && artworkHref && !artwork.catalogOnly && (
           <div className="artwork-card__price">
-            <A_PriceButton aria-label={price + ' — запросить приобретение работы «' + artwork.title + '»'}
-              onClick={() => onPurchase(artwork)}>
+            <A_PriceButton aria-label={price + ' — о работе «' + artwork.title + '»'}
+              to={artworkHref}>
               {price}
             </A_PriceButton>
           </div>
