@@ -35,7 +35,8 @@ const ink = [
   'следы от креплений, ткань, пустые углы. пространство тоже участвует в выставке.',
   'приблизиться, чтобы увидеть поверхность. отойти, чтобы увидеть её в пространстве.',
   'прошлое остаётся в следах. настоящее не обязательно подводит итог.',
-  'один и тот же зал. несколько способов войти в него.'
+  'один и тот же зал. несколько способов войти в него.',
+  'свет проступает за тканью. знакомый зал уже выглядит иначе.'
 ]
 
 function Head({ children, level = 'h2', as, className = '' }) {
@@ -151,6 +152,9 @@ export default function P_NonPlacesPage({ exhibition }) {
         {/* Exhibition photographs: tiktinerr. */}
         <Photo className="event-edition__hall" src={hall} alt="Зал с экраном и свисающими полосами ткани" />
         <Photo className="event-edition__fragment" src={fragment} alt="Работы на стене за полосами ткани" />
+      </Spread>
+
+      <Spread name="photos-next" label="non-places-photos" index={7}>
         <Photo className="event-edition__passage" src={passage} alt="Проём со светом в пространстве выставки" />
       </Spread>
 
