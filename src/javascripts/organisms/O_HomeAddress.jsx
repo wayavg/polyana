@@ -2,6 +2,7 @@ import React from 'react'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
+import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { SPACE } from '../data/space.js'
@@ -25,6 +26,9 @@ export default function O_HomeAddress() {
           <A_Typography system="v2" variant="body">
             {formatRussianText(SPACE.hours)}
           </A_Typography>
+          <A_EditorialLink href={SPACE.mapsUrl} target="_blank" rel="noopener noreferrer">
+            открыть на картах
+          </A_EditorialLink>
         </div>
       </div>
       {artwork && <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)}
