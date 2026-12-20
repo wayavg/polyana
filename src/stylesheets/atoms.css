@@ -166,6 +166,7 @@ textarea.a-input {
 
 /* Price button: Hug × Hug, exact Figma padding. */
 .a-button--price {
+  position: relative;
   background: var(--color-ink);
   color: var(--color-white);
   padding: var(--artwork-price-padding-y) var(--artwork-price-padding-x);
@@ -176,3 +177,26 @@ textarea.a-input {
   gap: 0;
 }
 .a-button--price > span { display: flex; align-items: center; }
+/* The icon fits inside the existing price inset without moving the card. */
+.a-button--price > .walking-pictogram {
+  position: absolute;
+  inset-inline-end: calc(var(--space-unit) * 2);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  inline-size: .75em;
+  block-size: 1em;
+  margin-inline-start: 0;
+  color: var(--color-white);
+  opacity: 0;
+  pointer-events: none;
+}
+.a-button--price:is(:focus-visible, :active) > .walking-pictogram { opacity: 1; }
+@media (hover: hover) {
+  .a-button--price:hover > .walking-pictogram { opacity: 1; }
+}
+@media (hover: none) {
+  .a-button--price > .walking-pictogram { opacity: 1; }
+}
+@media (forced-colors: active) {
+  .a-button--price > .walking-pictogram { color: LinkText; }
+}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router'
 import A_Typography from './A_Typography.jsx'
+import A_WalkingPictogram from './A_WalkingPictogram.jsx'
 
 export default function A_PriceButton({ children, to, ...props }) {
   return (
@@ -10,6 +11,7 @@ export default function A_PriceButton({ children, to, ...props }) {
           {children}
         </A_Typography>
       </span>
+      <A_WalkingPictogram />
     </Link>
   )
 }
