@@ -228,14 +228,11 @@
 }
 @media (max-width: 700px) {
   .folio:has(> .folio-return-layer) { --return-mark-width: 60px; --return-mark-gap: 8px; }
-  .folio:has(> .folio-return-layer) > .home-fixed-menu > .compact-menu {
-    margin-inline-end: calc(var(--return-mark-width) + 2 * var(--return-mark-gap) + env(safe-area-inset-right, 0px));
-  }
   .folio-return-layer {
     block-size: calc(max(12px, env(safe-area-inset-top, 0px)) + 44px);
   }
   .folio-return {
-    inset-inline: auto calc(var(--return-mark-gap) + env(safe-area-inset-right, 0px));
+    inset-inline: calc(var(--return-mark-gap) + env(safe-area-inset-left, 0px)) auto;
     padding-block-start: max(0px, calc(env(safe-area-inset-top, 0px) - 12px));
   }
 }

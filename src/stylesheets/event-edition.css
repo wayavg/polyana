@@ -26,6 +26,7 @@
 .event-edition__intro, .event-edition__essay-text,
 .event-edition__stage, .event-edition__person, .event-edition__actions { display: grid; gap: var(--edition-copy-gap); justify-items: start; }
 .event-edition__intro { gap: clamp(16px, 3svh, 28px); }
+.event-edition__address { display: grid; justify-items: start; gap: 8px; }
 .event-edition__visit { display: grid; gap: 12px; margin: 0; font-variant-numeric: tabular-nums; }
 .event-edition__visit dt { margin-block-end: 4px; }
 .event-edition__visit dd { margin: 0; }

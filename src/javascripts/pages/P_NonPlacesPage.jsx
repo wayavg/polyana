@@ -98,7 +98,12 @@ export default function P_NonPlacesPage({ exhibition }) {
           linkLabel="NON-PLACES: перейти к разделу «о выставке»" onClick={event => jumpToSpread(event, 'non-places-about')} />
         <header className="event-edition__intro">
           <Head>посещение</Head>
-          <Copy>{SPACE.city},<br />{SPACE.address}</Copy>
+          <div className="event-edition__address">
+            <Copy>{SPACE.city},<br />{SPACE.address}</Copy>
+            <A_EditorialLink href={SPACE.mapsUrl} target="_blank" rel="noopener noreferrer">
+              открыть на картах
+            </A_EditorialLink>
+          </div>
           <dl className="event-edition__visit">
             {[viewing, closing].map(([date, time, label]) => <div key={label}>
               <dt className="event-edition__small">{label}</dt>
@@ -106,9 +111,6 @@ export default function P_NonPlacesPage({ exhibition }) {
             </div>)}
           </dl>
           <div className="event-edition__actions">
-            <A_EditorialLink href={SPACE.mapsUrl} target="_blank" rel="noopener noreferrer">
-              открыть на картах
-            </A_EditorialLink>
             <Jump target="non-places-works">смотреть произведения</Jump>
             <Jump target="non-places-programme">к программе</Jump>
           </div>

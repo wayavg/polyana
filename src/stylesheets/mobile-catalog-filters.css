@@ -48,36 +48,70 @@
 
   .mobile-catalog-filters__field {
     grid-column: 1;
-    position: relative;
     min-inline-size: 0;
   }
-
-  .mobile-catalog-filters__field select {
-    display: block;
-    appearance: none;
+  .mobile-catalog-filters__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     inline-size: 100%;
     block-size: 100%;
     border: 1px solid #8e8d88;
     border-radius: 0;
-    padding-inline: 12px 40px;
+    padding-inline: 12px;
     background: transparent;
     color: inherit;
     font: 500 16px/1.1 var(--font-body);
-    text-overflow: ellipsis;
+    text-align: start;
     cursor: pointer;
   }
-
-  .mobile-catalog-filters__chevron {
-    position: absolute;
-    inset-inline-end: 12px;
-    inset-block: 0;
-    margin-block: auto;
-    pointer-events: none;
+  .mobile-catalog-filters__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
+  .mobile-catalog-filters__chevron { flex: 0 0 16px; pointer-events: none; }
+  .mobile-catalog-filters__trigger[aria-expanded='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--color-white);
+  }
+  .mobile-catalog-filters__trigger[aria-expanded='true'] .mobile-catalog-filters__chevron { transform: rotate(180deg); }
+  .mobile-catalog-filters__trigger:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 
-  .mobile-catalog-filters__field select:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: -2px;
+  /* Position against the sticky toolbar, not either individual field. */
+  .mobile-catalog-filters__list {
+    position: absolute;
+    inset-inline: var(--mobile-inset, 16px);
+    inset-block-start: calc(100% + 2px);
+    z-index: 1;
+    max-block-size: min(320px, max(0px, calc(100dvh - var(--mobile-catalog-menu-slot) - var(--mobile-catalog-filter-height) - env(safe-area-inset-bottom, 0px) - 12px)));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 16px/1.2 var(--font-body);
+  }
+  .mobile-catalog-filters__list:focus { outline: none; }
+  .mobile-catalog-filters__option {
+    min-block-size: 44px;
+    padding: 12px;
+    border-block-end: 1px solid #d5d4ce;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .mobile-catalog-filters__option:last-child { border-block-end: 0; }
+  .mobile-catalog-filters__option[aria-selected='true'] { background: var(--ink); color: var(--color-white); }
+  .mobile-catalog-filters__option[data-active='true'] { outline: 2px solid currentColor; outline-offset: -3px; }
+  @media (forced-colors: active) {
+    .mobile-catalog-filters__option[aria-selected='true'] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 
   .folio--catalog .mobile-catalog-filters__reset {
