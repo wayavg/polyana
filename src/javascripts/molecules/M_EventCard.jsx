@@ -5,10 +5,13 @@ import exitPictogram from '../../assets/images/cta-exit.svg'
 import { paths } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
-export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel, headingAs, headingId, linkLabel, onClick }) {
+export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel, headingAs, headingId, linkLabel, onClick, interactive = true }) {
+  const Tag = interactive ? Link : 'div'
+  const linkProps = interactive ? {
+    to: paths.event(event.id), onClick, 'aria-label': linkLabel || 'Открыть выставку «' + event.title + '»'
+  } : {}
   return (
-    <Link to={paths.event(event.id)} className={['event-card', className].filter(Boolean).join(' ')}
-      onClick={onClick} aria-label={linkLabel || 'Открыть выставку «' + event.title + '»'}>
+    <Tag {...linkProps} className={['event-card', !interactive && 'event-card--static', className].filter(Boolean).join(' ')}>
       {event.image && (
         <img className="event-card__image" src={event.image}
           alt={event.imageAlt || event.title} />
@@ -32,9 +35,9 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
             <A_Typography system="v2" variant="h3" tone="ink" as={headingAs} id={headingId}>
               <span className="event-card__link">
                 <span className="event-card__title">{event.title}</span>
-                <span className="event-card__exit" aria-hidden="true">
+                {interactive && <span className="event-card__exit" aria-hidden="true">
                   <img src={exitPictogram} alt="" width={82} height={42} />
-                </span>
+                </span>}
               </span>
             </A_Typography>
           </div>
@@ -47,7 +50,7 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
             <div className="event-card__credits">
               {(artist || event.artistName) && (
                 <A_Typography system="v2" variant="body">
-                  — художник {artist?.name || event.artistName}
+                  — {event.artistRole || 'художник'} {artist?.name || event.artistName}
                 </A_Typography>
               )}
               {event.curator && (
@@ -57,6 +60,6 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
           </div>
         </div>
       </div>
-    </Link>
+    </Tag>
   )
 }

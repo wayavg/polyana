@@ -9,14 +9,28 @@
 }
 .event-edition__spread > :not(.home-notes) { min-inline-size: 0; z-index: 1; }
 .event-edition__ink { z-index: 0; overflow: clip; }
-.event-edition__ink > p {
+.folio--event-edition .event-edition__ink > p {
   inset: 9% auto auto 24%;
   inline-size: 49%;
   font-size: clamp(18px, 2.8vw, 39px);
   opacity: .43;
   filter: blur(2px);
 }
-.event-edition__ink > p[data-note-voice='secondary'] { filter: blur(2.4px); }
+.folio--event-edition .event-edition__ink > p[data-note-voice='secondary'] { filter: blur(2.4px); }
+/* A poster is meant to be read. In this variant it has its own row,
+   between the same date and title panels instead of under them. */
+.folio--event-edition .event-edition__hero-card--poster { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.event-edition__hero-card--poster > * { grid-column: 1; }
+.event-edition__hero-card--poster > .event-card__schedule { grid-row: 1; }
+.event-edition__hero-card--poster > .event-card__info { grid-row: 3; }
+.event-edition__hero-card--poster > .event-card__image {
+  grid-row: 2;
+  position: static;
+  z-index: auto;
+  min-block-size: 0;
+  object-fit: contain;
+}
+.event-edition__people-list { display: grid; align-content: start; gap: 24px; }
 .event-edition__photo { display: grid; align-content: start; gap: 12px; }
 .event-edition__photo img { display: block; inline-size: 100%; block-size: auto; object-fit: contain; }
 .event-edition__photo figcaption, .event-edition__small {
@@ -135,7 +149,7 @@
     inline-size: auto;
     max-inline-size: 100%;
   }
-  .event-edition__spread--photos {
+  :is(.event-edition__spread--works, .event-edition__spread--works-next) + .event-edition__spread--photos {
     margin-inline-start: calc((100% - 2 * var(--grid-margin-x) + var(--grid-column-gap)) / 4);
   }
   .event-edition__hall {
@@ -155,13 +169,22 @@
     transform: translateY(var(--grid-margin-y));
     --edition-image-limit: 68svh;
   }
+  .event-edition__people-list {
+    grid-area: 3 / 1 / 5 / -1;
+    grid-template-columns: subgrid;
+    column-gap: var(--grid-column-gap);
+  }
+  .event-edition__people-list .event-edition__person { min-inline-size: 0; align-content: start; }
+  .event-edition__people-list .event-edition__heading {
+    font-size: clamp(24px, 2.7vw, var(--type-h3-size));
+  }
   .event-edition__person--artist { grid-area: 3 / 2 / 5 / 4; align-self: start; }
   .event-edition__person--curator { grid-area: 3 / 4 / 5 / 5; align-self: end; }
   .event-edition__portrait { grid-area: 1 / 4 / 3 / 5; --edition-image-limit: 35svh; }
   .event-edition__essay-text { grid-area: 2 / 3 / 5 / 5; }
   /* Pull the programme into the last empty track of the photo spread.
      Move one full track step (column + gutter), keeping both spread grids aligned. */
-  .event-edition__spread--programme {
+  .event-edition__spread--photos-next + .event-edition__spread--programme {
     margin-inline-start: calc(-1 * (100% - 2 * var(--grid-margin-x) + var(--grid-column-gap)) / var(--grid-columns));
   }
   .event-edition__programme { grid-area: 2 / 1 / 5 / 4; }
@@ -185,6 +208,13 @@
   .event-edition__visit { gap: 8px; }
 }
 @media (min-width: 701px) and (max-height: 530px) {
+  .folio--event-edition .event-edition__hero-card--poster {
+    --event-panel-padding: 10px;
+    --event-schedule-padding: 8px;
+    --event-content-gap: 12px;
+  }
+  .folio--event-edition .event-edition__hero-card--poster .event-card__schedule .type-v2 { font-size: 15px; }
+  .folio--event-edition .event-edition__hero-card--poster .event-card__heading > h1 { font-size: 32px; }
   .event-edition__about-intro { row-gap: 4px; }
   .folio--event-edition .event-edition__about-intro > .event-edition__lead { line-height: 1.06; }
 }
@@ -208,6 +238,8 @@
   .event-edition__spread { row-gap: var(--mobile-space); scroll-margin-block-start: 96px; }
   .event-edition__spread--hero { row-gap: 40px; }
   .event-edition__hero-card { min-block-size: clamp(360px, 56svh, 540px); }
+  .folio--event-edition .event-edition__hero-card--poster { grid-template-rows: auto auto auto; }
+  .event-edition__hero-card--poster > .event-card__image { block-size: auto; }
   .event-edition__spread > :not(.home-notes) { grid-column: 1 / -1; }
   .event-edition__spread > :not(.home-notes, .event-edition__photo, .event-edition__work, .event-edition__hero-card) { padding-inline: var(--mobile-inset); }
   .folio--event-edition .event-edition__heading { font-size: clamp(34px, 10.1vw, 60px); }
@@ -224,25 +256,14 @@
   .event-edition__work .artwork-card__image { display: block; aspect-ratio: auto; }
   .event-edition__spread--about, .event-edition__spread--essay, .event-edition__spread--people,
   .event-edition__spread--programme { row-gap: 36px; }
-  .event-edition__ink { display: block; }
-  .event-edition__ink > p {
+  .folio--event-edition .event-edition__ink { display: block; }
+  .folio--event-edition .event-edition__ink > p {
     inset: 8% auto auto 0;
     inline-size: calc(100% * 2 / 3);
     font-size: clamp(17px, 5vw, 25px);
   }
-  .event-edition__ink > [data-mobile-edge='right'] { inset-inline: auto 0; text-align: right; }
+  .folio--event-edition .event-edition__ink > [data-mobile-edge='right'] { inset-inline: auto 0; text-align: right; }
   .folio--event-edition .folio-rail > .home-footer-screen { padding-inline: var(--mobile-inset); }
   .folio--event-edition .home-footer__identity { gap: 20px; }
   .folio--event-edition .home-footer__social { justify-self: start; align-items: start; text-align: start; }
-}
-
-@media (max-width: 700px) {
-  .folio--event-legacy :is(.folio-topline, .folio-art > .folio-index) { display: none; }
-  .folio--event-legacy .folio-intro h1 {
-    font-size: clamp(42px, 11.6vw, 70px);
-    overflow-wrap: break-word;
-  }
-  .folio--event-legacy :is(.event-image, .event-image img) {
-    width: 100%; max-width: none; height: auto; margin: 0;
-  }
 }
