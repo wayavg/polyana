@@ -59,13 +59,11 @@
 }
 @media (max-width: 700px) {
   .home-scroll > .home-hero.horizontal-screen > p.home-hero__city-sign {
-    /* Anchor the plate to the top left of the full-bleed picture, without
-       adding a row or changing the gap after the purchase button. */
+    /* Place below the fixed menu without moving the intro or the artwork. */
     position: absolute;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    inset-block-start: 12px;
-    inset-inline-start: var(--mobile-inset, 16px);
+    grid-area: auto;
+    inset-block-start: calc(var(--menu-icon-size) + var(--menu-padding) + max(var(--menu-padding), env(safe-area-inset-top)) + 12px);
+    inset-inline-end: var(--mobile-inset, 16px);
     margin: 0;
     font-size: 13px;
   }

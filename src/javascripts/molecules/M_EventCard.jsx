@@ -5,10 +5,10 @@ import exitPictogram from '../../assets/images/cta-exit.svg'
 import { paths } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
-export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel }) {
+export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel, headingAs, headingId, linkLabel, onClick }) {
   return (
     <Link to={paths.event(event.id)} className={['event-card', className].filter(Boolean).join(' ')}
-      aria-label={'Открыть выставку «' + event.title + '»'}>
+      onClick={onClick} aria-label={linkLabel || 'Открыть выставку «' + event.title + '»'}>
       {event.image && (
         <img className="event-card__image" src={event.image}
           alt={event.imageAlt || event.title} />
@@ -29,7 +29,7 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
             <A_Typography system="v2" variant="accent-caption" tone="ink" as="p">
               {event.type}
             </A_Typography>
-            <A_Typography system="v2" variant="h3" tone="ink">
+            <A_Typography system="v2" variant="h3" tone="ink" as={headingAs} id={headingId}>
               <span className="event-card__link">
                 <span className="event-card__title">{event.title}</span>
                 <span className="event-card__exit" aria-hidden="true">

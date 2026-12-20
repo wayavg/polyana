@@ -2,10 +2,12 @@ import React, { useState } from 'react'
 import T_ExhibitionLayout from '../templates/T_ExhibitionLayout.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
+import M_EventCard from '../molecules/M_EventCard.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
 import { SPACE } from '../data/space.js'
+import formatRussianText from '../utils/formatRussianText.js'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
 import hall from '../../assets/images/non-places-hall.webp'
@@ -42,8 +44,8 @@ const ink = [
 function Head({ children, level = 'h2', as, className = '' }) {
   return <A_Typography system="v2" variant={level} as={as} tone="ink" className={'event-edition__heading ' + className}>{children}</A_Typography>
 }
-function Copy({ children, className = '' }) {
-  return <A_Typography system="v2" variant="body" className={'event-edition__copy ' + className}>{children}</A_Typography>
+function Copy({ children, className = '', newspaper = false }) {
+  return <A_Typography system="v2" variant="body" lang="ru" className={'event-edition__copy ' + className}>{newspaper ? formatRussianText(children) : children}</A_Typography>
 }
 function Spread({ name, label, index, children }) {
   return <section className={'event-edition__spread spatial-grid event-edition__spread--' + name} aria-labelledby={label}>
@@ -53,30 +55,31 @@ function Spread({ name, label, index, children }) {
     {children}
   </section>
 }
-function Jump({ target, children }) {
-  const jump = event => {
-    event.preventDefault()
-    const heading = document.getElementById(target)
-    if (!heading) return
-    const spread = heading.closest('section')
-    const rail = heading.closest('.folio-rail')
-    heading.focus({ preventScroll: true })
-    if (!spread || !rail) return
-    if (window.matchMedia('(min-width: 701px)').matches) {
-      const offset = spread.getBoundingClientRect().left - rail.getBoundingClientRect().left
-      rail.scrollTo({ left: rail.scrollLeft + offset, behavior: 'instant' })
-    } else {
-      spread.scrollIntoView({ behavior: 'instant', block: 'start' })
-    }
+function jumpToSpread(event, target) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return
+  event.preventDefault()
+  const heading = document.getElementById(target)
+  if (!heading) return
+  const spread = heading.closest('section')
+  const rail = heading.closest('.folio-rail')
+  heading.focus({ preventScroll: true })
+  if (!spread || !rail) return
+  if (window.matchMedia('(min-width: 701px)').matches) {
+    const offset = spread.getBoundingClientRect().left - rail.getBoundingClientRect().left
+    rail.scrollTo({ left: rail.scrollLeft + offset, behavior: 'instant' })
+  } else {
+    spread.scrollIntoView({ behavior: 'instant', block: 'start' })
   }
-  return <A_EditorialLink href={'#' + target} onClick={jump}>{children}</A_EditorialLink>
+}
+function Jump({ target, children }) {
+  return <A_EditorialLink href={'#' + target} onClick={event => jumpToSpread(event, target)}>{children}</A_EditorialLink>
 }
 function Title({ id, children }) {
   return <div id={id} className="event-edition__section-title" tabIndex={-1}><Head>{children}</Head></div>
 }
 function Photo({ src, alt, label, className = '' }) {
   return <figure className={'event-edition__photo ' + className}>
-    <img src={src} alt={alt} loading={className === 'event-edition__cover' ? 'eager' : 'lazy'} decoding="async" />
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
     {label && <figcaption>{label}</figcaption>}
   </figure>
 }
@@ -91,34 +94,30 @@ export default function P_NonPlacesPage({ exhibition }) {
   return <>
     <T_ExhibitionLayout title={exhibition.title} horizontal wheelAcrossLayout showTopline={false} className="folio--event-edition">
       <Spread name="hero" label="non-places-title" index={0}>
-        <header className="event-edition__intro" id="non-places-title">
-          <div className="event-edition__badges">
-            <p className="event-edition__badge event-edition__date">{exhibition.dates}</p>
-            <p className="event-edition__badge">{exhibition.type}</p>
-          </div>
-          <Head level="h1">{exhibition.title}</Head>
-          <div className="event-edition__facts">
-            <p>Куратор: {exhibition.curator}</p>
-            <div className="event-edition__visit">
-              <p>{SPACE.city}, {SPACE.address}</p>
-              <p>Посещение: {viewing[0]}, {viewing[1]}</p>
-              <p>Финисаж: {closing[0]}, {closing[1]}</p>
-            </div>
-          </div>
-          <Copy>Живопись, инсталляции и видеоарт образуют пространство перехода: прежние формы уже утрачены, а новые ещё не сложились.</Copy>
+        <M_EventCard event={exhibition} artist={{ name: 'Анна Гончарова' }}
+          className="event-edition__hero-card" statusLabel={null} headingAs="h1" headingId="non-places-title"
+          linkLabel="NON-PLACES: перейти к разделу «о выставке»" onClick={event => jumpToSpread(event, 'non-places-about')} />
+        <header className="event-edition__intro">
+          <Head>посещение</Head>
+          <Copy>{SPACE.city},<br />{SPACE.address}</Copy>
+          <dl className="event-edition__visit">
+            {[viewing, closing].map(([date, time, label]) => <div key={label}>
+              <dt className="event-edition__small">{label}</dt>
+              <dd><Copy>{date}, {time}</Copy></dd>
+            </div>)}
+          </dl>
           <div className="event-edition__actions">
             <Jump target="non-places-works">смотреть произведения</Jump>
             <Jump target="non-places-programme">к программе</Jump>
           </div>
         </header>
-        <Photo src={exhibition.image} alt={exhibition.imageAlt} className="event-edition__cover" />
       </Spread>
 
       <Spread name="about" label="non-places-about" index={2}>
         <div className="event-edition__about-content">
           <div className="event-edition__about-intro">
             <Title id="non-places-about">о выставке</Title>
-            <Copy className="event-edition__lead">NON-PLACES посвящена переходу и неопределённости. Экспозиция ведёт зрителя от созерцания к вовлечению, а затем к замедлению и вниманию к настоящему моменту.</Copy>
+            <Copy className="event-edition__lead" newspaper>NON-PLACES посвящена переходу и неопределённости. Экспозиция ведёт зрителя от созерцания к вовлечению, а затем к замедлению и вниманию к настоящему моменту.</Copy>
           </div>
           <div className="event-edition__about-stages">
             {stages.map(([title, description]) => <div key={title} className="event-edition__stage">
@@ -148,9 +147,9 @@ export default function P_NonPlacesPage({ exhibition }) {
         <Title id="non-places-essay">кураторский взгляд</Title>
         <p className="event-edition__small event-edition__by-credit">По тексту Александры Зайцевой</p>
         <div className="event-edition__essay-text">
-          <Copy>В центре выставки — опыт порога. Привычные формы уже исчезли, а новые ещё не сложились. От прошлого остаются следы, но они не подсказывают, что будет дальше.</Copy>
-          <Copy>Абстрактные формы и архитектурные мотивы дают этому состоянию очертания. Затем в работу включаются материальные следы: они напоминают о незавершённых действиях, потерях и находках.</Copy>
-          <Copy>Выставка не предлагает выхода из неопределённости. В финале она замедляет взгляд и возвращает внимание к тому, что происходит сейчас.</Copy>
+          <Copy newspaper>В центре выставки — опыт порога. Привычные формы уже исчезли, а новые ещё не сложились. От прошлого остаются следы, но они не подсказывают, что будет дальше.</Copy>
+          <Copy newspaper>Абстрактные формы и архитектурные мотивы дают этому состоянию очертания. Затем в работу включаются материальные следы: они напоминают о незавершённых действиях, потерях и находках.</Copy>
+          <Copy newspaper>Выставка не предлагает выхода из неопределённости. В финале она замедляет взгляд и возвращает внимание к тому, что происходит сейчас.</Copy>
           <A_EditorialLink href="https://t.me/b12b12b12b12b12/603" target="_blank" rel="noopener noreferrer">читать авторский текст</A_EditorialLink>
         </div>
       </Spread>
