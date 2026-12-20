@@ -118,7 +118,7 @@ export default function P_NonPlacesPage({ exhibition }) {
         <div className="event-edition__about-content">
           <div className="event-edition__about-intro">
             <Title id="non-places-about">о выставке</Title>
-            <Copy className="event-edition__lead" newspaper>NON-PLACES — выставка о переходе. Прежние формы уже исчезли, а новые ещё не сложились.</Copy>
+            <Copy className="event-edition__lead" newspaper>NON-PLACES — выставка о переходе, когда новая форма ещё не сложилась.</Copy>
           </div>
           <div className="event-edition__about-stages">
             {stages.map(([title, description]) => <div key={title} className="event-edition__stage">
@@ -133,14 +133,14 @@ export default function P_NonPlacesPage({ exhibition }) {
         <div className="event-edition__person event-edition__person--artist">
           <p className="event-edition__small">художница</p>
           <Head level="h3">Анна Гончарова</Head>
-          <Copy>Автор выставки и представленных произведений. В проекте соединяются живопись, инсталляции и видеоарт.</Copy>
+          <Copy newspaper>Автор выставки и представленных произведений. В проекте соединяются живопись, инсталляции и видеоарт.</Copy>
           <A_EditorialLink to={artistPath}>к художнице</A_EditorialLink>
         </div>
         <Photo className="event-edition__portrait" src={curator} alt="Александра Зайцева" />
         <div className="event-edition__person event-edition__person--curator">
           <p className="event-edition__small">куратор</p>
           <Head level="h3">Александра Зайцева</Head>
-          <Copy>Куратор выставки и автор оригинального кураторского текста NON-PLACES.</Copy>
+          <Copy newspaper>Куратор выставки и автор оригинального кураторского текста NON-PLACES.</Copy>
         </div>
       </Spread>
 
