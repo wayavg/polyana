@@ -25,7 +25,7 @@ function Heading({ children, level = 'h2', className = '' }) {
 
 function Copy({ value }) {
   const paragraphs = Array.isArray(value) ? value : String(value || '').split(/\n+/)
-  return paragraphs.filter(Boolean).map((part, index) => <A_Typography key={index} system="v2" variant="body" className="artist-edition__body">{formatArtistDescription(part)}</A_Typography>)
+  return paragraphs.filter(Boolean).map((part, index) => <A_Typography key={index} system="v2" variant="body" justified className="artist-edition__body">{formatArtistDescription(part)}</A_Typography>)
 }
 
 function ReadingLink(props) {

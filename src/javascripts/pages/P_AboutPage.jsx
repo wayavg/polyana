@@ -41,28 +41,9 @@ function AboutPhoto({ src, alt, width, height, caption, to, eager = false, class
   </figure>
 }
 
-// Preferred Russian break points for the narrow editorial columns, including
-// browsers that do not ship a Russian hyphenation dictionary.
-const aboutHyphenation = Object.fromEntries([
-  'ху-дож-ни-ка', 'ху-дож-ни-ки', 'ху-дож-ни-ков', 'ку-ра-то-ров', 'не-за-ви-си-мое',
-  'объ-еди-не-ние', 'вы-став-ка', 'вы-став-ки', 'вы-став-ку', 'вы-ста-воч-ные',
-  'ус-тра-и-ва-ем', 'сов-ме-стные', 'про-ек-ты', 'встре-ча-ем-ся', 'ис-кус-ства',
-  'сен-тяб-ре', 'ини-ци-а-ти-ве', 'Бир-же-вой', 'по-я-ви-лось', 'про-стран-ство',
-  'по-ка-зы-вать', 'про-бо-вать', 'фор-ма-ты', 'со-сто-я-лось', 'экс-по-зи-ций',
-  'по-след-няя', 'Зем-ля-нич-ная', 'ку-ра-тор-ством', 'прак-ти-ка-ми',
-  'со-бра-лись', 'ку-ра-то-ры', 'ор-га-ни-за-то-ры', 'ки-но-по-ка-зы', 'пер-фор-ман-сы',
-  'по-э-ти-че-ские', 'сот-руд-ни-че-ство', 'ин-стал-ля-ции', 'не-опре-де-лён-но-сти',
-  'по-ка-зы-ва-ют', 'кол-ла-жах', 'жи-во-пи-си', 'ке-ра-ми-кой', 'ке-ра-ми-ке',
-  'про-из-ве-де-ния', 'ис-сле-ду-ет', 'вос-со-зда-ли', 'ор-га-ни-за-ции'
-].map(word => [word.replaceAll('-', '').toLowerCase(), word.toLowerCase().replaceAll('-', '\u00ad')]))
-
 function AboutBody({ children, className = '' }) {
-  const copy = formatRussianText(children).replace(/\p{L}+/gu, word => {
-    const marked = aboutHyphenation[word.toLowerCase()]
-    return marked ? word[0] + marked.slice(1) : word
-  })
-  return <A_Typography system="v2" variant="body" className={['about-body', className].filter(Boolean).join(' ')}>
-    {copy}
+  return <A_Typography system="v2" variant="body" justified className={['about-body', className].filter(Boolean).join(' ')}>
+    {formatRussianText(children)}
   </A_Typography>
 }
 

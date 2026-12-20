@@ -25,7 +25,7 @@ function paragraphs(text) {
 }
 
 function Paragraphs({ text }) {
-  return paragraphs(text).map((part, i) => <A_Typography key={i} system="v2" variant="body" className="work-edition__body">
+  return paragraphs(text).map((part, i) => <A_Typography key={i} system="v2" variant="body" justified className="work-edition__body">
     {formatArtistDescription(part)}
   </A_Typography>)
 }

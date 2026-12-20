@@ -25,7 +25,7 @@ export default function M_ArtistCard({ artist, className = '', headingAs = 'h3' 
         {artist.name}
       </A_Typography>
       {artist.description && (
-        <A_Typography system="v2" variant="body" className="artist-card__description artist-description" lang="ru">
+        <A_Typography system="v2" variant="body" justified className="artist-card__description artist-description" lang="ru">
           {formatArtistDescription(artist.description)}
         </A_Typography>
       )}

@@ -45,7 +45,7 @@ function Head({ children, level = 'h2', as, className = '' }) {
   return <A_Typography system="v2" variant={level} as={as} tone="ink" className={'event-edition__heading ' + className}>{children}</A_Typography>
 }
 function Copy({ children, className = '', newspaper = false }) {
-  return <A_Typography system="v2" variant="body" lang="ru" className={'event-edition__copy ' + className}>{newspaper ? formatRussianText(children) : children}</A_Typography>
+  return <A_Typography system="v2" variant="body" lang="ru" justified={newspaper} className={'event-edition__copy ' + className}>{newspaper ? formatRussianText(children) : children}</A_Typography>
 }
 function Spread({ name, label, index, children }) {
   return <section className={'event-edition__spread spatial-grid event-edition__spread--' + name} aria-labelledby={label}>

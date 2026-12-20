@@ -1,0 +1,19 @@
+.editorial-line {
+  display: inline-block;
+  vertical-align: top;
+  inline-size: 100%;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+  hyphens: none;
+}
+/* Preserve the real word separator in native range selections even across
+   paragraphs; the trailing space must not take up any visual line width. */
+.editorial-line__space { font-size: 0; line-height: 0; letter-spacing: 0; white-space: pre; }
+.editorial-line:last-child, .editorial-line[data-natural] { text-align: start; text-align-last: start; }
+.editorial-line[data-hyphen]::after { content: '‐'; content: '‐' / ''; }
+@media print {
+  .editorial-line { display: inline; white-space: normal; letter-spacing: normal !important; hyphens: auto; }
+  .editorial-line__space { font-size: inherit; line-height: inherit; white-space: normal; }
+  .editorial-line[data-hyphen]::after { content: none; }
+}
