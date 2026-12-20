@@ -4,3 +4,58 @@
 .event-archive__shelf {
   filter: grayscale(var(--archive-grayscale, 1));
 }
+
+/* Only the events catalogue opts into photographic fronts. Keep empty
+   cases (and the complete plain variant) in their original grey finish. */
+.event-archive__shelf[data-appearance="covers"] {
+  filter: none;
+  border-bottom-color: #444;
+  box-shadow: 0 2px 0 #bdbdbd;
+}
+.event-archive__shelf[data-appearance="covers"] .archive-crate:not(.archive-crate--illustrated) {
+  filter: grayscale(1);
+}
+.archive-crate--illustrated {
+  --stock: #b8b6b0;
+  --edge: #83817b;
+  --seam: #85837e;
+  --tape: rgba(235, 231, 218, .78);
+  /* Reserve some uncovered image above the original paper label, even
+     when its date needs a second line. Tall crates keep their old height. */
+  padding-block-start: clamp(68px, 6vw, 84px);
+}
+.archive-crate__cover {
+  position: absolute;
+  z-index: -2;
+  inset: var(--flap) 0 0;
+  inline-size: 100%;
+  block-size: calc(100% - var(--flap));
+  object-fit: cover;
+  filter: saturate(.76);
+  pointer-events: none;
+}
+.archive-crate--frame .archive-crate__cover {
+  inset: 9px;
+  inline-size: calc(100% - 18px);
+  block-size: calc(100% - 18px);
+}
+.archive-crate--illustrated.archive-crate--frame {
+  background: #aaa8a1;
+  box-shadow: inset 0 0 0 8px #b6b3ab, inset 0 0 0 9px #8e8b84;
+}
+.archive-crate--illustrated.archive-crate--frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 9px;
+  background: linear-gradient(56deg, transparent 47.8%, #a5a298 48% 50.8%, #8e8b81 51%, transparent 51.3%);
+  pointer-events: none;
+}
+.archive-crate--illustrated.archive-crate--frame .archive-crate__stamp {
+  z-index: 0;
+  background: #e6e3da;
+}
+@media (max-width: 700px) {
+  .event-archive__shelf[data-appearance="covers"] { box-shadow: none; }
+  .event-archive__shelf[data-appearance="covers"] .event-archive__bay { border-bottom-color: #444; box-shadow: 0 2px 0 #bdbdbd; }
+}

@@ -204,9 +204,22 @@ with sync_playwright() as pw:
     expect(events.locator(".event-leaf--upcoming")).to_have_count(1)
     expect(events.locator(".catalog-toolbar, .mobile-catalog-filters, .folio-topline, .folio-index")).to_have_count(0)
     archive = events.locator(".event-archive")
-    expect(archive.get_by_role("heading", name="Склад")).to_be_visible()
+    expect(archive.get_by_role("heading", name="склад прошедших выставок", exact=True)).to_be_visible()
     expect(archive.locator(".archive-crate")).to_have_count(7)
-    expect(archive.locator(".event-archive__shelf").first).to_have_css("filter", "grayscale(1)")
+    expect(archive.locator(".event-archive__shelf").first).to_have_attribute("data-appearance", "covers")
+    covers = archive.locator(".archive-crate__cover")
+    check(covers.count() > 0, "archive pictures are present")
+    for cover in covers.all():
+        cover.scroll_into_view_if_needed()
+        cover.evaluate("img => img.decode()")
+    # Losing a picture should leave the named, clickable grey box and its date.
+    first_illustrated = archive.locator(".archive-crate--illustrated").first
+    link = first_illustrated.get_attribute("href")
+    first_illustrated.locator("img").dispatch_event("error")
+    plain_box = archive.locator(f'a[href="{link}"]')
+    expect(plain_box.locator(".archive-crate__cover")).to_have_count(0)
+    expect(plain_box).to_have_css("filter", "grayscale(1)")
+    expect(plain_box.locator(".archive-crate__dates")).to_be_visible()
     expect(events.locator(".event-card__image").first).to_have_css("filter", "none")
     for width,height in [(1440,800),(390,844)]:
         page.set_viewport_size({"width":width,"height":height})
@@ -226,7 +239,7 @@ with sync_playwright() as pw:
         expect(stair).to_have_attribute("aria-controls", "events-stock")
         stair.click()
         page.wait_for_function("() => Math.abs(document.querySelector('#events-stock').getBoundingClientRect().top) < 2")
-        heading = archive.get_by_role("heading", name="Склад")
+        heading = archive.get_by_role("heading", name="склад прошедших выставок", exact=True)
         expect(heading).to_be_focused()
         title_box = heading.bounding_box()
         shelf_box = archive.locator(".event-archive__shelf").first.bounding_box()
