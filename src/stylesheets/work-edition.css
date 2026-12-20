@@ -77,7 +77,6 @@
 .work-edition__label dt { color: var(--muted); }
 .work-edition__label dd { overflow-wrap: anywhere; }
 .work-edition__purchase { margin-block-start: clamp(24px, 3.8svh, 40px); }
-.work-edition__purchase .a-cta__label { letter-spacing: 0.025em; }
 .work-edition__front--text .work-edition__masthead, .work-edition__front--text .work-edition__label { grid-column: 2 / span 2; }
 
 /* Marginalia stays behind the sheet and travels with the common parallax.

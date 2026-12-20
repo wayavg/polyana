@@ -91,7 +91,7 @@
   --type-accent-caption-tracking: 0px;
   --type-button-size: 16px;
   --type-button-line: 24px;
-  --type-button-tracking: 0px;
+  --type-button-tracking: .025em;
   --type-body-next-size: 20px;
   --type-body-next-line: 23px;
   --type-body-next-tracking: 0px;
@@ -113,7 +113,7 @@
   --type-h2-outline: var(--text-outline-strong);
   --type-h3-outline: var(--text-outline-medium);
   --type-accent-caption-outline: var(--text-outline-soft);
-  --type-button-outline: var(--text-outline-soft);
+  --type-button-outline: .25px;
   --type-body-next-outline: var(--text-outline-none);
   --type-body-small-outline: var(--text-outline-none);
 

@@ -164,23 +164,35 @@ textarea.a-input {
   font-weight: 700;
 }
 
-/* Keep the compact price label and shared CTA reveal, with a bare arrow. */
+/* Price links keep their size; reversing the print replaces the icon reveal. */
 .a-cta.a-button--price {
-  --cta-gap: calc(var(--space-unit) * 8);
   padding: var(--artwork-price-padding-y) var(--artwork-price-padding-x);
   font: 400 16px/1 var(--font-body);
   text-transform: none;
   white-space: nowrap;
-  gap: 0;
+  box-shadow: inset 0 0 0 2px var(--color-ink);
+  transition: color var(--motion-reveal) var(--motion-roll-up),
+    background-color var(--motion-reveal) var(--motion-roll-up);
 }
-.a-button--price > span:first-child { display: flex; align-items: center; }
-.a-button--price .a-cta__icon { --cta-icon-height: 16px; }
-.a-cta.a-button--price:active .type-v2--inverse { color: currentColor; }
-@media (hover: none) {
-  .a-button--price .a-cta__icon {
-    width: var(--cta-icon-width);
-    margin-inline-start: var(--cta-gap);
-    margin-inline-end: -2px;
+.a-button--price .type-v2--body-small {
+  color: inherit;
+  letter-spacing: var(--type-button-tracking);
+  --type-outline: var(--type-button-outline);
+  --type-outline-color: currentColor;
+  text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  .a-cta.a-button--price:hover {
+    background: var(--color-white);
+    color: var(--color-ink);
   }
-  .a-button--price .a-cta__icon img { opacity: 1; }
+  .a-button--price:hover .type-v2--body-small { text-decoration: underline; }
+}
+.a-cta.a-button--price:is(:focus-visible, :active) {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+.a-button--price:is(:focus-visible, :active) .type-v2--body-small { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .a-cta.a-button--price { transition: none; }
 }

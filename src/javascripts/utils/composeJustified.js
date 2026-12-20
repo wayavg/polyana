@@ -94,22 +94,22 @@ export default function composeJustified(text, width, size, measure) {
   if (!regular) return null
   const space = cachedMeasure(' ')
   const old = edgeQuality(regular, space, size)
-  if (old.largest <= size * .22) return regular
+  if (old.largest <= size * .22 && old.widest <= space * 1.65) return regular
 
-  // Refit conspicuous gaps only. Keep the original breaks if the second
-  // pass costs more in long hyphen runs or creates a new large indentation.
+  // Refit a conspicuous word gap or edge. Keep the original breaks if the
+  // second pass costs more in long hyphen runs or creates a new large dent.
   const tighter = fitParagraph(text, width, size, cachedMeasure, false, true, ends)
   if (!tighter) return regular
   const next = edgeQuality(tighter, space, size)
   return next.score < old.score * .99 && next.largest <= old.largest + size * .08 &&
     next.longest <= Math.max(2, old.longest) && next.chains <= old.chains &&
-    next.hyphens <= old.hyphens + 1 && next.widest <= Math.max(old.widest, space * 1.98)
+    next.hyphens <= old.hyphens + 1 && next.widest <= old.widest + size * .025
     ? tighter : regular
 }
 
 function edgeQuality(lines, space, size) {
   let squared = 0, jumps = 0, previous = null, largest = 0, under = 0
-  let run = 0, longest = 0, chains = 0, hyphens = 0, widest = 0
+  let run = 0, longest = 0, chains = 0, hyphens = 0, widest = 0, wideGaps = 0
   for (const line of lines.slice(0, -1)) {
     const gap = line.uncovered + .4
     squared += (gap / size) ** 2
@@ -117,13 +117,17 @@ function edgeQuality(lines, space, size) {
     previous = gap
     largest = Math.max(largest, gap)
     if (gap > size * .3) under++
-    if (line.gaps) widest = Math.max(widest, space + line.wordSpacing + line.track)
+    if (line.gaps) {
+      const rendered = space + line.wordSpacing + line.track
+      widest = Math.max(widest, rendered)
+      wideGaps += line.gaps * Math.max(0, rendered / space - 1.35) ** 2
+    }
     if (line.hyphen) hyphens++
     run = line.hyphen ? run + 1 : 0
     longest = Math.max(longest, run)
     if (run >= 3) chains++
   }
-  return { score: squared + .2 * jumps + .75 * (largest / size) ** 2 + .08 * under,
+  return { score: squared + .2 * jumps + .75 * (largest / size) ** 2 + .08 * under + .38 * wideGaps,
     largest, longest, chains, hyphens, widest }
 }
 
@@ -134,9 +138,6 @@ function fitParagraph(text, width, size, measure, allowOrphan, edgeFit, ends) {
   const best = Array.from({ length: ends.length }, () => [])
   best[0][0] = { score: 0, run: 0 }
   const space = measure(' '), maxTrack = size * .012
-  // Bound the *rendered* gaps, including the fractional stretching across
-  // NBSPs, rather than opting a whole hyphenated line out of justification.
-  const maxExtraSpace = Math.max(0, (edgeFit ? Math.min(.58 * size, 2.25 * space) : .58 * size) - space)
   // A small reduction of ordinary word space can fit the next syllable or
   // word without compressing lettering. It must still be a clear word gap.
   const minExtraSpace = -Math.min(size * (edgeFit ? .125 : .10), space * (edgeFit ? .5 : .42))
@@ -163,6 +164,12 @@ function fitParagraph(text, width, size, measure, allowOrphan, edgeFit, ends) {
       const track = last ? 0 : Math.min(maxTrack, Math.max(0,
         (spare - gaps * size * .06) / Math.max(1, characters)))
       const stretch = (spare - track * characters) / Math.max(1, gaps)
+      // A few very wide spaces make visible holes even on an otherwise
+      // well-filled line. Cap the painted gap, including the glyph's normal
+      // advance and tracking. Sparse lines get a stricter ceiling.
+      const sparse = gaps <= 3
+      const gapLimit = Math.min(size * (sparse ? .42 : .48), space * (sparse ? 1.75 : 1.92))
+      const maxExtraSpace = Math.max(0, gapLimit - space - track)
       const wordSpacing = last || !gaps ? 0 : Math.min(stretch, maxExtraSpace)
       const uncovered = Math.max(0, spare - track * characters - wordSpacing * gaps)
       const ragged = !last && uncovered > 1
@@ -176,7 +183,10 @@ function fitParagraph(text, width, size, measure, allowOrphan, edgeFit, ends) {
         : end.split ? .45 : 0
       const resplit = start.hyphen && end.hyphen && start.wordAt === end.wordAt ? 7 : 0
       const lastLength = last && i && natural < width * .26 ? 2.7 * (1 - natural / (width * .26)) : 0
-      const irregular = uncovered > 1 ? 2.8 + (edgeFit ? 16 : 5.2) * (uncovered / size) ** 2 : 0
+      // A soft edge a few pixels short is more readable than another
+      // forced split or a conspicuous hole. Large dents still cost more.
+      const softEdge = Math.max(0, uncovered / size - .12)
+      const irregular = softEdge ? 1.3 + (edgeFit ? 14 : 6.8) * softEdge ** 2 : 0
       const cost = last ? lastLength : 1 + spacingCost + irregular + split + resplit
       for (const previous of best[i]) {
         if (!previous) continue
