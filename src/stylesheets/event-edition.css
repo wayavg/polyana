@@ -23,7 +23,7 @@
   color: var(--color-text-muted-next);
   font: 400 16px/1.26 var(--font-body);
 }
-.event-edition__intro, .event-edition__essay-text, .event-edition__venue,
+.event-edition__intro, .event-edition__essay-text,
 .event-edition__stage, .event-edition__person, .event-edition__actions { display: grid; gap: var(--edition-copy-gap); justify-items: start; }
 .event-edition__intro { gap: clamp(16px, 3svh, 28px); }
 .event-edition__visit { display: grid; gap: 12px; margin: 0; font-variant-numeric: tabular-nums; }
@@ -139,7 +139,6 @@
   .event-edition__portrait { grid-area: 1 / 4 / 3 / 5; --edition-image-limit: 35svh; }
   .event-edition__essay-text { grid-area: 2 / 3 / 5 / 5; }
   .event-edition__programme { grid-area: 2 / 1 / 5 / 4; }
-  .event-edition__venue { grid-area: 3 / 4 / 5 / 5; align-self: end; }
 
   .event-edition__spread--people .event-edition__section-title {
     grid-area: 2 / 1 / 3 / 3;

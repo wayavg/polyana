@@ -181,11 +181,6 @@ export default function P_NonPlacesPage({ exhibition }) {
             <div><Head level="h3">{title}</Head><p className="event-edition__small">{detail}</p></div>
           </li>)}
         </ul>
-        <div className="event-edition__venue">
-          <p className="event-edition__small">место проведения</p>
-          <Copy>{SPACE.city},<br />{SPACE.address}</Copy>
-          <A_EditorialLink to={paths.events}>все выставки</A_EditorialLink>
-        </div>
       </Spread>
       <O_HomeFooter />
     </T_ExhibitionLayout>
