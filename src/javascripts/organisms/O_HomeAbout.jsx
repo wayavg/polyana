@@ -19,8 +19,8 @@ export default function O_HomeAbout({ greenPhoto, brightPhoto }) {
           <A_EditorialLink to={paths.about} className="home-about__link">читать историю</A_EditorialLink>
         </div>
       </div>
-      {greenPhoto && <img className="home-about__photo home-about__photo--green" src={greenPhoto} alt="Команда Поляны на фоне зелёной инсталляции" />}
-      {brightPhoto && <img className="home-about__photo home-about__photo--bright" src={brightPhoto} alt="Команда Поляны на фоне яркой инсталляции" />}
+      {greenPhoto && <img className="home-about__photo home-about__photo--green" src={greenPhoto} width={328} height={272} loading="lazy" alt="Команда Поляны на фоне зелёной инсталляции" />}
+      {brightPhoto && <img className="home-about__photo home-about__photo--bright" src={brightPhoto} width={328} height={387} loading="lazy" alt="Команда Поляны на фоне яркой инсталляции" />}
     </T_HorizontalLayout>
   )
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
 import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
@@ -31,7 +31,7 @@ export default function O_HomeAddress() {
           </A_EditorialLink>
         </div>
       </div>
-      {artwork && <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)}
+      {artwork && <M_HomeArtwork artwork={artwork} artworkHref={paths.artwork(artwork.id)}
         showPrice className="home-address__artwork home-works__card" />}
     </T_HorizontalLayout>
   )

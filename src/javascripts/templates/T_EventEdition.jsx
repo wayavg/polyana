@@ -140,7 +140,7 @@ export default function T_EventEdition({ edition }) {
         width={people[1].portraitSize?.[0]} height={people[1].portraitSize?.[1]} />
       <Person person={people[1]} className="event-edition__person--curator" />
     </Spread> : groups(people, 4).map((group, index) =>
-      <Spread key={group[0].name} name="people" label={label('people')} index={4 + index} note={index === 0 ? ink[4] : undefined}>
+      <Spread key={group[0].name} name="people" label={index === 0 ? label('people') : undefined} index={4 + index} note={index === 0 ? ink[4] : undefined}>
         {index === 0 && <Title id={label('people')}>{peopleHeading}</Title>}
         <div className="event-edition__people-list">
           {group.map(person => <Person key={person.name} person={person} />)}
@@ -156,7 +156,7 @@ export default function T_EventEdition({ edition }) {
     </Spread>}
 
     {groups(works, 2).map((pair, index) =>
-      <Spread key={pair[0].id} name={index === 0 ? 'works' : 'works-next'} label={label('works')} index={1} note={ink[1]}>
+      <Spread key={pair[0].id} name={index === 0 ? 'works' : 'works-next'} label={index === 0 ? label('works') : undefined} index={1} note={ink[1]}>
         {index === 0 && <Title id={label('works')}>избранные произведения</Title>}
         {pair.map((work, i) =>
           <M_ArtworkCard key={work.id} className={'event-edition__work event-edition__work--' + (i + (index === 0 ? 1 : 3))}
@@ -169,7 +169,7 @@ export default function T_EventEdition({ edition }) {
         <Photo key={photo.src} className={i === 0 ? 'event-edition__hall' : 'event-edition__fragment'} {...photo} />)}
     </Spread>}
     {photos.slice(2).map(photo =>
-      <Spread key={photo.src} name="photos-next" label={label('photos')} index={7} note={ink[7]}>
+      <Spread key={photo.src} name="photos-next" index={7} note={ink[7]}>
         <Photo className="event-edition__passage" {...photo} />
       </Spread>)}
 

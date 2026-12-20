@@ -30,6 +30,7 @@ export default function O_HomeHero() {
       {HERO_ARTWORK && (
         <M_HomeArtwork
           artwork={HERO_ARTWORK}
+          priority
           artworkHref={paths.artwork(HERO_ARTWORK.id)}
           showPrice
         />

@@ -1,7 +1,7 @@
 import React from 'react'
 import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
-import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
@@ -30,7 +30,7 @@ export default function O_HomeWorks({ group = 'first' }) {
       {link && <A_EditorialLink to={paths.works} className="home-works__catalog-link home-works__link">перейти ко всем работам</A_EditorialLink>}
       {slots.map(([slug, position]) => {
         const artwork = ARTWORKS.find(work => work.slug === slug && work.image)
-        return artwork && <M_ArtworkCard key={slug} artwork={artwork} artworkHref={paths.artwork(artwork.id)}
+        return artwork && <M_HomeArtwork key={slug} artwork={artwork} artworkHref={paths.artwork(artwork.id)}
           showPrice className={'home-works__card home-works__slot home-works__slot--' + position} />
       })}
 

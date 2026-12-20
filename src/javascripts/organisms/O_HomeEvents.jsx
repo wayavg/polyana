@@ -24,7 +24,7 @@ export default function O_HomeEvents({ eventId = 'non-places', showIntro = true 
           <A_EditorialLink to={paths.events} className="home-events__link">перейти ко всем проектам</A_EditorialLink>
         </div>
       </header>}
-      <M_EventCard event={event} artist={artist} className="home-events__card"
+      <M_EventCard event={event} artist={artist} className="home-events__card" imageLoading="lazy"
         statusLabel={event.prototypeStatusLabel} />
     </T_HorizontalLayout>
   )

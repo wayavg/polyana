@@ -7,16 +7,22 @@ import { paths } from '../router/paths.js'
 
 // Figma 686:3416 — shared caption with default and hover states.
 // The parent chooses the card's position in the spatial grid.
-export default function M_ArtworkCard({ artwork, className = '', artworkHref, showPrice = false }) {
+export default function M_ArtworkCard({ artwork, className = '', artworkHref, showPrice = false, imageProps, mobileSrcSet }) {
   const price = artwork.priceLabel || formatArtworkPrice(artwork.price)
-  const image = artwork.image ? (
-    <img className="artwork-card__image" src={artwork.image} alt={artwork.title} />
+  const artworkImage = artwork.image ? (
+    <img className="artwork-card__image" src={artwork.image} alt={artwork.title} {...imageProps} />
   ) : (
     <div className="artwork-card__image artwork-card__placeholder" role="img"
       aria-label="Изображение произведения пока не подключено">
       Изображение произведения
     </div>
   )
+  const image = artwork.image && mobileSrcSet ? (
+    <picture className="artwork-card__picture">
+      <source media="(max-width: 700px)" type="image/webp" srcSet={mobileSrcSet} sizes="100vw" />
+      {artworkImage}
+    </picture>
+  ) : artworkImage
   const author = (
     <A_Typography system="v2" variant="artwork-author" as="span" tone="ink">
       {artwork.artist}

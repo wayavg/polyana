@@ -10,7 +10,7 @@ export const HOME_MEDIA = {
   greenPhoto: find('team-green.png') || find('team-green.webp'),
   brightPhoto: find('team-bright.png') || find('team-bright.webp'),
   historyPhoto: find('team-bright-history.webp') || find('team-bright.png') || find('team-bright.webp'),
-  texture: find('home-texture.png') || find('home-texture.webp'),
+  texture: find('home-texture.webp') || find('home-texture.png'),
   paradisePhoto: find('paradise-exhibition.png') || find('paradise-exhibition.webp'),
   exitGraphic: find('home-exit.svg'),
   handwritten: find('podpod-29-100-outline.otf')

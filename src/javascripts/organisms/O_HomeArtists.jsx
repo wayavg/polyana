@@ -2,7 +2,7 @@ import React from 'react'
 import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import A_Typography from '../atoms/A_Typography.jsx'
 import M_ArtistCard from '../molecules/M_ArtistCard.jsx'
-import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
+import M_HomeArtwork from '../molecules/M_HomeArtwork.jsx'
 import T_HorizontalLayout from '../templates/T_HorizontalLayout.jsx'
 import { ARTISTS } from '../data/artists.js'
 import { ARTWORKS } from '../data/artworks.js'
@@ -35,7 +35,7 @@ export default function O_HomeArtists() {
       <>
         <M_ArtistCard artist={artist} className="home-artists__card" />
         {artwork && (
-          <M_ArtworkCard artwork={artwork} artworkHref={paths.artwork(artwork.id)}
+          <M_HomeArtwork artwork={artwork} artworkHref={paths.artwork(artwork.id)}
             className={'home-artists__work home-artists__work--' + layout}
             showPrice />
         )}
@@ -57,7 +57,7 @@ export default function O_HomeArtists() {
           <div className="home-artists__author-group">{featured}</div>
         ) : featured}
         {adjacentArtwork && (
-          <M_ArtworkCard artwork={adjacentArtwork} artworkHref={paths.artwork(adjacentArtwork.id)}
+          <M_HomeArtwork artwork={adjacentArtwork} artworkHref={paths.artwork(adjacentArtwork.id)}
             className="home-artists__work home-artists__work--neighbour"
             showPrice />
         )}

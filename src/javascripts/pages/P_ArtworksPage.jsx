@@ -129,7 +129,7 @@ export default function P_ArtworksPage() {
     kinds={includeActiveOption('kind', mobileKindOptions, mobileKind)}
     authors={includeActiveOption('author', options.author, author)}
     hasFilters={hasFilters} onChange={set} onReset={reset} />
-    : <div ref={desktopToolbarRef} className="catalog-toolbar">
+    : <div ref={desktopToolbarRef} className="catalog-toolbar" role="region" aria-label="Фильтры каталога работ">
     <div className="catalog-filters-desktop">
       <CatalogChipGroup label="Вид работы" allLabel="Все"
         items={includeActiveOption('kind', desktopKindOptions, kind)} value={kind}

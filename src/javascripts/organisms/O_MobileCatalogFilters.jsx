@@ -156,7 +156,7 @@ export default function O_MobileCatalogFilters({ kind, author, kinds, authors, h
     window.scrollTo(0, Math.max(0, dest))
   }, [kind, author])
 
-  return <div ref={toolbarRef} className="mobile-catalog-filters" role="group" aria-label="Фильтры каталога">
+  return <div ref={toolbarRef} className="mobile-catalog-filters" role="region" aria-label="Фильтры каталога работ">
     <CatalogSelect label="Вид работы и материал" open={openField === 'kind'}
       onOpen={() => setOpenField('kind')} onClose={() => closeField('kind')} allLabel="Все виды" items={kinds} value={kind}
       onChange={value => change('kind', kind, value)} format={formatKind} />

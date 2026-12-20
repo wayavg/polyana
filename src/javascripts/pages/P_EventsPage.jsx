@@ -48,7 +48,7 @@ export default function P_EventsPage() {
     <header className="folio-intro"><h1>выставки<br/>и проекты</h1></header>
     {featured.map(event => <section key={event.id} ref={el => { destinations.current[event.state] = el }}
       aria-label={EVENT_STATES[event.state]} className={'folio-leaf event-leaf event-leaf--' + event.state}>
-      <M_EventCard event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)} statusLabel={programmeLabel(event)} />
+      <M_EventCard headingAs="h2" event={event} artist={ARTISTS.find(artist => artist.id === event.artistId)} statusLabel={programmeLabel(event)} />
     </section>)}
     {archive.length > 0 && <>
       <div className="event-stock-cue">

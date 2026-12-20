@@ -4,7 +4,7 @@ import A_Typography from './A_Typography.jsx'
 import enterPictogram from '../../assets/images/cta-enter.svg'
 
 export default function A_CTAButton({
-  children, to, variant = 'accent', className = '', type = 'button', ...props
+  children, to, variant = 'accent', className = '', type = 'button', pictogram, ...props
 }) {
   const Tag = to ? Link : 'button'
   const showPictogram = variant === 'accent' || variant === 'secondary'
@@ -16,7 +16,7 @@ export default function A_CTAButton({
       </A_Typography>
       {showPictogram && (
         <span className="a-cta__icon" aria-hidden="true">
-          <img src={enterPictogram} alt="" width={57} height={32} />
+          {pictogram ?? <img src={enterPictogram} alt="" width={57} height={32} />}
         </span>
       )}
     </Tag>

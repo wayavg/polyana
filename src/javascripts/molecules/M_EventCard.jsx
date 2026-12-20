@@ -5,7 +5,7 @@ import exitPictogram from '../../assets/images/cta-exit.svg'
 import { paths } from '../router/paths.js'
 import formatRussianText from '../utils/formatRussianText.js'
 
-export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel, headingAs, headingId, linkLabel, onClick, interactive = true }) {
+export default function M_EventCard({ event, artist, className = '', statusLabel = event.statusLabel, headingAs, headingId, linkLabel, onClick, interactive = true, imageLoading }) {
   const Tag = interactive ? Link : 'div'
   const linkProps = interactive ? {
     to: paths.event(event.id), onClick, 'aria-label': linkLabel || 'Открыть выставку «' + event.title + '»'
@@ -13,7 +13,7 @@ export default function M_EventCard({ event, artist, className = '', statusLabel
   return (
     <Tag {...linkProps} className={['event-card', !interactive && 'event-card--static', className].filter(Boolean).join(' ')}>
       {event.image && (
-        <img className="event-card__image" src={event.image}
+        <img className="event-card__image" src={event.image} loading={imageLoading}
           alt={event.imageAlt || event.title} />
       )}
       <div className="event-card__schedule">

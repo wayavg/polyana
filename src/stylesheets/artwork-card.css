@@ -8,6 +8,7 @@
   gap: var(--artwork-image-gap);
   margin: 0;
 }
+.artwork-card__picture { display: contents; }
 .artwork-card__image {
   width: 100%;
   aspect-ratio: 328 / 458;
