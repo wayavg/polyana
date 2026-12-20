@@ -98,7 +98,7 @@
   .event-edition__work--3 { grid-area: 1 / 2 / 4 / 4; align-self: center; --work-limit: 49svh; }
   .event-edition__work--4 { grid-area: 2 / 4 / 5 / 5; align-self: end; }
   .event-edition__about-content {
-    grid-area: 2 / 1 / 5 / 4;
+    grid-area: 2 / 2 / 5 / 5;
     grid-template-columns: subgrid;
   }
   .event-edition__about-intro { grid-column: 1 / span 2; }

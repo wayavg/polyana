@@ -128,6 +128,22 @@ export default function P_NonPlacesPage({ exhibition }) {
         </div>
       </Spread>
 
+      <Spread name="people" label="non-places-people" index={4}>
+        <Title id="non-places-people">участники</Title>
+        <div className="event-edition__person event-edition__person--artist">
+          <p className="event-edition__small">художница</p>
+          <Head level="h3">Анна Гончарова</Head>
+          <Copy>Автор выставки и представленных произведений. В проекте соединяются живопись, инсталляции и видеоарт.</Copy>
+          <A_EditorialLink to={artistPath}>к художнице</A_EditorialLink>
+        </div>
+        <Photo className="event-edition__portrait" src={curator} alt="Александра Зайцева" />
+        <div className="event-edition__person event-edition__person--curator">
+          <p className="event-edition__small">куратор</p>
+          <Head level="h3">Александра Зайцева</Head>
+          <Copy>Куратор выставки и автор оригинального кураторского текста NON-PLACES.</Copy>
+        </div>
+      </Spread>
+
       <Spread name="essay" label="non-places-essay" index={5}>
         <Title id="non-places-essay">кураторский взгляд</Title>
         <p className="event-edition__small event-edition__by-credit">По тексту Александры Зайцевой</p>
@@ -156,22 +172,6 @@ export default function P_NonPlacesPage({ exhibition }) {
 
       <Spread name="photos-next" label="non-places-photos" index={7}>
         <Photo className="event-edition__passage" src={passage} alt="Проём со светом в пространстве выставки" />
-      </Spread>
-
-      <Spread name="people" label="non-places-people" index={4}>
-        <Title id="non-places-people">участники</Title>
-        <div className="event-edition__person event-edition__person--artist">
-          <p className="event-edition__small">художница</p>
-          <Head level="h3">Анна Гончарова</Head>
-          <Copy>Автор выставки и представленных произведений. В проекте соединяются живопись, инсталляции и видеоарт.</Copy>
-          <A_EditorialLink to={artistPath}>к художнице</A_EditorialLink>
-        </div>
-        <Photo className="event-edition__portrait" src={curator} alt="Александра Зайцева" />
-        <div className="event-edition__person event-edition__person--curator">
-          <p className="event-edition__small">куратор</p>
-          <Head level="h3">Александра Зайцева</Head>
-          <Copy>Куратор выставки и автор оригинального кураторского текста NON-PLACES.</Copy>
-        </div>
       </Spread>
 
       <Spread name="programme" label="non-places-programme" index={6}>
