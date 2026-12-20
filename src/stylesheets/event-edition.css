@@ -25,6 +25,9 @@
 }
 .event-edition__intro, .event-edition__essay-text, .event-edition__venue,
 .event-edition__stage, .event-edition__person, .event-edition__actions { display: grid; gap: var(--edition-copy-gap); justify-items: start; }
+.event-edition__facts, .event-edition__visit { display: grid; }
+.event-edition__facts { gap: 8px; }
+.event-edition__visit { gap: 2px; font: 400 16px/1.26 var(--font-body); font-variant-numeric: tabular-nums; }
 .event-edition__intro { gap: clamp(16px, 3svh, 32px); }
 .event-edition__badges { display: flex; flex-wrap: wrap; gap: 8px; max-inline-size: 100%; }
 .event-edition__badge {
@@ -36,10 +39,7 @@
 }
 .event-edition__date { font-variant-numeric: tabular-nums; }
 .event-edition__actions { gap: 4px; }
-.event-edition__ink-filter { position: absolute; pointer-events: none; }
 .folio--event-edition .event-edition__heading {
-  filter: url(#non-places-ink-imprint);
-  text-shadow: .35px .45px .65px rgba(14, 14, 14, .44);
   font-size: clamp(34px, min(5.2vw, 8svh), var(--type-h2-size));
   text-transform: lowercase; line-height: .96; overflow-wrap: break-word;
 }
@@ -135,10 +135,14 @@
     object-position: right center;
   }
 }
+@media (min-width: 701px) and (max-height: 700px) {
+  .event-edition__intro { grid-row: 1 / -1; align-self: stretch; align-content: center; padding-block-start: 54px; gap: 8px; }
+  .event-edition__intro .event-edition__badge { padding-block: 4px; }
+  .event-edition__facts { gap: 4px; }
+}
 @media (min-width: 701px) and (max-height: 610px) {
   .folio--event-edition { --edition-copy-gap: 10px; }
   .event-edition__spread .event-edition__copy { font-size: 16px; }
-  .event-edition__intro { gap: 10px; }
   .event-edition__work { --work-limit: 35svh; }
   .event-edition__programme { gap: 10px; }
   .event-edition__work .type-v2--artwork-author { font-size: 18px; }

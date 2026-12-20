@@ -31,6 +31,15 @@
   font-weight: var(--weight-body-regular);
 }
 
+/* The shared NON-PLACES ink imprint affects letter edges, not text metrics. */
+.typography-effects { position: absolute; pointer-events: none; }
+@media screen and (forced-colors: none) {
+  :where(h1, h2, h3, h4, .type-v2--h1, .type-v2--h2, .type-v2--h3) {
+    filter: url(#polyana-heading-imprint);
+    text-shadow: .35px .45px .65px rgba(14, 14, 14, .44);
+  }
+}
+
 /* All headings in the new visual system are lowercase. */
 .type-v2--h1,
 .type-v2--h2,

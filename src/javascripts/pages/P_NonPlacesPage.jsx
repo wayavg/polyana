@@ -5,6 +5,7 @@ import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import M_ArtworkCard from '../molecules/M_ArtworkCard.jsx'
 import O_HomeFooter from '../organisms/O_HomeFooter.jsx'
 import O_PurchaseDialog from '../organisms/O_PurchaseDialog.jsx'
+import { SPACE } from '../data/space.js'
 import { ARTWORKS } from '../data/artworks.js'
 import { paths } from '../router/paths.js'
 import hall from '../../assets/images/non-places-hall.webp'
@@ -19,11 +20,13 @@ const stages = [
   ['вовлечение', 'Материальные следы и пространственные элементы.'],
   ['замедление', 'Внимание к моменту «здесь и сейчас».']
 ]
+const viewing = ['4–6 февраля', '18:00–21:00', 'часы экспозиции', 'Вход свободный']
+const closing = ['7 февраля', '19:00–22:00', 'финисаж', 'Перформанс Анны Гончаровой']
 const programme = [
   ['24 января', '19:00', 'вернисаж', 'DJ Yasenovskaya и Saintnuit'],
   ['25 января', '18:00', 'экскурсия', 'С Анной Гончаровой'],
-  ['4–6 февраля', '18:00–21:00', 'часы экспозиции', 'Вход свободный'],
-  ['7 февраля', '19:00–22:00', 'финисаж', 'Перформанс Анны Гончаровой']
+  viewing,
+  closing
 ]
 const ink = [
   'знакомый проём, непривычный свет. уже не так ясно, где заканчивается комната.',
@@ -85,14 +88,6 @@ export default function P_NonPlacesPage({ exhibition }) {
       artworkHref={paths.artwork(work.id)} onPurchase={setSelected} />)
 
   return <>
-    <svg className="event-edition__ink-filter" width="0" height="0" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="non-places-ink-imprint" x="-4%" y="-12%" width="108%" height="124%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency=".17 .23" numOctaves="2" seed="12" result="paperGrain" />
-          <feDisplacementMap in="SourceGraphic" in2="paperGrain" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-    </svg>
     <T_ExhibitionLayout title={exhibition.title} horizontal wheelAcrossLayout showTopline={false} className="folio--event-edition">
       <Spread name="hero" label="non-places-title" index={0}>
         <header className="event-edition__intro" id="non-places-title">
@@ -101,7 +96,14 @@ export default function P_NonPlacesPage({ exhibition }) {
             <p className="event-edition__badge">{exhibition.type}</p>
           </div>
           <Head level="h1">{exhibition.title}</Head>
-          <p>Куратор: {exhibition.curator}</p>
+          <div className="event-edition__facts">
+            <p>Куратор: {exhibition.curator}</p>
+            <div className="event-edition__visit">
+              <p>{SPACE.city}, {SPACE.address}</p>
+              <p>Посещение: {viewing[0]}, {viewing[1]}</p>
+              <p>Финисаж: {closing[0]}, {closing[1]}</p>
+            </div>
+          </div>
           <Copy>Живопись, инсталляции и видеоарт образуют пространство перехода: прежние формы уже утрачены, а новые ещё не сложились.</Copy>
           <div className="event-edition__actions">
             <Jump target="non-places-works">смотреть произведения</Jump>
@@ -109,14 +111,6 @@ export default function P_NonPlacesPage({ exhibition }) {
           </div>
         </header>
         <Photo src={exhibition.image} alt={exhibition.imageAlt} className="event-edition__cover" />
-      </Spread>
-
-      <Spread name="works" label="non-places-works" index={1}>
-        <Title id="non-places-works">избранные произведения</Title>
-        {artworkCards(featured.slice(0, 2), 1)}
-      </Spread>
-      <Spread name="works-next" label="non-places-works" index={1}>
-        {artworkCards(featured.slice(2), 3)}
       </Spread>
 
       <Spread name="about" label="non-places-about" index={2}>
@@ -131,6 +125,25 @@ export default function P_NonPlacesPage({ exhibition }) {
             </div>)}
           </div>
         </div>
+      </Spread>
+
+      <Spread name="essay" label="non-places-essay" index={5}>
+        <Title id="non-places-essay">кураторский взгляд</Title>
+        <p className="event-edition__small event-edition__by-credit">По тексту Александры Зайцевой</p>
+        <div className="event-edition__essay-text">
+          <Copy>В центре выставки — опыт порога. Привычные формы уже исчезли, а новые ещё не сложились. От прошлого остаются следы, но они не подсказывают, что будет дальше.</Copy>
+          <Copy>Абстрактные формы и архитектурные мотивы дают этому состоянию очертания. Затем в работу включаются материальные следы: они напоминают о незавершённых действиях, потерях и находках.</Copy>
+          <Copy>Выставка не предлагает выхода из неопределённости. В финале она замедляет взгляд и возвращает внимание к тому, что происходит сейчас.</Copy>
+          <A_EditorialLink href="https://t.me/b12b12b12b12b12/603" target="_blank" rel="noopener noreferrer">читать авторский текст</A_EditorialLink>
+        </div>
+      </Spread>
+
+      <Spread name="works" label="non-places-works" index={1}>
+        <Title id="non-places-works">избранные произведения</Title>
+        {artworkCards(featured.slice(0, 2), 1)}
+      </Spread>
+      <Spread name="works-next" label="non-places-works" index={1}>
+        {artworkCards(featured.slice(2), 3)}
       </Spread>
 
       <Spread name="photos" label="non-places-photos" index={3}>
@@ -157,17 +170,6 @@ export default function P_NonPlacesPage({ exhibition }) {
         </div>
       </Spread>
 
-      <Spread name="essay" label="non-places-essay" index={5}>
-        <Title id="non-places-essay">кураторский взгляд</Title>
-        <p className="event-edition__small event-edition__by-credit">По тексту Александры Зайцевой</p>
-        <div className="event-edition__essay-text">
-          <Copy>В центре выставки — опыт порога. Привычные формы уже исчезли, а новые ещё не сложились. От прошлого остаются следы, но они не подсказывают, что будет дальше.</Copy>
-          <Copy>Абстрактные формы и архитектурные мотивы дают этому состоянию очертания. Затем в работу включаются материальные следы: они напоминают о незавершённых действиях, потерях и находках.</Copy>
-          <Copy>Выставка не предлагает выхода из неопределённости. В финале она замедляет взгляд и возвращает внимание к тому, что происходит сейчас.</Copy>
-          <A_EditorialLink href="https://t.me/b12b12b12b12b12/603" target="_blank" rel="noopener noreferrer">читать авторский текст</A_EditorialLink>
-        </div>
-      </Spread>
-
       <Spread name="programme" label="non-places-programme" index={6}>
         <Title id="non-places-programme">программа</Title>
         <ul className="event-edition__programme">
@@ -178,7 +180,7 @@ export default function P_NonPlacesPage({ exhibition }) {
         </ul>
         <div className="event-edition__venue">
           <p className="event-edition__small">место проведения</p>
-          <Copy>Санкт-Петербург,<br />переулок Каховского, 5Б, пом. 9Н</Copy>
+          <Copy>{SPACE.city},<br />{SPACE.address}</Copy>
           <A_EditorialLink to={paths.events}>все выставки</A_EditorialLink>
         </div>
       </Spread>

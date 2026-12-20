@@ -112,6 +112,6 @@
     height: 100lvh;
   }
 }
-.home-scroll :is(h1, h2, h3, p, figcaption):not(.home-notes p) {
+.home-scroll :is(p, figcaption):not(.home-notes p, .type-v2--h1, .type-v2--h2, .type-v2--h3) {
   filter: blur(.25px);
 }
