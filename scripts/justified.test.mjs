@@ -19,7 +19,7 @@ const check = (text, width) => {
     const spaces = (glyphs.match(/[ \u00a0\u202f]/g) || []).length
     const paintedWidth = measure(glyphs) + [...glyphs].length * l.track + spaces * l.wordSpacing
     assert.ok(paintedWidth <= width)
-    if (spaces) assert.ok(4 + l.wordSpacing + l.track >= 2.32 && 4 + l.wordSpacing + l.track <= 9.47201)
+    if (spaces) assert.ok(4 + l.wordSpacing + l.track >= 2 && 4 + l.wordSpacing + l.track <= 9.47201)
     if (i === lines.length - 1) assert.deepEqual([l.track, l.wordSpacing], [0, 0])
   }
   return lines
@@ -57,4 +57,17 @@ test('retain readable fallback if a last fragment is unavoidable', () => {
   const lines = check(text, 100)
   assert.ok(lines.length > 1)
   assert.ok(lines.slice(0, -1).every(line => line.hyphen))
+})
+
+test('straighten a visible interior edge without adding split lines', () => {
+  const text = 'Владимир Горбунов сталкивает академический рисунок с детской непосредственностью и пересматривает привычные правила изображения.'
+  const width = 173
+  const lines = check(text, width)
+  const miss = lines.slice(0, -1).map(l => {
+    const glyphs = l.text.trimEnd() + (l.hyphen ? '‐' : '')
+    const spaces = (glyphs.match(/[ \u00a0\u202f]/g) || []).length
+    return width - measure(glyphs) - [...glyphs].length * l.track - spaces * l.wordSpacing
+  })
+  assert.ok(Math.max(...miss) < 9)
+  assert.equal(lines.filter(l => l.hyphen).length, 3)
 })

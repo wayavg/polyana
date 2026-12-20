@@ -56,7 +56,7 @@
 .home-footer-screen .home-footer__data-link {
   display: block;
   inline-size: fit-content;
-  margin-block-start: 12px;
+  margin-block-start: 4px;
   color: var(--color-text-muted-next);
   text-decoration: none;
 }

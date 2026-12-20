@@ -44,9 +44,6 @@ export default function O_HomeFooter({ feature = null }) {
               </li>
             ))}
           </ul>
-          <A_Typography system="v2" variant="body-small" as={NavLink} to={paths.data} end className="home-footer__data-link">
-            о данных
-          </A_Typography>
         </nav>
       </div>
       <div className="home-footer__social">
@@ -59,6 +56,9 @@ export default function O_HomeFooter({ feature = null }) {
         ) : (
           <A_Typography system="v2" variant="footer-link" tone="ink"><span className="imprint-label">telegram</span> <A_WalkingPictogram /></A_Typography>
         )}
+        <A_Typography system="v2" variant="body-small" as={NavLink} to={paths.data} end className="home-footer__data-link">
+          о данных
+        </A_Typography>
       </div>
       {feature}
     </T_HorizontalLayout>

@@ -81,12 +81,53 @@ function possibleEnds(text) {
 // With standard string contents only. Markup, links, user-selectable forms
 // and web fonts without a usable measurement surface keep native wrapping.
 export default function composeJustified(text, width, size, measure) {
-  return fitParagraph(text, width, size, measure, false)
+  if (!text || text.length > 12000 || !width || width < size * 6) return null
+  const measured = new Map()
+  const cachedMeasure = line => {
+    if (measured.has(line)) return measured.get(line)
+    const result = measure(line)
+    if (measured.size < 4096) measured.set(line, result)
+    return result
+  }
+  const ends = possibleEnds(text)
+  const regular = fitParagraph(text, width, size, cachedMeasure, false, false, ends)
+  if (!regular) return null
+  const space = cachedMeasure(' ')
+  const old = edgeQuality(regular, space, size)
+  if (old.largest <= size * .22) return regular
+
+  // Refit conspicuous gaps only. Keep the original breaks if the second
+  // pass costs more in long hyphen runs or creates a new large indentation.
+  const tighter = fitParagraph(text, width, size, cachedMeasure, false, true, ends)
+  if (!tighter) return regular
+  const next = edgeQuality(tighter, space, size)
+  return next.score < old.score * .99 && next.largest <= old.largest + size * .08 &&
+    next.longest <= Math.max(2, old.longest) && next.chains <= old.chains &&
+    next.hyphens <= old.hyphens + 1 && next.widest <= Math.max(old.widest, space * 1.98)
+    ? tighter : regular
 }
 
-function fitParagraph(text, width, size, measure, allowOrphan) {
-  if (!text || text.length > 12000 || !width || width < size * 6) return null
-  const ends = possibleEnds(text)
+function edgeQuality(lines, space, size) {
+  let squared = 0, jumps = 0, previous = null, largest = 0, under = 0
+  let run = 0, longest = 0, chains = 0, hyphens = 0, widest = 0
+  for (const line of lines.slice(0, -1)) {
+    const gap = line.uncovered + .4
+    squared += (gap / size) ** 2
+    if (previous != null) jumps += ((gap - previous) / size) ** 2
+    previous = gap
+    largest = Math.max(largest, gap)
+    if (gap > size * .3) under++
+    if (line.gaps) widest = Math.max(widest, space + line.wordSpacing + line.track)
+    if (line.hyphen) hyphens++
+    run = line.hyphen ? run + 1 : 0
+    longest = Math.max(longest, run)
+    if (run >= 3) chains++
+  }
+  return { score: squared + .2 * jumps + .75 * (largest / size) ** 2 + .08 * under,
+    largest, longest, chains, hyphens, widest }
+}
+
+function fitParagraph(text, width, size, measure, allowOrphan, edgeFit, ends) {
   // Keep the cheapest path for each run of 0, 1, 2, or 3+ consecutive
   // split lines. A new line can extend two otherwise identical paths
   // differently, so keeping just one candidate per break loses information.
@@ -95,10 +136,10 @@ function fitParagraph(text, width, size, measure, allowOrphan) {
   const space = measure(' '), maxTrack = size * .012
   // Bound the *rendered* gaps, including the fractional stretching across
   // NBSPs, rather than opting a whole hyphenated line out of justification.
-  const maxExtraSpace = Math.max(0, .58 * size - space)
+  const maxExtraSpace = Math.max(0, (edgeFit ? Math.min(.58 * size, 2.25 * space) : .58 * size) - space)
   // A small reduction of ordinary word space can fit the next syllable or
   // word without compressing lettering. It must still be a clear word gap.
-  const minExtraSpace = -Math.min(size * .10, space * .42)
+  const minExtraSpace = -Math.min(size * (edgeFit ? .125 : .10), space * (edgeFit ? .5 : .42))
   if (!(space > 0)) return null
   for (let i = 0; i < ends.length - 1; i++) {
     if (!best[i].length) continue
@@ -135,25 +176,25 @@ function fitParagraph(text, width, size, measure, allowOrphan) {
         : end.split ? .45 : 0
       const resplit = start.hyphen && end.hyphen && start.wordAt === end.wordAt ? 7 : 0
       const lastLength = last && i && natural < width * .26 ? 2.7 * (1 - natural / (width * .26)) : 0
-      const irregular = uncovered > 1 ? 2.8 + 5.2 * (uncovered / size) ** 2 : 0
+      const irregular = uncovered > 1 ? 2.8 + (edgeFit ? 16 : 5.2) * (uncovered / size) ** 2 : 0
       const cost = last ? lastLength : 1 + spacingCost + irregular + split + resplit
       for (const previous of best[i]) {
         if (!previous) continue
         const run = end.split ? Math.min(3, previous.run + 1) : 0
-        const consecutive = run === 2 ? 3.2 : run === 3 ? (previous.run === 3 ? 12 : 7) : 0
+        const consecutive = (run === 2 ? 3.2 : run === 3 ? (previous.run === 3 ? 12 : 7) : 0) * (edgeFit ? 1.8 : 1)
         const score = previous.score + cost + consecutive
         if (!best[j][run] || score < best[j][run].score)
-          best[j][run] = { score, at: i, previous, run, track, wordSpacing, ragged }
+          best[j][run] = { score, at: i, previous, run, track, wordSpacing, ragged, uncovered, gaps }
       }
     }
   }
   let state = best.at(-1)[0]
-  if (!state) return allowOrphan ? null : fitParagraph(text, width, size, measure, true)
+  if (!state) return allowOrphan ? null : fitParagraph(text, width, size, measure, true, edgeFit, ends)
   const lines = []
   for (let j = ends.length - 1; j > 0;) {
-    const { at, previous, track, wordSpacing, ragged } = state
+    const { at, previous, track, wordSpacing, ragged, uncovered, gaps } = state
     lines.push({ text: text.slice(ends[at].at, ends[j].at),
-      hyphen: !!ends[j].hyphen, ragged, track, wordSpacing })
+      hyphen: !!ends[j].hyphen, ragged, track, wordSpacing, uncovered, gaps })
     j = at
     state = previous
   }
