@@ -1,9 +1,9 @@
 /* A centered stair sign marks the transition without becoming part of the
    stockroom viewport. Its animation still respects reduced motion. */
 .folio--events .folio-document {
-  --stock-title-inset: clamp(104px, 22svh, 200px);
-  --stock-lower-inset: clamp(32px, 8svh, 84px);
-  --stock-shelf-gap: clamp(72px, 16svh, 160px);
+  --stock-title-inset: clamp(92px, 13svh, 148px);
+  --stock-lower-inset: clamp(80px, 13svh, 156px);
+  --stock-shelf-gap: clamp(68px, 9svh, 110px);
   --stock-cue-clearance: clamp(12px, 2.3svh, 24px);
 }
 .folio--events .event-stock-cue {
@@ -27,7 +27,19 @@
 .folio--events .event-archive .event-archive__heading {
   margin-inline-start: 0;
   text-align: center;
-  text-wrap: balance;
+  font-size: clamp(44px, 5.2vw, 88px);
+  line-height: .96;
+}
+.folio--events .event-archive__heading > span { display: block; }
+.folio--events .event-archive__heading > span:last-child { white-space: nowrap; }
+.folio--events .event-archive .archive-crate {
+  min-block-size: calc(var(--face-size) + clamp(6px, 1.25svh, 16px));
+}
+.folio--events .event-archive .archive-crate__label { background: #fff; }
+@media (min-width: 1240px) {
+  .folio--events .event-archive__shelf { padding-inline: 3px; }
+  .folio--events .event-archive .archive-crate--parcel { margin-inline-end: 4%; }
+  .folio--events .event-archive .archive-crate--folio { margin-inline: 3% 1%; }
 }
 .folio--events .event-archive .event-archive__heading:focus-visible {
   outline: 2px solid currentColor;
@@ -55,8 +67,8 @@
 @media (max-height: 680px) {
   .folio--events .folio-document {
     --stock-title-inset: 88px;
-    --stock-lower-inset: clamp(24px, 7svh, 48px);
-    --stock-shelf-gap: clamp(54px, 14svh, 102px);
+    --stock-lower-inset: clamp(56px, 12svh, 84px);
+    --stock-shelf-gap: clamp(48px, 10svh, 72px);
   }
 }
 .folio.folio--events > .folio-document { padding-block-end: 0; }
@@ -67,6 +79,8 @@
     --stock-shelf-gap: clamp(68px, 13svh, 112px);
     --stock-cue-clearance: 12px;
   }
+  .folio--events .event-archive .event-archive__heading { font-size: clamp(36px, 10vw, 60px); }
+  .folio--events .event-archive__heading > span:last-child { font-size: .72em; }
   .folio--events > .home-footer-screen.horizontal-screen {
     grid-template-columns: var(--mobile-grid);
     padding: 0 var(--mobile-inset, 16px) 32px;

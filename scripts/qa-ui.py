@@ -204,7 +204,10 @@ with sync_playwright() as pw:
     expect(events.locator(".event-leaf--upcoming")).to_have_count(1)
     expect(events.locator(".catalog-toolbar, .mobile-catalog-filters, .folio-topline, .folio-index")).to_have_count(0)
     archive = events.locator(".event-archive")
-    expect(archive.get_by_role("heading", name="склад прошедших выставок", exact=True)).to_be_visible()
+    archive_heading = archive.get_by_role("heading", name="склад прошедших выставок", exact=True)
+    expect(archive_heading).to_be_visible()
+    expect(archive_heading.locator("span")).to_have_text(["склад", "прошедших выставок"])
+    expect(archive.locator(".archive-crate__label").first).to_have_css("background-color", "rgb(255, 255, 255)")
     expect(archive.locator(".archive-crate")).to_have_count(7)
     expect(archive.locator(".event-archive__shelf").first).to_have_attribute("data-appearance", "covers")
     covers = archive.locator(".archive-crate__cover")
@@ -251,6 +254,8 @@ with sync_playwright() as pw:
         footer = events.locator("footer.home-footer-screen")
         expect(footer.locator('a[href="tel:+79959827711"]')).to_have_count(1)
         check(events.locator("main footer").count() == 0, "site footer is outside main")
+        shelf_bottom = archive.locator(".event-archive__shelf").last.evaluate("el => el.getBoundingClientRect().bottom")
+        check(footer.bounding_box()["y"] - shelf_bottom >= 55, "the archive shelf has clear space below it")
         if width >= 1240:
             check(footer.bounding_box()["y"] >= height - 2, "stockroom occupies its own screen")
             check(events.locator(".event-leaf--upcoming").evaluate("el => el.getBoundingClientRect().bottom") <= 1,

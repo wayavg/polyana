@@ -61,7 +61,9 @@ export function ExhibitionArchiveRacks({ events, heading, visibleEventIds, appea
 }
 
 export default function O_ExhibitionArchive({ events, sectionRef }) {
-  const heading = <h2 id="event-archive-title" className="event-archive__heading" tabIndex={-1}>склад прошедших выставок</h2>
+  const heading = <h2 id="event-archive-title" className="event-archive__heading" tabIndex={-1}>
+    <span>склад</span>{' '}<span>прошедших выставок</span>
+  </h2>
   return <section id="events-stock" className="event-archive" aria-labelledby="event-archive-title" ref={sectionRef}>
     <ExhibitionArchiveRacks events={events} heading={heading} appearance="covers" />
   </section>
