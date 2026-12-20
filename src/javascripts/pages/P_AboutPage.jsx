@@ -153,7 +153,7 @@ export default function P_AboutPage() {
       <section className="about-grid about-spread about-projects" aria-labelledby="about-projects">
         <AboutHeading id="about-projects" title="Что мы уже сделали" />
         <div className="about-projects__archive">
-          <ExhibitionArchiveRacks events={completedEvents} visibleEventIds={featuredProjectIds} />
+          <ExhibitionArchiveRacks events={completedEvents} visibleEventIds={featuredProjectIds} appearance="covers" />
         </div>
         <div className="about-projects__more"><AboutLink to={paths.events + '?status=past'}>смотреть склад</AboutLink></div>
         <Ink placement="about-ink--projects">{['когда выставка заканчивается, её складывают в коробки.', 'на крышке остаётся имя, внутри — следы работы.', 'из этих коробок однажды можно собрать совсем другой рассказ.']}</Ink>

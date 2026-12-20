@@ -38,7 +38,6 @@
 .folio--events .event-archive .archive-crate {
   min-block-size: calc(var(--face-size) + clamp(6px, 1.25svh, 16px));
 }
-.folio--events .event-archive .archive-crate__label { background: #fff; }
 @media (min-width: 1240px) {
   .folio--events .event-archive__shelf { padding-inline: 3px; }
   .folio--events .event-archive .archive-crate--parcel { margin-inline-end: 4%; }

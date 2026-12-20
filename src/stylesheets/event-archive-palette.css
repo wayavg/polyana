@@ -5,12 +5,15 @@
   filter: grayscale(var(--archive-grayscale, 1));
 }
 
-/* Only the events catalogue opts into photographic fronts. Keep empty
-   cases (and the complete plain variant) in their original grey finish. */
+/* Stockroom and About opt into the same photographic fronts and white
+   labels. Keep empty cases and the plain variant in their original grey. */
 .event-archive__shelf[data-appearance="covers"] {
   filter: none;
   border-bottom-color: #444;
   box-shadow: 0 2px 0 #bdbdbd;
+}
+.event-archive__shelf[data-appearance="covers"] .archive-crate__label {
+  background: #fff;
 }
 .event-archive__shelf[data-appearance="covers"] .archive-crate:not(.archive-crate--illustrated) {
   filter: grayscale(1);
@@ -20,8 +23,10 @@
   --edge: #83817b;
   --seam: #85837e;
   --tape: rgba(235, 231, 218, .78);
-  /* Reserve some uncovered image above the original paper label, even
-     when its date needs a second line. Tall crates keep their old height. */
+}
+.event-archive .archive-crate--illustrated {
+  /* The catalogue has extra room above labels. A curated shelf in the
+     history page keeps the existing box dimensions and vertical rhythm. */
   padding-block-start: clamp(68px, 6vw, 84px);
 }
 .archive-crate__cover {
