@@ -3,7 +3,10 @@
 .folio--events .folio-document {
   --stock-title-inset: clamp(92px, 13svh, 148px);
   --stock-lower-inset: clamp(80px, 13svh, 156px);
-  --stock-shelf-gap: clamp(68px, 9svh, 110px);
+  /* One empty desktop row: the same four tracks, outer margins and
+     three intervening gutters as a viewport-high editorial grid. */
+  --stock-shelf-gap: calc((100svh - 2 * var(--grid-margin-y)
+    - (var(--grid-rows) - 1) * var(--grid-row-gap)) / var(--grid-rows));
   --stock-cue-clearance: clamp(12px, 2.3svh, 24px);
 }
 .folio--events .event-stock-cue {
@@ -68,7 +71,6 @@
   .folio--events .folio-document {
     --stock-title-inset: 88px;
     --stock-lower-inset: clamp(56px, 12svh, 84px);
-    --stock-shelf-gap: clamp(48px, 10svh, 72px);
   }
 }
 .folio.folio--events > .folio-document { padding-block-end: 0; }
