@@ -39,7 +39,7 @@
 .event-edition__copy { max-inline-size: 42ch; }
 .folio--event-edition h2.event-edition__heading { -webkit-text-stroke: calc(var(--type-h2-outline) * 2) var(--type-outline-color, currentColor); }
 .folio--event-edition .event-edition__person .event-edition__copy { font-size: 16px; }
-:is(.event-edition__lead, .event-edition__essay-text > .event-edition__copy) {
+:is(.event-edition__lead, .event-edition__stage > .event-edition__copy, .event-edition__essay-text > .event-edition__copy) {
   text-align: justify;
   text-align-last: start;
   hyphens: auto;
@@ -57,11 +57,13 @@
 .event-edition__section-title:focus { outline: none; }
 .event-edition__about-content, .event-edition__about-intro, .event-edition__about-stages { display: grid; }
 .event-edition__about-content { row-gap: clamp(24px, 5svh, 48px); }
-.event-edition__about-intro { row-gap: 16px; }
+.event-edition__about-intro { row-gap: 16px; align-content: start; }
+.event-edition__about-intro > .event-edition__lead { max-inline-size: none; }
 .event-edition__about-stages { gap: 24px; }
-.event-edition__about-stages .event-edition__stage { gap: 8px; align-content: start; min-inline-size: 0; }
+.event-edition__about-stages .event-edition__stage { gap: 8px; align-content: start; min-inline-size: 0; grid-template-columns: minmax(0, 1fr); }
 
 @media (min-width: 701px) {
+  .event-edition__stage > * { min-inline-size: 0; inline-size: 100%; }
   .folio--event-edition .folio-rail { align-items: stretch; }
   .folio--event-edition .folio-rail > :is(.event-edition__spread, .home-footer-screen) {
     flex: 0 0 100%; width: 100%; height: 100%;
@@ -98,10 +100,13 @@
   .event-edition__about-content {
     grid-area: 2 / 2 / 5 / 5;
     grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    row-gap: var(--grid-row-gap);
+    align-self: stretch;
   }
-  .event-edition__about-intro { grid-column: 1 / span 2; }
-  .event-edition__about-intro .event-edition__section-title { grid-area: auto; padding-block-start: 0; }
-  .event-edition__about-stages { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--grid-column-gap); }
+  .event-edition__about-intro { grid-area: 1 / 1 / 2 / 3; }
+  .event-edition__about-intro .event-edition__section-title { grid-area: auto; align-self: start; padding-block-start: 0; }
+  .event-edition__about-stages { grid-area: 2 / 1 / -1 / -1; grid-template-columns: subgrid; column-gap: var(--grid-column-gap); }
   .folio--event-edition .event-edition__about-stages h3 { font-size: clamp(22px, min(2.4vw, 5svh), var(--type-h3-size)); }
   /* Keep a whole empty track between photographs, including at the spread edge. */
   :is(.event-edition__hall, .event-edition__fragment, .event-edition__passage) img {
@@ -129,15 +134,18 @@
     transform: translateY(var(--grid-margin-y));
     --edition-image-limit: 68svh;
   }
-  .event-edition__person--artist { grid-area: 2 / 2 / 5 / 3; align-self: center; }
+  .event-edition__person--artist { grid-area: 3 / 2 / 5 / 3; align-self: start; }
   .event-edition__person--curator { grid-area: 3 / 4 / 5 / 5; align-self: end; }
   .event-edition__portrait { grid-area: 1 / 4 / 3 / 5; --edition-image-limit: 35svh; }
-  .event-edition__by-credit { grid-area: 2 / 1 / 3 / 3; }
   .event-edition__essay-text { grid-area: 2 / 3 / 5 / 5; }
   .event-edition__programme { grid-area: 2 / 1 / 5 / 4; }
   .event-edition__venue { grid-area: 3 / 4 / 5 / 5; align-self: end; }
 
-  .event-edition__spread--people .event-edition__section-title { grid-column: 1 / 3; }
+  .event-edition__spread--people .event-edition__section-title {
+    grid-area: 2 / 1 / 3 / 3;
+    align-self: start;
+    padding-block-start: 0;
+  }
   .event-edition__photo img { object-position: left center; }
   .event-edition__hero-card {
     grid-area: 1 / 3 / -1 / -1;
@@ -147,12 +155,13 @@
   }
 }
 @media (min-width: 701px) and (max-height: 700px) {
+  .event-edition__about-intro { row-gap: 8px; }
   .event-edition__intro { grid-row: 1 / -1; align-self: stretch; align-content: center; padding-block-start: 54px; gap: 8px; }
   .event-edition__visit { gap: 8px; }
 }
 @media (min-width: 701px) and (max-height: 610px) {
   .folio--event-edition { --edition-copy-gap: 10px; }
-  .event-edition__spread .event-edition__copy { font-size: 16px; }
+  .event-edition__spread .event-edition__copy { font-size: 16px; line-height: 1.18; }
   .event-edition__work { --work-limit: 35svh; }
   .event-edition__programme { gap: 10px; }
   .event-edition__work .type-v2--artwork-author { font-size: 18px; }

@@ -19,9 +19,9 @@ import '../../stylesheets/event-edition.css'
 
 const featured = ['light', 'the-room', 'movement', 'perspective'].map(id => ARTWORKS.find(work => work.id === id)).filter(Boolean)
 const stages = [
-  ['созерцание', 'Абстрактные формы и архитектурные мотивы.'],
-  ['вовлечение', 'Материальные следы и пространственные элементы.'],
-  ['замедление', 'Внимание к моменту «здесь и сейчас».']
+  ['созерцание', 'В живописи угадываются стены, проёмы и перекрытия, но они не складываются в знакомый интерьер. Взгляд то уходит вглубь, то возвращается к поверхности холста.'],
+  ['вовлечение', 'Ткань и детали инсталляции меняют то, как виден зал. Стоит сделать несколько шагов, и знакомые линии и предметы открываются с другой стороны.'],
+  ['замедление', 'Видеоарт предлагает задержаться и заметить перемены, которые легко пропустить на ходу. Неопределённость остаётся, но теперь ей можно дать время.']
 ]
 const viewing = ['4–6 февраля', '18:00–21:00', 'часы экспозиции', 'Вход свободный']
 const closing = ['7 февраля', '19:00–22:00', 'финисаж', 'Перформанс Анны Гончаровой']
@@ -118,11 +118,11 @@ export default function P_NonPlacesPage({ exhibition }) {
         <div className="event-edition__about-content">
           <div className="event-edition__about-intro">
             <Title id="non-places-about">о выставке</Title>
-            <Copy className="event-edition__lead" newspaper>NON-PLACES посвящена переходу и неопределённости. Экспозиция ведёт зрителя от созерцания к вовлечению, а затем к замедлению и вниманию к настоящему моменту.</Copy>
+            <Copy className="event-edition__lead" newspaper>NON-PLACES — выставка о переходе. Прежние формы уже исчезли, а новые ещё не сложились.</Copy>
           </div>
           <div className="event-edition__about-stages">
             {stages.map(([title, description]) => <div key={title} className="event-edition__stage">
-              <Head level="h3">{title}</Head><Copy>{description}</Copy>
+              <Head level="h3">{title}</Head><Copy newspaper>{description}</Copy>
             </div>)}
           </div>
         </div>
@@ -146,7 +146,6 @@ export default function P_NonPlacesPage({ exhibition }) {
 
       <Spread name="essay" label="non-places-essay" index={5}>
         <Title id="non-places-essay">кураторский взгляд</Title>
-        <p className="event-edition__small event-edition__by-credit">По тексту Александры Зайцевой</p>
         <div className="event-edition__essay-text">
           <Copy newspaper>В центре выставки — опыт порога. Привычные формы уже исчезли, а новые ещё не сложились. От прошлого остаются следы, но они не подсказывают, что будет дальше.</Copy>
           <Copy newspaper>Абстрактные формы и архитектурные мотивы дают этому состоянию очертания. Затем в работу включаются материальные следы: они напоминают о незавершённых действиях, потерях и находках.</Copy>
