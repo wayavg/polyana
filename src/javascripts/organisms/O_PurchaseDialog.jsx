@@ -1,9 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import A_CTAButton from '../atoms/A_CTAButton.jsx'
-import A_EditorialLink from '../atoms/A_EditorialLink.jsx'
 import A_WalkingPictogram from '../atoms/A_WalkingPictogram.jsx'
-import { SPACE } from '../data/space.js'
 import exitPictogram from '../../assets/images/cta-exit.svg'
 import A_Typography from '../atoms/A_Typography.jsx'
 import { formatArtworkPrice } from '../molecules/M_PriceDisplay.jsx'
@@ -41,7 +39,6 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
   const [form, setForm] = useState(INITIAL)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
-  const [copyStatus, setCopyStatus] = useState('')
   const closeRef = useRef(null)
   const overlayRef = useRef(null)
   const titleId = useId()
@@ -53,7 +50,6 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
   const followupMotion = useRef(null)
   const followupHeight = useRef(null)
   const successRef = useRef(null)
-  const focusQuestion = useRef(false)
   const onCloseRef = useRef(onClose)
   useEffect(() => { onCloseRef.current = onClose }, [onClose])
   useEffect(() => {
@@ -61,8 +57,6 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     setForm(INITIAL)
     setErrors({})
     setSubmitted(false)
-    setCopyStatus('')
-    focusQuestion.current = false
     const previouslyFocused = document.activeElement
     const oldOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -103,9 +97,6 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     if (submitted) {
       successRef.current?.focus({ preventScroll: true })
       if (overlayRef.current) overlayRef.current.scrollTop = 0
-    } else if (focusQuestion.current) {
-      focusQuestion.current = false
-      formRef.current?.elements.namedItem('question')?.focus()
     }
   }, [submitted])
   useLayoutEffect(() => {
@@ -184,42 +175,10 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
     setErrors(nextErrors)
     const firstInvalid = Object.keys(nextErrors)[0]
     if (firstInvalid) event.currentTarget.elements.namedItem(firstInvalid)?.focus()
-    else {
-      setCopyStatus('')
-      setSubmitted(true)
-    }
+    else setSubmitted(true)
   }
   const questions = (QUESTIONS_BY_PURPOSE[form.purpose] || QUESTIONS_BY_PURPOSE.personal)
     .map((key) => QUESTIONS[key])
-  const subject = `Запрос о работе «${artwork.title}»`
-  const draft = submitted ? [
-    'Здравствуйте!',
-    '',
-    `Меня интересует работа «${artwork.title}»${artwork.artist ? ' (' + artwork.artist + ')' : ''}.`,
-    form.purpose && form.purpose !== 'other' ? ('Выбираю: ' + PURPOSES.find(([key]) => key === form.purpose)[1].toLowerCase()) : null,
-    form.purpose === 'project' && form.space ? ('Пространство: ' + SPACES.find(([key]) => key === form.space)[1]) : null,
-    form.context[form.purpose]?.trim() || null,
-    form.question.trim() || null,
-    '',
-    form.city.trim() ? ('Город: ' + form.city.trim()) : null,
-    'Имя: ' + form.name.trim(),
-    'Контакт для ответа: ' + form.contact.trim()
-  ].filter((line) => line != null).join('\n') : ''
-  const emailHref = 'mailto:' + SPACE.collaborationEmail
-  const draftHref = emailHref + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft)
-
-  async function copyDraft() {
-    try {
-      await navigator.clipboard.writeText(draft)
-      setCopyStatus('Текст скопирован')
-    } catch {
-      setCopyStatus('Текст выделен, его можно скопировать')
-    }
-  }
-  function editDraft() {
-    focusQuestion.current = true
-    setSubmitted(false)
-  }
   function handleBackdrop(event) {
     if (event.target === event.currentTarget) onClose()
   }
@@ -248,45 +207,20 @@ export default function O_PurchaseDialog({ artwork, isOpen, onClose }) {
         </header>
         {submitted ? (
           <section className="inquiry-sheet__success">
-            <h3 ref={successRef} id={confirmationId} tabIndex={-1}
-              className="type-v2 type-v2--h3 inquiry-sheet__confirmation">
-              запрос подготовлен
-            </h3>
-            <div className="inquiry-sheet__next">
+            <div className="inquiry-sheet__success-content">
+              <A_WalkingPictogram />
+              <h3 ref={successRef} id={confirmationId} tabIndex={-1}
+                className="type-v2 type-v2--h3 inquiry-sheet__confirmation">
+                запрос подготовлен
+              </h3>
               <div className="inquiry-sheet__confirmation-work">
                 <A_Typography system="v2" variant="artwork-title">{artwork.title}</A_Typography>
                 {artwork.artist && <A_Typography system="v2" variant="body-small">{artwork.artist}</A_Typography>}
               </div>
-              <A_Typography system="v2" variant="body-small">
-                Откройте черновик в почте и отправьте его, когда будете готовы
-              </A_Typography>
-              <A_EditorialLink className="inquiry-sheet__email" href={draftHref}>
-                открыть письмо
-              </A_EditorialLink>
-              <div className="inquiry-sheet__next-controls">
-                <button type="button" className="inquiry-sheet__text-button" onClick={copyDraft}>
-                  скопировать текст
-                </button>
-                <button type="button" className="inquiry-sheet__text-button" onClick={editDraft}>
-                  изменить запрос
-                </button>
-              </div>
-              <div className="inquiry-sheet__status">
-                <A_Typography system="v2" variant="body-small" role="status">{copyStatus}</A_Typography>
-                {copyStatus && <A_Typography system="v2" variant="body-small">
-                  Написать на <a href={emailHref}>{SPACE.collaborationEmail}</a>
-                </A_Typography>}
-              </div>
-              {copyStatus.startsWith('Текст выделен') && (
-                <textarea className="a-input inquiry-sheet__draft" aria-label="Текст запроса"
-                  ref={(field) => {
-                    if (field) {
-                      field.focus()
-                      field.select()
-                    }
-                  }} value={draft} readOnly rows={5} />
-              )}
             </div>
+            <A_CTAButton variant="solid" className="inquiry-sheet__done" onClick={onClose}>
+              готово
+            </A_CTAButton>
           </section>
         ) : (
           <form className="inquiry-sheet__form" ref={formRef} noValidate onSubmit={submit}>

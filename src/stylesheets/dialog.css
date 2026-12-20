@@ -61,7 +61,7 @@
   filter: brightness(0);
 }
 .inquiry-sheet__close:focus-visible,
-.inquiry-sheet :is(.selectable-option, .inquiry-sheet__text-button, .inquiry-sheet__suggestion):focus-visible,
+.inquiry-sheet :is(.selectable-option, .inquiry-sheet__done, .inquiry-sheet__suggestion):focus-visible,
 .inquiry-sheet .a-input:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
@@ -131,7 +131,7 @@
 .inquiry-sheet__conditional, .inquiry-sheet__question { display: grid; gap: 16px; }
 .inquiry-sheet__suggestions { display: grid; gap: 6px; justify-items: start; }
 .inquiry-sheet__suggestion-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.inquiry-sheet__suggestion, .inquiry-sheet__text-button {
+.inquiry-sheet__suggestion {
   min-height: 36px;
   max-width: 100%;
   border-radius: 0;
@@ -148,16 +148,6 @@
   color: var(--color-white);
   background: var(--color-ink);
   border-color: var(--color-ink);
-}
-.inquiry-sheet__text-button {
-  border: 0;
-  padding: 4px;
-  text-decoration: underline;
-  text-underline-offset: .15em;
-}
-.inquiry-sheet__text-button:is(:hover, :focus-visible, :active) {
-  color: var(--color-white);
-  background: var(--color-ink);
 }
 .inquiry-sheet__fields { row-gap: 16px; }
 .inquiry-sheet__fields > * { grid-column: span 2; }
@@ -185,39 +175,36 @@
 .inquiry-sheet[data-submitted='true'] .inquiry-sheet__header { margin-bottom: 0; }
 .inquiry-sheet__success {
   display: grid;
-  grid-template-rows: 1fr auto 1fr;
+  grid-template-rows: 1fr auto;
   gap: var(--inquiry-gap);
-  min-block-size: clamp(450px, 66svh, 660px);
+  min-block-size: clamp(400px, 62svh, 620px);
   justify-items: center;
   text-align: center;
 }
+.inquiry-sheet__success-content {
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.inquiry-sheet__success-content > .walking-pictogram {
+  block-size: clamp(42px, 5vw, 56px);
+  margin-inline-start: 0;
+}
 .inquiry-sheet__confirmation {
   --type-h3-size: clamp(30px, 4vw, 48px);
-  grid-row: 2;
   line-height: 1;
   overflow-wrap: anywhere;
 }
-.inquiry-sheet__next {
-  grid-row: 3;
+.inquiry-sheet__confirmation-work {
   display: grid;
-  align-self: start;
-  justify-items: center;
-  gap: 12px;
-  min-inline-size: 0;
-  max-inline-size: 44ch;
+  gap: 6px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
-.inquiry-sheet__confirmation-work { display: grid; gap: 6px; }
-.inquiry-sheet__confirmation-work, .inquiry-sheet__status, .inquiry-sheet__next-controls { overflow-wrap: anywhere; }
-.inquiry-sheet__email { display: inline-flex; gap: 6px; min-block-size: 44px; align-items: center; }
-.inquiry-sheet__next-controls { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; }
-.inquiry-sheet__status { min-block-size: 1.2em; }
-.inquiry-sheet__status a { color: inherit; text-underline-offset: .15em; }
-.inquiry-sheet__status a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.inquiry-sheet .inquiry-sheet__draft {
-  width: 100%;
-  line-height: 1.4;
-  resize: vertical;
-}
+.inquiry-sheet__done { min-block-size: 44px; min-inline-size: 120px; }
 @media (max-width: 700px) {
   .purchase-overlay.inquiry-overlay { padding: 8px 0; }
   .purchase-dialog.inquiry-sheet {
@@ -237,8 +224,8 @@
   .inquiry-sheet__work:not(:has(.inquiry-sheet__image)) :is(.inquiry-sheet__caption,.inquiry-sheet__price) { grid-column: 1 / -1; }
   .inquiry-sheet__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .inquiry-sheet .selectable-option { padding-inline: 8px; }
-  .inquiry-sheet__suggestion, .inquiry-sheet__text-button { min-height: 44px; }
-  .inquiry-sheet__success { min-block-size: max(410px, calc(92svh - 104px)); }
+  .inquiry-sheet__suggestion { min-height: 44px; }
+  .inquiry-sheet__success { min-block-size: clamp(280px, 62svh, 560px); }
   .inquiry-sheet .a-cta__icon { width: var(--cta-icon-width); margin-inline-start: var(--cta-gap); margin-inline-end: -2px; }
   .inquiry-sheet .a-cta__icon img { opacity: 1; }
   .inquiry-sheet__fields > * { grid-column: 1 / -1; }
