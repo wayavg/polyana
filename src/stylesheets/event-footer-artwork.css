@@ -18,7 +18,7 @@
   /* Keep the established footer order and align the artwork to the right. */
   .home-footer-screen > .event-footer-artwork {
     grid-column: 2 / -1;
-    grid-row: 4;
+    grid-row: 5;
     grid-template-rows: auto;
   }
 }
