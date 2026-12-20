@@ -15,8 +15,12 @@ const check = (text, width) => {
     assert.ok(l.track >= 0 && l.track <= .192)
     assert.ok(!(l.text.startsWith(' ')))
     assert.ok(!/^[,.;:!?»)}\]]/u.test(l.text))
-    assert.ok(measure(l.text.trimEnd() + (l.hyphen ? '‐' : '')) <= width)
-    if (i === lines.length - 1) assert.equal(l.track, 0)
+    const glyphs = l.text.trimEnd() + (l.hyphen ? '‐' : '')
+    const spaces = (glyphs.match(/[ \u00a0\u202f]/g) || []).length
+    const paintedWidth = measure(glyphs) + [...glyphs].length * l.track + spaces * l.wordSpacing
+    assert.ok(paintedWidth <= width)
+    if (spaces) assert.ok(4 + l.wordSpacing + l.track >= 2.32 && 4 + l.wordSpacing + l.track <= 9.47201)
+    if (i === lines.length - 1) assert.deepEqual([l.track, l.wordSpacing], [0, 0])
   }
   return lines
 }
@@ -30,12 +34,27 @@ test('Latin and Russian dictionary splits do not insert characters into source t
   assert.ok(lines.some(l => l.hyphen))
 })
 test('URLs, abbreviations and alphanumeric names are not split', () => {
-  const text = 'Участники обсудили https://art.ru/anna и\u00a0серии B12 и TEO. Потом кураторы открыли выставку.'
+  const text = 'Участники обсудили https://art.ru/anna и\u00a0серии B12 и TEO. NON-PLACES. Потом кураторы открыли выставку.'
   const lines = check(text, 204)
-  for (const identifier of ['https://art.ru/anna', 'и\u00a0', 'B12','TEO']) {
+  for (const identifier of ['https://art.ru/anna', 'и\u00a0', 'B12','TEO', 'NON-PLACES']) {
     assert.ok(lines.some(l => l.text.includes(identifier)))
   }
 })
 test('gracefully retain native layout for a too-long unbreakable identifier', () => {
   assert.equal(compose('https://gallery.ru/not/a/linebreak', 112, 16, measure), null)
+})
+
+test('a late dictionary split does not leave a final line made of a word ending', () => {
+  const text = 'Давайте дружить! Будем безразмерно рады придумать вместе выставку, кинопоказ или\u00a0что-нибудь, чему ещё нет названия. Пишите, даже если идея пока только на\u00a0салфетке.'
+  for (const width of [144, 216, 248, 304, 355, 362, 380]) {
+    const lines = check(text, width)
+    assert.ok(/(?:^|\s)салфетке\./u.test(lines.at(-1).text), JSON.stringify(lines))
+  }
+})
+
+test('retain readable fallback if a last fragment is unavoidable', () => {
+  const text = 'Непротивопоставление.'
+  const lines = check(text, 100)
+  assert.ok(lines.length > 1)
+  assert.ok(lines.slice(0, -1).every(line => line.hyphen))
 })

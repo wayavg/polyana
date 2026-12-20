@@ -7,7 +7,7 @@ export default function A_JustifiedParagraph({ children, ...props }) {
   // word boundaries and nonbreaking spaces are never edited.
   const text = children.replaceAll('\u00ad', '')
   const ref = useRef(null)
-  const [lines, setLines] = useState(null)
+  const [lines, setLines] = useState(undefined)
   useEffect(() => {
     const node = ref.current
     if (!window.ResizeObserver) return
@@ -25,7 +25,7 @@ export default function A_JustifiedParagraph({ children, ...props }) {
       lastKey = key
       ctx.font = font
       setLines(css.textAlign === 'justify' ? composeJustified(text, width, size,
-        value => ctx.measureText(value).width) : null)
+        value => ctx.measureText(value).width) : undefined)
     }
     const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit) }
     const fontsChanged = () => { lastKey = ''; schedule() }
@@ -42,8 +42,8 @@ export default function A_JustifiedParagraph({ children, ...props }) {
   return <p {...props} ref={ref}>{lines ? lines.map((line, i) => {
     const visible = line.text.trimEnd(), separator = line.text.slice(visible.length)
     return <span key={i} className="editorial-line" data-hyphen={line.hyphen || undefined}
-      data-natural={line.ragged || undefined} style={{ letterSpacing: line.track + 'px' }}>
+      data-natural={line.ragged || undefined} style={{ letterSpacing: line.track + 'px', wordSpacing: line.wordSpacing + 'px' }}>
       {visible}{separator && <span className="editorial-line__space">{separator}</span>}
     </span>
-  }) : children}</p>
+  }) : lines === null ? <span className="editorial-unfit">{children}</span> : children}</p>
 }

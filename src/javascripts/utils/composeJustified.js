@@ -33,6 +33,7 @@ import en from 'hyphen/en-us/index.js'
 
 const cache = new Map()
 const HYPHEN = '‐'
+const weakFragment = (count) => count === 2 ? 1.8 : count === 3 ? .55 : 0
 
 function possibleEnds(text) {
   const ends = [{ at: 0 }]
@@ -46,11 +47,16 @@ function possibleEnds(text) {
       continue
     }
     if (/(?:https?:|www\.|[@_/#=]|[a-z]\.[a-z]|[\p{L}]\d|\d[\p{L}])/iu.test(value)) continue
+    // A title/initialism such as NON-PLACES should not be broken even
+    // at its printed hyphen; the normal boundary before or after works.
+    if (/\p{Lu}/u.test(value) && value === value.toUpperCase()) continue
     for (const match of value.matchAll(/[а-яё]+|[a-z]+|[-‐]/giu)) {
       const [word] = match, at = start + match.index
       if (/^[-‐]$/u.test(word)) {
-        if (/\p{L}/u.test(text[at-1] || '') && /\p{L}/u.test(text[at+1] || ''))
-          ends.push({ at: at + 1 })
+        const before = text[at - 1] || '', after = text[at + 1] || ''
+        if (/\p{L}/u.test(before) && /\p{L}/u.test(after) &&
+            !(/\p{Lu}/u.test(before) && /\p{Lu}/u.test(after)))
+          ends.push({ at: at + 1, split: true })
       } else if (word.length >= 5 && word !== word.toUpperCase()) {
         let splits = cache.get(word)
         if (!splits) {
@@ -61,7 +67,10 @@ function possibleEnds(text) {
           if (cache.size > 4096) cache.clear()
           cache.set(word, splits)
         }
-        for (const offset of splits) ends.push({ at: at + offset, hyphen: true })
+        for (const offset of splits) ends.push({
+          at: at + offset, hyphen: true, split: true, wordAt: at,
+          left: offset, right: word.length - offset
+        })
       }
     }
   }
@@ -72,49 +81,81 @@ function possibleEnds(text) {
 // With standard string contents only. Markup, links, user-selectable forms
 // and web fonts without a usable measurement surface keep native wrapping.
 export default function composeJustified(text, width, size, measure) {
+  return fitParagraph(text, width, size, measure, false)
+}
+
+function fitParagraph(text, width, size, measure, allowOrphan) {
   if (!text || text.length > 12000 || !width || width < size * 6) return null
   const ends = possibleEnds(text)
-  const best = Array(ends.length).fill(null)
-  best[0] = { score: 0 }
-  const space = measure(' '), maxTrack = size * 0.012
+  // Keep the cheapest path for each run of 0, 1, 2, or 3+ consecutive
+  // split lines. A new line can extend two otherwise identical paths
+  // differently, so keeping just one candidate per break loses information.
+  const best = Array.from({ length: ends.length }, () => [])
+  best[0][0] = { score: 0, run: 0 }
+  const space = measure(' '), maxTrack = size * .012
+  // Bound the *rendered* gaps, including the fractional stretching across
+  // NBSPs, rather than opting a whole hyphenated line out of justification.
+  const maxExtraSpace = Math.max(0, .58 * size - space)
+  // A small reduction of ordinary word space can fit the next syllable or
+  // word without compressing lettering. It must still be a clear word gap.
+  const minExtraSpace = -Math.min(size * .10, space * .42)
   if (!(space > 0)) return null
   for (let i = 0; i < ends.length - 1; i++) {
-    if (!best[i]) continue
+    if (!best[i].length) continue
     for (let j = i + 1; j < ends.length; j++) {
-      const line = text.slice(ends[i].at, ends[j].at).trimEnd()
-      const natural = measure(line + (ends[j].hyphen ? HYPHEN : ''))
-      const spare = width - natural - 0.35 // subpixel font/layout rounding
-      if (spare < 0) {
+      const start = ends[i], end = ends[j]
+      const line = text.slice(start.at, end.at).trimEnd()
+      const glyphs = line + (end.hyphen ? HYPHEN : '')
+      const natural = measure(glyphs)
+      const spare = width - natural - .4 // subpixel font/layout rounding
+      const last = j === ends.length - 1
+      const gaps = (line.match(/[ \u00a0\u202f]/g) || []).length
+      // Do not put the remainder of an already split word on a line of its
+      // own at the end of the paragraph (e.g. «фетке.» or «ке.»).
+      if (!allowOrphan && last && start.split && !gaps) continue
+      if (spare < (last ? 0 : gaps * minExtraSpace)) {
         // Removing the discretionary hyphen at the end of the next word may still fit.
-        if (spare < -size) break
+        if (spare < gaps * minExtraSpace - size) break
         continue
       }
-      const last = j === ends.length - 1
-      const gaps = (line.match(/[ \u00a0]/g) || []).length
-      // Some narrow columns need an isolated word (or part of one).
-      // Let this one line remain ragged rather than forfeiting the paragraph.
+      const characters = [...glyphs].length
       const track = last ? 0 : Math.min(maxTrack, Math.max(0,
-        (spare - gaps * space * 0.22) / Math.max(1, line.length)))
-      const stretch = Math.max(0, spare - track * line.length) / (Math.max(1, gaps) * space)
-      // Avoid isolated last fragments and consecutive end-of-line hyphens;
-      // keeping word spaces even is more important than avoiding every hyphen.
-      const ragged = !last && (!gaps ||
-        (1 + stretch) * space > Math.max(2.7 * space, size * .67))
-      const cost = last ? (i && natural < width * .19 ? 1.8 : 0)
-        : .75 + (ragged ? 22 : 0) + 3 * stretch ** 2 + (ends[j].hyphen ? .85 : 0) +
-          (ends[j].hyphen && ends[i].hyphen ? .5 : 0)
-      const score = best[i].score + cost
-      if (!best[j] || score < best[j].score) best[j] = { score, previous: i, track,
-        ragged }
+        (spare - gaps * size * .06) / Math.max(1, characters)))
+      const stretch = (spare - track * characters) / Math.max(1, gaps)
+      const wordSpacing = last || !gaps ? 0 : Math.min(stretch, maxExtraSpace)
+      const uncovered = Math.max(0, spare - track * characters - wordSpacing * gaps)
+      const ragged = !last && uncovered > 1
+      const pressure = wordSpacing / space
+      const spacingCost = pressure >= 0 ? 1.2 * pressure ** 2 + 1.15 * pressure ** 4 : 7 * pressure ** 2
+
+      // Allow hard breaks at existing hyphens, but prefer intact words and
+      // avoid dangling fragments and clusters of hyphens across the column.
+      const split = end.hyphen
+        ? 1.65 + weakFragment(end.left) + weakFragment(end.right)
+        : end.split ? .45 : 0
+      const resplit = start.hyphen && end.hyphen && start.wordAt === end.wordAt ? 7 : 0
+      const lastLength = last && i && natural < width * .26 ? 2.7 * (1 - natural / (width * .26)) : 0
+      const irregular = uncovered > 1 ? 2.8 + 5.2 * (uncovered / size) ** 2 : 0
+      const cost = last ? lastLength : 1 + spacingCost + irregular + split + resplit
+      for (const previous of best[i]) {
+        if (!previous) continue
+        const run = end.split ? Math.min(3, previous.run + 1) : 0
+        const consecutive = run === 2 ? 3.2 : run === 3 ? (previous.run === 3 ? 12 : 7) : 0
+        const score = previous.score + cost + consecutive
+        if (!best[j][run] || score < best[j][run].score)
+          best[j][run] = { score, at: i, previous, run, track, wordSpacing, ragged }
+      }
     }
   }
-  if (!best.at(-1)) return null
+  let state = best.at(-1)[0]
+  if (!state) return allowOrphan ? null : fitParagraph(text, width, size, measure, true)
   const lines = []
   for (let j = ends.length - 1; j > 0;) {
-    const { previous, track } = best[j]
-    lines.push({ text: text.slice(ends[previous].at, ends[j].at),
-      hyphen: !!ends[j].hyphen, ragged: best[j].ragged, track })
-    j = previous
+    const { at, previous, track, wordSpacing, ragged } = state
+    lines.push({ text: text.slice(ends[at].at, ends[j].at),
+      hyphen: !!ends[j].hyphen, ragged, track, wordSpacing })
+    j = at
+    state = previous
   }
   return lines.reverse()
 }

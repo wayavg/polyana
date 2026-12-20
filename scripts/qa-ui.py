@@ -263,6 +263,33 @@ with sync_playwright() as pw:
         archive.locator('a[href="#/events/zemlyanichnaya-polyana"]').click()
         expect(page).to_have_url(base+"#/events/zemlyanichnaya-polyana")
         expect(page.get_by_role("heading", level=1)).to_contain_text("Земляничная поляна", ignore_case=True)
+    # Reported column width: the discretionary hyphen counts towards the
+    # right edge, but the original text/copy must not gain a hyphen or space.
+    page.set_viewport_size({"width":1700,"height":900})
+    goto("/about")
+    contact = page.locator(".about-contact__work .about-body")
+    expect(contact.locator(".editorial-line").first).to_be_visible()
+    check(contact.text_content().endswith("салфетке."), "newspaper text remains a complete original string")
+    lines = contact.locator(".editorial-line").evaluate_all("""lines => {
+        const canvas = document.createElement('canvas').getContext('2d')
+        return lines.map(line => {
+            const css = getComputedStyle(line), fontSize = parseFloat(css.fontSize)
+            const node = line.firstChild, range = document.createRange()
+            range.selectNode(node)
+            const track = parseFloat(css.letterSpacing) || 0
+            canvas.font = css.fontStyle + ' ' + css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily
+            const hyphen = line.hasAttribute('data-hyphen') ? canvas.measureText('‐').width + track : 0
+            const naturalSpace = canvas.measureText(' ').width
+            return [line.textContent.trimEnd(), line.getBoundingClientRect().right -
+                range.getBoundingClientRect().right - hyphen, track / fontSize,
+                (naturalSpace + (parseFloat(css.wordSpacing) || 0) + track) / fontSize]
+        })
+    }""")
+    check(abs(lines[0][1]) < 1.5 and all(0 <= track <= .01201 and gap < .62
+          for _, _, track, gap in lines), "hyphen meets the column edge without exaggerated space")
+    check("салфетке." in lines[-1][0] and lines[-1][2] == 0,
+          "last line keeps the whole word and natural tracking")
+    page.set_viewport_size({"width":390,"height":844})
     goto("/works/light")
     page.get_by_role("button",name="Увеличить изображение: Light").click()
     check(page.locator("dialog[open]").count()==1,"zoom open")
