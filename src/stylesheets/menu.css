@@ -181,69 +181,64 @@
   .home-fixed-menu > .compact-menu { transition: none; }
 }
 
-/* The return sign is a sibling, so hovering it never expands the menu. */
-.home-fixed-menu[data-has-back='true'] {
-  display: flex;
-  align-items: flex-start;
-  column-gap: 0;
+/* The return sign belongs to the first spread, not to the fixed navigation. */
+.folio:has(> .folio-return-layer) {
+  --return-mark-width: 72px;
+  --return-mark-gap: 12px;
+  position: relative;
 }
-.compact-menu__back {
+.folio-return-layer {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: calc(var(--menu-icon-size) + 2 * var(--menu-padding));
+  overflow: clip;
+  pointer-events: none;
+  z-index: 19;
+}
+.folio-return {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--interior-menu-width, 230px) + var(--return-mark-gap));
   display: grid;
   place-items: center;
-  flex: none;
-  padding: 0;
-  inline-size: max(44px, var(--menu-icon-size));
-  block-size: calc(var(--menu-icon-size) + 2 * var(--menu-padding));
-  margin-block-start: calc(-1 * var(--grid-margin-y));
+  inline-size: var(--return-mark-width);
+  block-size: 100%;
   border: 0;
-  background: var(--color-white);
-  color: var(--color-body);
-  position: relative;
-  z-index: 4;
-  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
   pointer-events: auto;
 }
-.compact-menu__back-icon {
+.folio-return img {
   display: block;
-  inline-size: var(--menu-icon-size);
-  block-size: var(--menu-icon-size);
+  width: 100%;
+  height: auto;
   pointer-events: none;
 }
-.compact-menu__back:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -3px;
-}
-@media (hover: hover) {
-  .compact-menu__back:hover { background: var(--color-ink); color: var(--color-white); }
-  .compact-menu__back:hover .compact-menu__back-icon { filter: invert(1); }
+.folio .folio-return:focus-visible { outline-offset: -2px; }
+
+@media (min-width: 701px) {
+  /* A thin light edge keeps black ink legible when the sign sits over a dark painting. */
+  .folio-return img { filter: drop-shadow(0 0 1px var(--color-white)) drop-shadow(0 0 1px var(--color-white)); }
+  .folio--rail .folio-return { transform: translateX(var(--rail-offset, 0px)); }
+  .folio--catalog:has(> .folio-return-layer) .home-fixed-menu > .catalog-toolbar {
+    inset-inline-start: calc(var(--interior-menu-width, 230px) + var(--return-mark-width)
+      + var(--return-mark-gap) + clamp(16px, 3.75vw, 64px));
+  }
 }
 @media (max-width: 700px) {
-  .home-fixed-menu[data-has-back='true'] > .compact-menu {
-    padding-right: 8px;
-    max-width: calc(100% - 44px - env(safe-area-inset-right, 0px));
+  .folio:has(> .folio-return-layer) { --return-mark-width: 60px; --return-mark-gap: 8px; }
+  .folio:has(> .folio-return-layer) > .home-fixed-menu > .compact-menu {
+    margin-inline-end: calc(var(--return-mark-width) + 2 * var(--return-mark-gap) + env(safe-area-inset-right, 0px));
   }
-  .compact-menu__back {
-    --menu-icon-size: 32px;
-    --menu-padding: 12px;
-    margin: 0;
-    padding-inline-end: env(safe-area-inset-right, 0px);
-    inline-size: calc(44px + env(safe-area-inset-right, 0px));
-    block-size: calc(max(var(--menu-padding), env(safe-area-inset-top, 0px)) + var(--menu-icon-size) + var(--menu-padding));
-    padding-block-start: calc(max(var(--menu-padding), env(safe-area-inset-top, 0px)) - var(--menu-padding));
-    transition: transform 180ms ease-out;
+  .folio-return-layer {
+    block-size: calc(max(12px, env(safe-area-inset-top, 0px)) + 44px);
   }
-  .compact-menu[data-scroll-hidden='true']:not([data-open='true']):not(:has(:focus-visible)) + .compact-menu__back:not(:focus-visible) {
-    transform: translateY(calc(-100% - 1px));
-    pointer-events: none;
+  .folio-return {
+    inset-inline: auto calc(var(--return-mark-gap) + env(safe-area-inset-right, 0px));
+    padding-block-start: max(0px, calc(env(safe-area-inset-top, 0px) - 12px));
   }
-  .home-fixed-menu:has(> .compact-menu__back:focus-visible) > .compact-menu[data-scroll-hidden='true'] {
-    transform: none;
-    pointer-events: auto;
-  }
-}
-@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
-  .compact-menu__back { transition: none; }
 }
 @media (forced-colors: active) {
-  .compact-menu__back-icon { forced-color-adjust: none; background-color: #fff; filter: none; }
+  .folio-return img { forced-color-adjust: none; background-color: white; filter: none; }
 }
