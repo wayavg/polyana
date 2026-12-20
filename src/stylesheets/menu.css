@@ -184,7 +184,7 @@
 /* The return sign belongs to the first spread, not to the fixed navigation. */
 .folio:has(> .folio-return-layer) {
   --return-mark-width: 72px;
-  --return-mark-gap: 12px;
+  --return-mark-gap: 32px;
   position: relative;
 }
 .folio-return-layer {
