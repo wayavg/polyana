@@ -6,7 +6,7 @@ import A_CTAButton from '../atoms/A_CTAButton.jsx'
 import menuStairs from '../../assets/images/menu-stairs.svg'
 import { paths, SECTION_LINKS } from '../router/paths.js'
 
-export default function O_Menu() {
+export default function O_Menu({ returnToHero } = {}) {
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef(null)
   const toggleRef = useRef(null)
@@ -36,6 +36,16 @@ export default function O_Menu() {
   }, [isOpen])
 
   const close = () => setIsOpen(false)
+  const onBrandClick = (event) => {
+    // Preserve native open-in-tab, downloads via the context menu and
+    // React Router navigation from every page other than the home rail.
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    close()
+    if (!returnToHero) return
+    event.preventDefault()
+    returnToHero(event.detail === 0)
+  }
 
   return (
     <header className="compact-menu" ref={rootRef} data-open={isOpen} data-scroll-hidden={scrollHidden}
@@ -54,7 +64,8 @@ export default function O_Menu() {
         if (!pointerInside.current && !event.currentTarget.contains(event.relatedTarget)) close()
       }}>
       <div className="compact-menu__header">
-        <Link className="compact-menu__brand" to={paths.home} onClick={close}>
+        <Link className="compact-menu__brand" to={paths.home} onClick={onBrandClick}
+          aria-label={returnToHero ? 'Поляна: к началу главной' : 'Поляна: на главную'}>
           <A_Typography system="v2" variant="wordmark" tone="ink">поляна</A_Typography>
         </Link>
         <button type="button" className="compact-menu__toggle" ref={toggleRef}

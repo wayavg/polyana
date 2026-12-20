@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef } from 'react'
 
 const mod = (value, count) => ((value % count) + count) % count
 
@@ -6,6 +6,8 @@ const mod = (value, count) => ((value % count) + count) % count
 // Rebase the scroll position and ordering together, before the next paint.
 export default function useHomeLoop() {
   const ref = useRef(null)
+  const resetRef = useRef(null)
+  const returnToHero = useCallback((focusHeading = false) => resetRef.current?.(focusHeading), [])
 
   useLayoutEffect(() => {
     const viewport = ref.current
@@ -94,6 +96,28 @@ export default function useHomeLoop() {
       position(viewport.scrollLeft + delta * unit)
     }
 
+    resetRef.current = (focusHeading) => {
+      resize()
+      const heroIndex = screens.findIndex(screen => screen.classList.contains('home-hero'))
+      if (enabled && heroIndex !== -1) {
+        // scrollLeft=0 is an arbitrary screen in the loop. Recenter the
+        // real hero in the same frame so a wheel event can't see a stale order.
+        const oldStart = start, oldOffset = viewport.scrollLeft
+        rebasing = true
+        orderFrom(heroIndex - anchor())
+        viewport.scrollTo({ left: anchor() * width, top: 0, behavior: 'instant' })
+        rebasing = false
+        // At the center of the loop, order can move while scrollLeft does
+        // not. Notify the ink parallax about that virtual scroll too.
+        if (start !== oldStart && viewport.scrollLeft === oldOffset)
+          viewport.dispatchEvent(new Event('scroll'))
+      } else {
+        viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+      }
+      window.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+      if (focusHeading) screens[heroIndex]?.querySelector('#home-hero-title')?.focus({ preventScroll: true })
+    }
+
     resize()
     const observer = new ResizeObserver(resize)
     observer.observe(viewport)
@@ -104,6 +128,7 @@ export default function useHomeLoop() {
     viewport.addEventListener('wheel', onWheel, { passive: false })
 
     return () => {
+      resetRef.current = null
       observer.disconnect()
       mutation.disconnect()
       media.removeEventListener('change', resize)
@@ -113,5 +138,5 @@ export default function useHomeLoop() {
     }
   }, [])
 
-  return ref
+  return { ref, returnToHero }
 }

@@ -14,13 +14,13 @@ import { PaperTexture } from '../templates/T_ExhibitionLayout.jsx'
 import { HOME_MEDIA } from '../data/homeMedia.js'
 
 export default function P_HomePage() {
-  const scrollRef = useHomeLoop()
+  const { ref: scrollRef, returnToHero } = useHomeLoop()
   useNoteParallax(scrollRef)
   useEffect(() => { document.title = 'Поляна — независимое объединение художников' }, [])
   return (
     <>
       <div className="home-fixed-menu spatial-grid">
-        <O_Menu />
+        <O_Menu returnToHero={returnToHero} />
       </div>
       <main className="home-scroll" ref={scrollRef} tabIndex={0} aria-label="Главная страница Поляны">
         <T_HorizontalLayout as="section" className="home-hero">

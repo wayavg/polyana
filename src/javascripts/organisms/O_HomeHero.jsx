@@ -11,7 +11,7 @@ export default function O_HomeHero() {
   return (
     <>
       <section className="home-hero__intro" aria-labelledby="home-hero-title">
-        <A_Typography system="v2" variant="h1" tone="ink" id="home-hero-title">
+        <A_Typography system="v2" variant="h1" tone="ink" id="home-hero-title" tabIndex={-1}>
           на поляне много<br />голосов
         </A_Typography>
         <div className="home-hero__copy">
