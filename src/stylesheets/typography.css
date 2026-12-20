@@ -108,12 +108,33 @@
   text-decoration-thickness: max(1px, .06em);
   text-underline-offset: .15em;
 }
-:is(.editorial-link, .home-footer__social a):has(> .walking-pictogram):is(:focus-visible, :active) > .imprint-label {
-  color: color-mix(in srgb, currentColor 77%, #777);
+:where(.editorial-link, .home-footer__social a):has(> .walking-pictogram) {
+  --walking-label-ink: transparent;
+  --walking-label-lettering: currentColor;
+}
+:where(.editorial-link, .home-footer__social a):has(> .walking-pictogram):is(:focus-visible, :active) {
+  --walking-label-ink: var(--color-ink);
+  --walking-label-lettering: var(--color-white);
 }
 @media (hover: hover) {
-  :is(.editorial-link, .home-footer__social a):has(> .walking-pictogram):hover > .imprint-label {
-    color: color-mix(in srgb, currentColor 77%, #777);
+  :where(.editorial-link, .home-footer__social a):has(> .walking-pictogram):hover {
+    --walking-label-ink: var(--color-ink);
+    --walking-label-lettering: var(--color-white);
+  }
+}
+:where(.editorial-link, .home-footer__social a):has(> .walking-pictogram) > .imprint-label {
+  color: var(--walking-label-lettering);
+  background: var(--walking-label-ink);
+  /* Extend the ink slightly without moving any word or pictogram. */
+  box-shadow: 3px 0 var(--walking-label-ink), -3px 0 var(--walking-label-ink);
+  box-decoration-break: clone;
+}
+@media (forced-colors: active) {
+  :where(.editorial-link, .home-footer__social a):has(> .walking-pictogram):is(:hover, :focus-visible, :active) > .imprint-label {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    box-shadow: none;
   }
 }
 

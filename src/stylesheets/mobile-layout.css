@@ -50,7 +50,7 @@
   }
   .home-scroll .horizontal-screen > :is(header, .home-hero__intro, .home-address__intro,
      .home-about__intro, .home-works__catalog-link, .home-footer__heading,
-     .home-footer__identity, .home-footer__data, .home-footer__social),
+     .home-footer__cluster, .home-footer__social),
   .home-scroll .horizontal-screen .home-artists__card {
     grid-column: 1 / -1; grid-row: auto;
     width: 100%; min-width: 0; max-width: none; margin: 0;
