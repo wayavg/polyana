@@ -95,7 +95,24 @@
   }
   .event-edition__work--2 { grid-area: 2 / 4 / 5 / 5; align-self: start; }
   .event-edition__work--3 { grid-area: 1 / 2 / 4 / 4; align-self: start; transform: translateY(calc(-1 * var(--grid-margin-y))); --work-limit: 49svh; }
-  .event-edition__work--4 { grid-area: 2 / 4 / 5 / 5; align-self: end; }
+  /* Perspective and the first exhibition photo start on the same row across spreads. */
+  :is(.event-edition__work--4, .event-edition__hall) { grid-row: 3 / span 2; }
+  .event-edition__work--4 {
+    grid-column: 4;
+    align-self: stretch;
+    display: grid;
+    align-content: start;
+    grid-template-rows: minmax(0, max-content) max-content;
+  }
+  /* Reserve the real caption height; constrain only the image if row 3 is tight. */
+  .event-edition__work--4 .artwork-card__image-link {
+    align-self: stretch;
+    justify-self: start;
+    min-block-size: 0;
+  }
+  .event-edition__work--4 .artwork-card__image {
+    max-block-size: min(100%, var(--work-limit, 42svh));
+  }
   .event-edition__about-content {
     grid-area: 2 / 2 / 5 / 5;
     grid-template-columns: subgrid;
@@ -121,9 +138,8 @@
     margin-inline-start: calc((100% - 2 * var(--grid-margin-x) + var(--grid-column-gap)) / 4);
   }
   .event-edition__hall {
-    grid-area: 3 / 1 / 5 / 3;
-    align-self: end;
-    transform: translateY(var(--grid-margin-y));
+    grid-column: 1 / span 2;
+    align-self: start;
     --edition-image-limit: 45svh;
   }
   .event-edition__fragment {
@@ -142,6 +158,11 @@
   .event-edition__person--curator { grid-area: 3 / 4 / 5 / 5; align-self: end; }
   .event-edition__portrait { grid-area: 1 / 4 / 3 / 5; --edition-image-limit: 35svh; }
   .event-edition__essay-text { grid-area: 2 / 3 / 5 / 5; }
+  /* Pull the programme into the last empty track of the photo spread.
+     Move one full track step (column + gutter), keeping both spread grids aligned. */
+  .event-edition__spread--programme {
+    margin-inline-start: calc(-1 * (100% - 2 * var(--grid-margin-x) + var(--grid-column-gap)) / var(--grid-columns));
+  }
   .event-edition__programme { grid-area: 2 / 1 / 5 / 4; }
 
   .event-edition__spread--people .event-edition__section-title {

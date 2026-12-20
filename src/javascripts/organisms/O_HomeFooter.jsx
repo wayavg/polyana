@@ -27,6 +27,9 @@ export default function O_HomeFooter({ feature = null }) {
               </A_Typography>
             </address>
             <A_Typography system="v2" variant="body">{formatRussianText(SPACE.hours)}</A_Typography>
+            <A_EditorialLink href={SPACE.mapsUrl} target="_blank" rel="noopener noreferrer">
+              открыть на картах
+            </A_EditorialLink>
             {SPACE.phone && (
               <A_EditorialLink variant="body" className="home-footer__phone" href={'tel:' + SPACE.phone.replace(/[^+\d]/g, '')}>
                 {SPACE.phone}

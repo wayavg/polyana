@@ -106,6 +106,9 @@ export default function P_NonPlacesPage({ exhibition }) {
             </div>)}
           </dl>
           <div className="event-edition__actions">
+            <A_EditorialLink href={SPACE.mapsUrl} target="_blank" rel="noopener noreferrer">
+              открыть на картах
+            </A_EditorialLink>
             <Jump target="non-places-works">смотреть произведения</Jump>
             <Jump target="non-places-programme">к программе</Jump>
           </div>

@@ -83,6 +83,8 @@
 @media (min-width: 701px) and (max-width: 1100px) {
   .home-footer__heading { width: 100%; font-size: clamp(42px, 5vw, var(--type-h2-size)); }
   .home-footer__brand { font-size: clamp(70px, 10vw, var(--type-footer-brand-size)); }
+  /* Use the free track on narrow screens unless History places artwork there. */
+  .home-footer-screen:not(.folio--about > .home-footer-screen:has(> .event-footer-artwork)) .home-footer__contacts { grid-column: 1 / -1; }
 }
 @media (min-width: 701px) and (max-height: 650px) {
   .home-footer__heading { font-size: clamp(38px, 4vw, 52px); }
