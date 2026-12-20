@@ -92,6 +92,13 @@
   .home-footer__nav-list, .home-footer__contacts { gap: calc(var(--space-unit) * 2); }
   .home-footer__identity .type-v2--body { font-size: 17px; line-height: 1.15; }
 }
+@media (min-width: 701px) and (min-aspect-ratio: 5/2) {
+  /* History's raised two-column artwork is taller on wide, shallow displays.
+     Give its footer enough room without changing the image or its grid area. */
+  .folio--about > .home-footer-screen.horizontal-screen:has(> .event-footer-artwork) {
+    min-block-size: max(100svh, 44vw);
+  }
+}
 @media (max-width: 700px) {
   .home-footer-screen.horizontal-screen {
     height: auto;
