@@ -7,6 +7,6 @@ export default function A_EditorialLink({ to, href, className = '', children, ic
   const target = to != null ? { as: Link, to } : { as: 'a', href }
   return <A_Typography system="v2" variant="button" tone="ink" {...target}
     className={['editorial-link', className].filter(Boolean).join(' ')} {...props}>
-    {children} {icon}
+    <span className="imprint-label">{children}</span> {icon}
   </A_Typography>
 }

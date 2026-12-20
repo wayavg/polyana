@@ -34,7 +34,7 @@
 /* The shared NON-PLACES ink imprint affects letter edges, not text metrics. */
 .typography-effects { position: absolute; pointer-events: none; }
 @media screen and (forced-colors: none) {
-  :where(h1, h2, h3, h4, .type-v2--h1, .type-v2--h2, .type-v2--h3) {
+  :where(h1, h2, h3, h4, .type-v2--h1, .type-v2--h2, .type-v2--h3, .type-v2--wordmark, .type-v2--footer-brand) {
     filter: url(#polyana-heading-imprint);
     text-shadow: .35px .45px .65px rgba(14, 14, 14, .44);
   }
@@ -45,7 +45,8 @@
     filter: url(#polyana-type-imprint);
     text-shadow: .12px .17px .26px color-mix(in srgb, currentColor 28%, transparent);
   }
-  :where(.editorial-link, .a-cta__label, .type-v2--footer-link) {
+  :where(.imprint-label, .a-cta__label) {
+    filter: url(#polyana-type-imprint);
     text-shadow: .16px .2px .3px color-mix(in srgb, currentColor 36%, transparent);
   }
 }

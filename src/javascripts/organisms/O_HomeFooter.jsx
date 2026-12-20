@@ -35,10 +35,10 @@ export default function O_HomeFooter({ feature = null }) {
         {SPACE.telegramUrl ? (
           <A_Typography system="v2" variant="footer-link" tone="ink" as="a"
             href={SPACE.telegramUrl} target="_blank" rel="noopener noreferrer">
-            telegram <A_WalkingPictogram />
+            <span className="imprint-label">telegram</span> <A_WalkingPictogram />
           </A_Typography>
         ) : (
-          <A_Typography system="v2" variant="footer-link" tone="ink">telegram <A_WalkingPictogram /></A_Typography>
+          <A_Typography system="v2" variant="footer-link" tone="ink"><span className="imprint-label">telegram</span> <A_WalkingPictogram /></A_Typography>
         )}
       </div>
       {feature}

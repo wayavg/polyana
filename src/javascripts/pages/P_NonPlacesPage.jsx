@@ -118,7 +118,7 @@ export default function P_NonPlacesPage({ exhibition }) {
         <div className="event-edition__about-content">
           <div className="event-edition__about-intro">
             <Title id="non-places-about">о выставке</Title>
-            <Copy className="event-edition__lead" newspaper>NON-PLACES — выставка о переходе, когда новая форма ещё не сложилась.</Copy>
+            <Copy className="event-edition__lead" newspaper>NON-PLACES — выставка о переходе в неизвестность.</Copy>
           </div>
           <div className="event-edition__about-stages">
             {stages.map(([title, description]) => <div key={title} className="event-edition__stage">
