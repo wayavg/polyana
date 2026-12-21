@@ -5,6 +5,7 @@ module.exports = [
   new HtmlWebpackPlugin({
     template: './src/index.html',
     filename: 'index.html',
+    favicon: './src/favicon.svg',
     chunks: ['index']
   })
 ]
