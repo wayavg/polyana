@@ -22,6 +22,10 @@ function visibleAssets(content) {
   return Promise.allSettled(promises)
 }
 
+function Arrow({ children }) {
+  return <span className="route-loader__arrow" aria-hidden="true"><span>{children}</span></span>
+}
+
 function Curtain({ contentRef }) {
   const [axis, setAxis] = useState('none')
   const [stage, setStage] = useState('loading')
@@ -95,9 +99,9 @@ function Curtain({ contentRef }) {
     <div className="route-loader__group">
       <A_WalkingPictogram />
       <div className="route-loader__caption">
-        {axis !== 'none' && <span className="route-loader__arrow" aria-hidden="true">{axis === 'x' ? '←' : '↓'}</span>}
+        {axis !== 'none' && <Arrow>{axis === 'x' ? '←' : '↓'}</Arrow>}
         <A_Typography as="span" system="v2" variant="h3" className="route-loader__label">{label}</A_Typography>
-        {axis !== 'none' && <span className="route-loader__arrow" aria-hidden="true">{axis === 'x' ? '→' : '↓'}</span>}
+        {axis !== 'none' && <Arrow>{axis === 'x' ? '→' : '↓'}</Arrow>}
       </div>
       <span className="route-loader__track" aria-hidden="true" />
     </div>

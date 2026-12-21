@@ -22,6 +22,8 @@
 .route-loader[data-axis="none"] .route-loader__caption { grid-template-columns: minmax(0, auto); }
 .route-loader .route-loader__label { font-size: inherit; line-height: 1.05; text-wrap: balance; min-width: 0; }
 .route-loader__arrow { display: block; align-self: center; text-align: center; font: 400 .8em/1 Georgia, serif; }
+/* Georgia's arrow ink sits below the optical midline of the lowercase caption. */
+.route-loader[data-axis="x"] .route-loader__arrow > span { display: block; transform: translateY(-.09em); }
 .route-loader__track {
   display: block; width: clamp(112px, 15vw, 224px); height: 5px; background: var(--color-rule);
   position: relative; overflow: hidden;
