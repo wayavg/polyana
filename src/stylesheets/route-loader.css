@@ -38,4 +38,5 @@
   .route-loader { transition: none; }
   .route-loader__track::after { animation: none; transform: scaleX(.65); }
 }
-@media print { .route-loader { display: none; } }
+/* React unmounts on mobile; suppress any paint during a breakpoint change. */
+@media (max-width: 700px), print { .route-loader { display: none; } }

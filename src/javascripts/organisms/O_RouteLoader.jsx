@@ -108,8 +108,26 @@ function Curtain({ contentRef }) {
   </div>
 }
 
+const mobileLayout = '(max-width: 700px)'
+
+function PageGuide({ contentRef }) {
+  // Decide before mounting the curtain: mobile entries must never make the
+  // document inert, start a timer, or wait for images to decode.
+  const [eligible, setEligible] = useState(() => !window.matchMedia(mobileLayout).matches)
+  useLayoutEffect(() => {
+    if (!eligible) return
+    const media = window.matchMedia(mobileLayout)
+    const stopOnMobile = () => { if (media.matches) setEligible(false) }
+    media.addEventListener('change', stopOnMobile)
+    stopOnMobile()
+    return () => media.removeEventListener('change', stopOnMobile)
+  }, [eligible])
+  // Crossing back to desktop isn't a navigation and mustn't replay the cue.
+  return eligible ? <Curtain contentRef={contentRef} /> : null
+}
+
 export default function O_RouteLoader({ contentRef }) {
   const { pathname } = useLocation()
   // Search/anchor changes on the mounted page don't interrupt reading or filtering.
-  return <Curtain key={pathname} contentRef={contentRef} />
+  return <PageGuide key={pathname} contentRef={contentRef} />
 }
