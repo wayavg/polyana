@@ -77,9 +77,11 @@
 .walking-pictogram__arm--front { transform-origin: 50px 28px; }
 .walking-pictogram__leg { transform-origin: 34px 52px; }
 @media (prefers-reduced-motion: no-preference) {
+  .route-loader .walking-pictogram__runner,
   :is(:any-link, .inquiry-sheet__prepare):focus-visible .walking-pictogram__runner {
     animation: walking-pictogram-bob .26s ease-in-out infinite;
   }
+  .route-loader .walking-pictogram :is(.walking-pictogram__arm, .walking-pictogram__leg),
   :is(:any-link, .inquiry-sheet__prepare):focus-visible .walking-pictogram :is(.walking-pictogram__arm, .walking-pictogram__leg) {
     animation: walking-pictogram-stride .52s ease-in-out infinite;
   }

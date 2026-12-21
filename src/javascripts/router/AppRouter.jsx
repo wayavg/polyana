@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { HashRouter, Routes, Route, useLocation, useParams } from 'react-router'
 import P_HomePage from '../pages/P_HomePage.jsx'
 import P_ArtworksPage from '../pages/P_ArtworksPage.jsx'
@@ -16,6 +16,7 @@ import P_NotFoundPage from '../pages/P_NotFoundPage.jsx'
 import { ARTWORKS } from '../data/artworks.js'
 import { useRecordPageReturn } from './usePageReturn.js'
 import { paths } from './paths.js'
+import O_RouteLoader from '../organisms/O_RouteLoader.jsx'
 
 function ArtworkRoute() {
   const { slug } = useParams()
@@ -37,25 +38,29 @@ function RouteEffects() {
 }
 
 export default function AppRouter() {
+  const contentRef = useRef(null)
   return (
     <HashRouter>
       <div className="site-ruling" data-site-ruling aria-hidden="true" />
       <RouteEffects />
-      <Routes>
-        <Route path="/" element={<P_HomePage />} />
-        <Route path="/works" element={<P_ArtworksPage />} />
-        <Route path="/works/:slug" element={<ArtworkRoute />} />
-        <Route path="/artists" element={<P_ArtistsPage />} />
-        <Route path="/artists/:slug" element={<P_ArtistPage />} />
-        <Route path="/events" element={<P_EventsPage />} />
-        <Route path="/events/:slug" element={<P_EventPage />} />
-        <Route path="/about" element={<P_AboutPage />} />
-        <Route path={paths.data} element={<P_DataPage />} />
-        <Route path="/typography" element={<P_TypographyPage />} />
-        <Route path="/grid" element={<P_GridPage />} />
-        <Route path="/components" element={<P_ComponentsPage />} />
-        <Route path="*" element={<P_NotFoundPage />} />
-      </Routes>
+      <div ref={contentRef} className="route-content">
+        <Routes>
+          <Route path="/" element={<P_HomePage />} />
+          <Route path="/works" element={<P_ArtworksPage />} />
+          <Route path="/works/:slug" element={<ArtworkRoute />} />
+          <Route path="/artists" element={<P_ArtistsPage />} />
+          <Route path="/artists/:slug" element={<P_ArtistPage />} />
+          <Route path="/events" element={<P_EventsPage />} />
+          <Route path="/events/:slug" element={<P_EventPage />} />
+          <Route path="/about" element={<P_AboutPage />} />
+          <Route path={paths.data} element={<P_DataPage />} />
+          <Route path="/typography" element={<P_TypographyPage />} />
+          <Route path="/grid" element={<P_GridPage />} />
+          <Route path="/components" element={<P_ComponentsPage />} />
+          <Route path="*" element={<P_NotFoundPage />} />
+        </Routes>
+      </div>
+      <O_RouteLoader contentRef={contentRef} />
     </HashRouter>
   )
 }
