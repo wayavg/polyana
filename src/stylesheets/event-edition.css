@@ -227,6 +227,16 @@
   .event-edition__work .type-v2--artwork-author { font-size: 18px; }
 }
 
+/* Narrow landscape windows read each archival paragraph in its own grid column. */
+@media (min-width: 701px) and (max-width: 960px) {
+  .event-edition__about-content:has(.event-edition__about-intro--archive) {
+    grid-area: 1 / 2 / 5 / 5;
+    padding-block-start: 40px;
+  }
+  .event-edition__about-intro--archive > .event-edition__lead { grid-row: 2; }
+  .event-edition__about-intro--archive > .event-edition__lead--continuation { grid-column: 2; }
+}
+
 @media (max-width: 700px) {
   .folio--event-edition .folio-rail { padding-block-start: clamp(110px, 18svh, 154px); padding-block-end: 0; }
   .folio--event-edition .folio-rail > :is(.event-edition__spread, .home-footer-screen) {

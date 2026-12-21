@@ -123,9 +123,10 @@ export default function T_EventEdition({ edition }) {
 
     {hasAbout && <Spread name="about" label={label('about')} index={2} note={ink[2]}>
       <div className="event-edition__about-content">
-        <div className="event-edition__about-intro">
+        <div className={edition.leadContinuation ? "event-edition__about-intro event-edition__about-intro--archive" : "event-edition__about-intro"}>
           <Title id={label('about')}>о выставке</Title>
           {lead && <Copy className="event-edition__lead" newspaper>{lead}</Copy>}
+          {edition.leadContinuation && <Copy className="event-edition__lead event-edition__lead--continuation" newspaper>{edition.leadContinuation}</Copy>}
           {edition.archiveLink && !works.length && <div className="event-edition__section-source">
             <A_EditorialLink href={edition.archiveLink} target="_blank" rel="noopener noreferrer">работа в архиве «Поляны»</A_EditorialLink>
           </div>}
