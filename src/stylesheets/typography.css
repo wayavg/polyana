@@ -39,6 +39,11 @@
     filter: url(#polyana-heading-imprint);
     text-shadow: .35px .45px .65px rgba(14, 14, 14, .44);
   }
+  /* Keep the compact menu wordmark crisp without changing the footer wordmark. */
+  :where(.compact-menu__brand > .type-v2--wordmark) {
+    filter: url(#polyana-type-imprint);
+    text-shadow: .14px .18px .28px color-mix(in srgb, currentColor 32%, transparent);
+  }
   /* A lighter impression for small print; don't roughen pictograms, controls or decorative layers. */
   :where(p, dt, dd, figcaption, .type-v2--body, .type-v2--body-small, .type-v2--accent-caption,
     .type-v2--artwork-title, .type-v2--artwork-author, .type-v2--menu-link):not(:where(
