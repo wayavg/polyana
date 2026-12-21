@@ -111,9 +111,11 @@ export default function T_EventEdition({ edition }) {
         </dl>}
         {introAside && <Copy>{introAside}</Copy>}
         <div className="event-edition__actions">
+          {archived && hasAbout && <Jump target={label('about')}>о выставке</Jump>}
           {works.length > 0 && <Jump target={label('works')}>смотреть произведения</Jump>}
           {programme.length > 0 && <Jump target={label('programme')}>к программе</Jump>}
-          {showCatalogueLink && firstSection && !works.length && <Jump target={label(firstSection[0])}>{firstSection[1]}</Jump>}
+          {showCatalogueLink && firstSection && !works.length && !(archived && hasAbout) && <Jump target={label(firstSection[0])}>{firstSection[1]}</Jump>}
+          {archived && photos.length > 0 && firstSection?.[0] !== 'photos' && <Jump target={label('photos')}>экспозиция</Jump>}
           {showCatalogueLink && <A_EditorialLink to={cataloguePath}>{event.state === 'past' ? 'смотреть склад' : 'все выставки'}</A_EditorialLink>}
         </div>
       </header>
@@ -124,6 +126,9 @@ export default function T_EventEdition({ edition }) {
         <div className="event-edition__about-intro">
           <Title id={label('about')}>о выставке</Title>
           {lead && <Copy className="event-edition__lead" newspaper>{lead}</Copy>}
+          {edition.archiveLink && !works.length && <div className="event-edition__section-source">
+            <A_EditorialLink href={edition.archiveLink} target="_blank" rel="noopener noreferrer">работа в архиве «Поляны»</A_EditorialLink>
+          </div>}
         </div>
         {stages.length > 0 && <div className="event-edition__about-stages">
           {stages.map(([title, description]) => <div key={title} className="event-edition__stage">
@@ -160,7 +165,9 @@ export default function T_EventEdition({ edition }) {
         {index === 0 && <Title id={label('works')}>избранные произведения</Title>}
         {pair.map((work, i) =>
           <M_ArtworkCard key={work.id} className={'event-edition__work event-edition__work--' + (i + (index === 0 ? 1 : 3))}
-            artwork={work} artworkHref={paths.artwork(work.id)} showPrice />)}
+            artwork={work} artworkHref={work.archiveOnly ? undefined : paths.artwork(work.id)} showPrice={!work.archiveOnly}
+            imageProps={work.archiveOnly ? { alt: work.alt, width: work.width, height: work.height,
+              loading: 'lazy', decoding: 'async' } : undefined} />)}
       </Spread>)}
 
     {photos.length > 0 && <Spread name="photos" label={label('photos')} index={3} note={ink[3]}>

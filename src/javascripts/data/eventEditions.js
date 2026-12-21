@@ -2,6 +2,7 @@ import { ARTISTS } from './artists.js'
 import { ARTWORKS } from './artworks.js'
 import { ABOUT_PROJECTS } from './about.js'
 import { SPACE } from './space.js'
+import { ARCHIVE_MATERIALS } from './archiveMaterials.js'
 import hall from '../../assets/images/non-places-hall.webp'
 import fragment from '../../assets/images/non-places-fragment.webp'
 import passage from '../../assets/images/non-places-passage.webp'
@@ -67,13 +68,15 @@ const exhibitionEditions = {
       { name: 'Кристина Сергеева', role: 'куратор' }
     ]
   },
-  // These project descriptions and credits are documented in the history
-  // (ABOUT_PROJECTS, ABOUT_TIMELINE and ABOUT_TEAM) and artist profiles.
+  // Archive essays are original summaries of the Polyana portfolio (pp. 6–12).
+  // Raskopki documentation: https://t.me/b12b12b12b12b12/361
   redaktura: {
+    lead: "Владимир Горбунов предложил детям дорисовать его картины. Он не стал исправлять их рисунки и оставил их частью живописи. Так привычный пейзаж стал местом встречи двух способов смотреть и рисовать.",
     type: 'персональная выставка',
     people: [{ name: 'Владимир Горбунов', artistId: 'vladimir-gorbunov', role: 'художник', linkLabel: 'к художнику' }]
   },
   album: {
+    lead: "Полина Уварова и Дарья Иукканен взяли за основу гербарий Архангельской области из архива МГУ «Ноев ковчег». Керамика отсылает к гербарному листу, металл повторяет очертания засушенных растений. Вместе они складываются в альбом, который можно рассматривать не только на бумаге.",
     artistRole: 'художницы',
     people: [
       { name: 'Полина Уварова', artistId: 'polina-uvarova', role: 'художница', linkLabel: 'к художнице' },
@@ -84,11 +87,12 @@ const exhibitionEditions = {
   // Verified against the project's exhibition prototype and the
   // original «Девятый цвет» poster. Only that poster gives a visit time.
   'devyatyi-tsvet': {
+    lead: "Кураторы объединения «Кружок» предложили участникам восемь цветов, описанных через образы: например, цвет свинцового неба или подгоревшего хлеба. Девятым стал собственный цвет каждого художника, связанный с его памятью и опытом. Среди работ были «Тронный зал» Даниила Иванова и «Детский лепет» Софьи Илюшиной.",
     coverAlt: 'Афиша выставки «Девятый цвет» из портфолио «Поляны»',
     poster: true,
+    archiveLink: 'https://t.me/b12b12b12b12b12/480',
     venue: SPACE,
     visit: [['23 сентября', '19:00', 'открытие']],
-    lead: 'На выставке арт-объединения «Кружок» цвет становится способом рассказать о личных переживаниях. У каждого участника свой образ цвета и своя история, стоящая за ним.',
     people: [
       { name: '«Кружок»', role: 'арт-объединение' },
       { name: 'Михаил Першко', role: 'куратор' },
@@ -96,15 +100,16 @@ const exhibitionEditions = {
     ]
   },
   'sdayotsya-komnata': {
+    lead: "Антон Батанов населил воображаемую коммунальную квартиру растительными гибридами. Рисунки, объекты и инсталляции складываются в общую среду. Человек здесь не единственный хозяин, а один из соседей, которому ещё предстоит договориться с остальными. В серии «Связи» ветвящиеся формы напоминают корни и сосуды.",
     artistName: 'Антон Батанов',
     curator: 'Александра Зайцева',
-    lead: 'Антон Батанов населяет комнату растительными гибридами. В этом воображаемом пространстве встречаются разные формы жизни и возникают новые способы сосуществования.',
     people: [
       { name: 'Антон Батанов', role: 'художник' },
       { name: 'Александра Зайцева', role: 'куратор' }
     ]
   },
   raskopki: {
+    lead: "На своей первой персональной выставке Полина Шумкова связала электрическое напряжение, музыкальное ожидание и усилие, которое нужно, чтобы заставить предмет звучать. Во время «тихого джема» посетители вместе играли на звучащих объектах художницы. В зале были керамические колокольчики «Фурин-фуга». Работу «Эмоциональные качели», сделанную вместе с Александрой Михайловой, показали в документации.",
     artistName: 'Полина Шумкова',
     artistRole: 'художница',
     curator: 'Александра Понкратова',
@@ -114,11 +119,12 @@ const exhibitionEditions = {
     ]
   },
   catharsis: {
-    lead: 'В CATHARSIS объединились графика, живопись и инсталляции. Каждую работу сопровождала личная история её автора, и вместе они складывались в выставку, похожую на дневник.',
+    lead: "Графика, живопись и инсталляции показывали разные способы пережить и выразить сильное чувство. К работам художники добавили личные истории. Вместе произведения и тексты читались как коллективный дневник.",
     curator: 'Александра Зайцева',
     people: [{ name: 'Александра Зайцева', role: 'куратор' }]
   },
   'zemlyanichnaya-polyana': {
+    lead: "Этой выставкой открылся новый этап «Поляны». Куратор Антон Шульгин предложил смотреть не только на готовые вещи, но и на то, что происходит между художниками, зрителями и самой мастерской. Илья Шалашов показал здесь новые кованые объекты из серии «Зёрна».",
     dates: '6 марта — 6 апреля 2025',
     peopleHeading: 'некоторые участники',
     people: [
@@ -136,13 +142,16 @@ const exhibitionEditions = {
 
 export function getEventEdition(event) {
   const page = exhibitionEditions[event.id] || {}
+  const archived = ARCHIVE_MATERIALS[event.id]
   const lead = page.lead || ABOUT_PROJECTS.find(project => project.id === event.id)?.copy || event.description
   const image = event.image || event.archiveCover
   const artworkIds = page.artworkIds
   const people = page.people || [event.artistName && { name: event.artistName }, event.curator && { name: event.curator, role: 'куратор' }].filter(Boolean)
   const artist = ARTISTS.find(item => item.id === event.artistId)
-  const works = artworkIds ? artworkIds.map(id => ARTWORKS.find(work => work.id === id)).filter(Boolean)
+  const catalogWorks = artworkIds ? artworkIds.map(id => ARTWORKS.find(work => work.id === id)).filter(Boolean)
     : ARTWORKS.filter(work => work.eventId === event.id)
+  const works = [...catalogWorks, ...(archived?.works || [])]
+  const photos = page.photos || archived?.photos || []
   return {
     ...page,
     lead,
@@ -159,13 +168,14 @@ export function getEventEdition(event) {
     artist,
     people,
     works,
-    photos: page.photos || [],
+    photos,
     programme: page.programme || [],
     visit: page.visit || [],
     ink: page.ink || {
       0: [event.title, page.type || event.type, page.dates || event.dates].filter(Boolean).join(' · ').toLocaleLowerCase('ru'),
       1: works.length ? works.map(work => '«' + work.title + '»').join(' · ').toLocaleLowerCase('ru') : undefined,
       2: lead?.toLocaleLowerCase('ru'),
+      3: photos.length ? ('экспозиция · ' + event.title).toLocaleLowerCase('ru') : undefined,
       4: people.map(person => person.name).join(' · ').toLocaleLowerCase('ru')
     }
   }

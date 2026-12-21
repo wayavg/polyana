@@ -140,7 +140,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--grid-column-gap);
   }
-  .event-edition__about-intro > .event-edition__lead { grid-column: 1; min-inline-size: 0; }
+  .event-edition__about-intro > :is(.event-edition__lead, .event-edition__section-source) { grid-column: 1; min-inline-size: 0; }
   .event-edition__about-intro .event-edition__section-title { grid-area: auto / 1 / auto / -1; align-self: start; padding-block-start: 0; }
   .event-edition__about-stages { grid-area: 2 / 1 / -1 / -1; grid-template-columns: subgrid; column-gap: var(--grid-column-gap); }
   .folio--event-edition .event-edition__about-stages h3 { font-size: clamp(22px, min(2.4vw, 5svh), var(--type-h3-size)); }

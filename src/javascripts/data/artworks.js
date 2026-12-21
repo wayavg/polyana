@@ -89,10 +89,9 @@ const DETAILS_BY_SLUG = {
       alt: 'Кованый объект с изогнутыми металлическими формами на тонких опорах'
     }
   },
-  // These two reproductions are the examples named in Polyana’s account
-  // of Gorbunov’s «Редактура» (ABOUT_TEAM).
-  'poliana-gorbunov-fabrika-road': { eventId: 'redaktura' },
-  'poliana-gorbunov-fabrika-winter': { eventId: 'redaktura' }
+  // The scene with the road is identifiable in the opening documentation.
+  // Leave the winter scene in the catalogue without an exhibition claim.
+  'poliana-gorbunov-fabrika-road': { eventId: 'redaktura' }
 }
 
 export const ARTWORKS = [...AIRTABLE_ARTWORKS]
